@@ -3,8 +3,22 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-11-29T17:45:23.205Z",
+ "actualizado": "2026-11-30T00:06:50.586Z",
  "noticias": [
+  {
+   "id": "157154",
+   "url": "https://www.pokebeach.com/forums/threads/gold-silver-tcg-products-to-release-alongside-pokemon-ex%E2%98%85-series.157154/",
+   "fecha": "2026-11-29T20:05:14.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "Gold & Silver TCG Products to Release Alongside Pokemon ex★ Series!",
+    "resumen": "As reported earlier this week, the new Pokemon ex★ series will launch in Japan on May 21st with three sets: Magma Heartbeat, Lightning Impact, and Aurora Ripples, featuring Entei, Raikou, and Suicune, respectively. This marks the first time three TCG sets will release on the same day. ..."
+   },
+   "es": {
+    "titulo": "¡Los productos de la colección de cartas de Oro y Plata saldrán a la venta junto con la serie Pokémon ex★!",
+    "resumen": "Tal y como se informó a principios de esta semana, la nueva serie Pokémon ex★ saldrá a la venta en Japón el 21 de mayo con tres colecciones: «Magma Heartbeat», «Lightning Impact» y «Aurora Ripples», protagonizadas por Entei, Raikou y Suicune, respectivamente. Esta es la primera vez que se lanzan tres colecciones del juego de cartas el mismo día. ..."
+   }
+  },
   {
    "id": "157169",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Caura-seeker%E2%80%9D-all-36-secret-rares-revealed-tcg-release-schedule-through-mid-2027.157169/",
@@ -17,20 +31,6 @@
    "es": {
     "titulo": "«Aura Seeker»: se revelan las 36 cartas raras secretas; calendario de lanzamientos del juego de cartas hasta mediados de 2027",
     "resumen": "¡Ya tenemos las 36 cartas raras secretas de «Aura Seeker»! La expansión sale a la venta en Japón este viernes, 27 de noviembre, como la última expansión regular de la serie MEGA. Todas las cartas de la expansión principal se revelaron oficialmente la semana pasada. #079: Bellsprout[/b]Rareza: ARIllus. okayamatakatoshi ..."
-   }
-  },
-  {
-   "id": "157154",
-   "url": "https://www.pokebeach.com/forums/threads/gold-silver-tcg-products-to-release-alongside-pokemon-ex%E2%98%85-series.157154/",
-   "fecha": "2026-11-29T09:32:32.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "Gold & Silver TCG Products to Release Alongside Pokemon ex★ Series!",
-    "resumen": "As reported earlier this week, the new Pokemon ex★ series will launch in Japan on May 21st with three sets: Magma Heartbeat, Lightning Impact, and Aurora Ripples, featuring Entei, Raikou, and Suicune, respectively. This marks the first time three TCG sets will release on the same day. ..."
-   },
-   "es": {
-    "titulo": "¡Los productos de la colección de cartas de Oro y Plata saldrán a la venta junto con la serie Pokémon ex★!",
-    "resumen": "Tal y como se informó a principios de esta semana, la nueva serie Pokémon ex★ saldrá a la venta en Japón el 21 de mayo con tres colecciones: «Magma Heartbeat», «Lightning Impact» y «Aurora Ripples», protagonizadas por Entei, Raikou y Suicune, respectivamente. Esta es la primera vez que se lanzan tres colecciones del juego de cartas el mismo día. ..."
    }
   },
   {
