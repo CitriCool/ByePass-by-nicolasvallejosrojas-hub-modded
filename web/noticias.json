@@ -3,8 +3,22 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-11-30T00:06:50.586Z",
+ "actualizado": "2026-11-30T22:28:59.947Z",
  "noticias": [
+  {
+   "id": "157172",
+   "url": "https://www.pokebeach.com/forums/threads/pokemon-ex%E2%98%85-series-set-sizes-revealed-%E2%80%94-a-return-to-huge-sets.157172/",
+   "fecha": "2026-11-30T22:28:22.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "Pokemon ex★ Series Set Sizes Revealed — A Return to Huge Sets?!",
+    "resumen": "We can now reveal Japan's Magma Heartbeat, Lightning Impact, and Aurora Ripples will each feature 66 cards in their main set lists! That's 198 cards combined, before secret rares. The three sets will kick off the Pokemon ex★ series on May 21st, 2027."
+   },
+   "es": {
+    "titulo": "Se revelan los tamaños de las cajas de la serie Pokémon ex★: ¿¡vuelven las cajas gigantes?!",
+    "resumen": "¡Ya podemos desvelar que las ediciones japonesas «Magma Heartbeat», «Lightning Impact» y «Aurora Ripples» contarán cada una con 66 cartas en sus listas principales! Eso suma un total de 198 cartas, sin contar las cartas raras secretas. Estas tres ediciones darán inicio a la serie Pokémon ex★ el 21 de mayo de 2027."
+   }
+  },
   {
    "id": "157154",
    "url": "https://www.pokebeach.com/forums/threads/gold-silver-tcg-products-to-release-alongside-pokemon-ex%E2%98%85-series.157154/",
@@ -157,20 +171,6 @@
    "es": {
     "titulo": "«Magma Heartbeat», «Lightning Impact» y «Aurora Ripples» marcarán el inicio de la serie Pokémon ex★ en mayo de 2027.",
     "resumen": "¡Ya podemos revelar que «Magma Heartbeat», «Lightning Impact» y «Aurora Ripples» saldrán a la venta en Japón el 21 de mayo de 2027! Las tres series contarán con Entei, Suicune y Raikou. Descubrimos por primera vez las marcas registradas de estas series el mes pasado."
-   }
-  },
-  {
-   "id": "157112",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Caura-seeker%E2%80%9D-set-starring-mega-lucario-z-ex-officially-revealed.157112/",
-   "fecha": "2026-11-18T03:25:33.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Aura Seeker” Set Starring Mega Lucario Z ex Officially Revealed!",
-    "resumen": "Aura Seeker starring Mega Lucario Z ex has now been officially revealed! As posted before, it will release in Japan on November 27th as their M7 set. This is the first set to feature the Z Mega Evolutions from the Mega Dimension DLC. Aura Seeker will feature 78 cards in its main set, plus another..."
-   },
-   "es": {
-    "titulo": "¡Se ha desvelado oficialmente el set «Aura Seeker», protagonizado por Mega Lucario Z ex!",
-    "resumen": "¡Ya se ha presentado oficialmente «Aura Seeker», protagonizado por Mega Lucario Z ex! Tal y como ya se había anunciado, saldrá a la venta en Japón el 27 de noviembre como parte de la colección M7. Se trata de la primera colección que incluye las megaevoluciones Z del DLC «Mega Dimension». «Aura Seeker» contará con 78 cartas en su colección principal, además de otras..."
    }
   }
  ]
