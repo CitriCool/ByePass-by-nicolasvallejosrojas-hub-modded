@@ -3,12 +3,40 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-02T15:05:30.573Z",
+ "actualizado": "2026-12-03T17:15:45.683Z",
  "noticias": [
+  {
+   "id": "157176",
+   "url": "https://www.pokebeach.com/forums/threads/pokemon-center-sending-out-invitations-to-purchase-%E2%80%9C30th-celebration%E2%80%9D-ultra-premium-collections.157176/",
+   "fecha": "2026-12-03T16:35:56.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "Pokemon Center Sending Out Invitations to Purchase “30th Celebration” Ultra-Premium Collections!",
+    "resumen": "The Pokemon Center is now sending out e-mails with invitation links to purchase the 30th Celebration Ultra-Premium Collections! The bundle includes the day and night versions for $359.98 MSRP, or about $400 after taxes."
+   },
+   "es": {
+    "titulo": "¡El Pokémon Center está enviando invitaciones para adquirir las colecciones «30.º aniversario» Ultra-Premium!",
+    "resumen": "¡El Pokémon Center ya está enviando correos electrónicos con enlaces de invitación para comprar las colecciones «Ultra-Premium» de la celebración del 30.º aniversario! El pack incluye las versiones diurna y nocturna por un PVP de 359,98 dólares, lo que supone unos 400 dólares con impuestos incluidos."
+   }
+  },
+  {
+   "id": "157177",
+   "url": "https://www.pokebeach.com/forums/threads/bounce-on-it-%E2%80%93-precious-trolley-is-so-back.157177/",
+   "fecha": "2026-12-03T16:10:17.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "Bounce on It! – Precious Trolley is So Back!",
+    "resumen": "Lately I have had a surprising amount of success in my attempts to bring back some old favorites. Today I have two decks to share with you that get a breath of new life with Delta Reign. I was originally just trying these decks out for fun, not expecting them to actually be good."
+   },
+   "es": {
+    "titulo": "¡A por ello! – ¡El carrito Precious vuelve con fuerza!",
+    "resumen": "Últimamente he tenido un éxito sorprendente en mis intentos por recuperar algunos de mis mazos favoritos de antaño. Hoy quiero compartir con vosotros dos mazos que han cobrado nueva vida gracias a Delta Reign. Al principio solo los probaba por diversión, sin esperar que realmente fueran buenos."
+   }
+  },
   {
    "id": "157175",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cheroic-charge-tins%E2%80%9D-revealed-for-february-featuring-pikachu-ex-eevee-ex-and-mega-rayquaza-ex.157175/",
-   "fecha": "2026-12-02T14:45:17.000Z",
+   "fecha": "2026-12-03T03:15:17.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "“Heroic Charge Tins” Revealed for February Featuring Pikachu ex, Eevee ex, and Mega Rayquaza ex!",
@@ -22,7 +50,7 @@
   {
    "id": "157174",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Clegend-of-the-silver-ocean%E2%80%9D-revealed-for-%E2%80%9Cpocket%E2%80%9D-starring-lugia-ex.157174/",
-   "fecha": "2026-12-02T14:27:02.000Z",
+   "fecha": "2026-12-02T18:12:10.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "“Legend of the Silver Ocean” Revealed for “Pocket” Starring Lugia ex!",
@@ -143,34 +171,6 @@
    "es": {
     "titulo": "«30.º aniversario»: índices de obtención y las cartas más valiosas a nivel mundial: ¡los índices de obtención más generosos de la era moderna!",
     "resumen": "Las tasas de aparición de «30th Celebration» las han determinado nuestros amigos de TCGplayer tras abrir 3.000 sobres en inglés. Como era de esperar, al igual que las «Celebrations» de 2021, esta colección ofrece a los aficionados un fácil acceso a la mayoría de las rarezas, ¡lo que la convierte en una auténtica celebración!"
-   }
-  },
-  {
-   "id": "157155",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cflowing-fists%E2%80%9D-tcg-set-officially-revealed-for-february-full-product-lineup-revealed.157155/",
-   "fecha": "2026-11-21T22:31:46.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Flowing Fists” TCG Set Officially Revealed for February, Full Product Lineup Revealed!",
-    "resumen": "Flowing Fists starring Mega Lucario Z ex has now been officially revealed! It will release on Saturday, February 6th as our seventh English Mega Evolution set. This marks the first time a set will release on a Saturday. TPCi has announced future Pokemon TCG sets will also release on Saturdays."
-   },
-   "es": {
-    "titulo": "¡Se ha presentado oficialmente la colección de cartas «Flowing Fists» para febrero y se ha desvelado la gama completa de productos!",
-    "resumen": "¡Ya se ha presentado oficialmente «Flowing Fists», protagonizada por Mega Lucario Z ex! Saldrá a la venta el sábado 6 de febrero como nuestra séptima colección de megaevoluciones en inglés. Es la primera vez que una colección sale a la venta un sábado. TPCi ha anunciado que las futuras colecciones del Juego de Cartas de Pokémon también saldrán a la venta los sábados."
-   }
-  },
-  {
-   "id": "157151",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cwonderful-waters%E2%80%9D-mini-tins-revealed-for-january.157151/",
-   "fecha": "2026-11-20T01:44:14.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Wonderful Waters” Mini Tins Revealed for January!",
-    "resumen": "A new set of TCG mini tins named \"Wonderful Waters\" will release on January 29th! As usual, they will cost $9.99 each. They'll include two booster packs, a sticker sheet, an art card of the tin's artwork, and a code card. ..."
-   },
-   "es": {
-    "titulo": "¡Ya se han presentado las minilatas «Wonderful Waters» de enero!",
-    "resumen": "¡El 29 de enero saldrá a la venta una nueva colección de minicajas de TCG llamada «Wonderful Waters»! Como es habitual, costarán 9,99 dólares cada una. Incluirán dos sobres, una hoja de pegatinas, una tarjeta con la ilustración de la caja y una tarjeta con un código. ..."
    }
   }
  ]
