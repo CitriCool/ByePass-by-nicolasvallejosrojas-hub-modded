@@ -3,8 +3,22 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-04T20:45:08.810Z",
+ "actualizado": "2026-12-05T02:53:24.800Z",
  "noticias": [
+  {
+   "id": "157177",
+   "url": "https://www.pokebeach.com/forums/threads/bounce-on-it-%E2%80%93-precious-trolley-is-so-back.157177/",
+   "fecha": "2026-12-05T00:51:21.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "Bounce on It! – Precious Trolley is So Back!",
+    "resumen": "Lately I have had a surprising amount of success in my attempts to bring back some old favorites. Today I have two decks to share with you that get a breath of new life with Delta Reign. I was originally just trying these decks out for fun, not expecting them to actually be good."
+   },
+   "es": {
+    "titulo": "¡A por ello! – ¡El carrito Precious vuelve con fuerza!",
+    "resumen": "Últimamente he tenido un éxito sorprendente en mis intentos por recuperar algunos de mis mazos favoritos de antaño. Hoy quiero compartir con vosotros dos mazos que han cobrado nueva vida gracias a Delta Reign. Al principio solo los probaba por diversión, sin esperar que realmente fueran buenos."
+   }
+  },
   {
    "id": "157176",
    "url": "https://www.pokebeach.com/forums/threads/pokemon-center-sending-out-invitations-to-purchase-%E2%80%9C30th-celebration%E2%80%9D-ultra-premium-collections.157176/",
@@ -31,20 +45,6 @@
    "es": {
     "titulo": "¡Se han desvelado las «latas Heroic Charge» de febrero, con Pikachu ex, Eevee ex y Mega Rayquaza ex!",
     "resumen": "¡Ya se han desvelado las cajas de primavera de 2027, que incluyen a Pikachu ex, Eevee ex y Mega Rayquaza ex! Se llamarán «Heroic Charge Tins» y saldrán a la venta el 12 de febrero a un precio de 26,99 $ cada una. Cada una incluirá dos sobres de «Flowing Fists», un sobre de «Delta Reign» y un sobre de «Pitch Black». ..."
-   }
-  },
-  {
-   "id": "157177",
-   "url": "https://www.pokebeach.com/forums/threads/bounce-on-it-%E2%80%93-precious-trolley-is-so-back.157177/",
-   "fecha": "2026-12-03T16:10:17.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "Bounce on It! – Precious Trolley is So Back!",
-    "resumen": "Lately I have had a surprising amount of success in my attempts to bring back some old favorites. Today I have two decks to share with you that get a breath of new life with Delta Reign. I was originally just trying these decks out for fun, not expecting them to actually be good."
-   },
-   "es": {
-    "titulo": "¡A por ello! – ¡El carrito Precious vuelve con fuerza!",
-    "resumen": "Últimamente he tenido un éxito sorprendente en mis intentos por recuperar algunos de mis mazos favoritos de antaño. Hoy quiero compartir con vosotros dos mazos que han cobrado nueva vida gracias a Delta Reign. Al principio solo los probaba por diversión, sin esperar que realmente fueran buenos."
    }
   },
   {
