@@ -3,8 +3,22 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-05T02:53:24.800Z",
+ "actualizado": "2026-12-05T11:51:00.525Z",
  "noticias": [
+  {
+   "id": "157176",
+   "url": "https://www.pokebeach.com/forums/threads/pokemon-center-sending-out-invitations-to-purchase-%E2%80%9C30th-celebration%E2%80%9D-ultra-premium-collections.157176/",
+   "fecha": "2026-12-05T03:08:11.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "Pokemon Center Sending Out Invitations to Purchase “30th Celebration” Ultra-Premium Collections!",
+    "resumen": "The Pokemon Center is now sending out e-mails with invitation links to purchase the 30th Celebration Ultra-Premium Collections! The bundle includes the day and night versions for $359.98 MSRP, or about $400 after taxes."
+   },
+   "es": {
+    "titulo": "¡El Pokémon Center está enviando invitaciones para adquirir las colecciones «30.º aniversario» Ultra-Premium!",
+    "resumen": "¡El Pokémon Center ya está enviando correos electrónicos con enlaces de invitación para comprar las colecciones «Ultra-Premium» de la celebración del 30.º aniversario! El pack incluye las versiones diurna y nocturna por un PVP de 359,98 dólares, lo que supone unos 400 dólares con impuestos incluidos."
+   }
+  },
   {
    "id": "157177",
    "url": "https://www.pokebeach.com/forums/threads/bounce-on-it-%E2%80%93-precious-trolley-is-so-back.157177/",
@@ -17,20 +31,6 @@
    "es": {
     "titulo": "¡A por ello! – ¡El carrito Precious vuelve con fuerza!",
     "resumen": "Últimamente he tenido un éxito sorprendente en mis intentos por recuperar algunos de mis mazos favoritos de antaño. Hoy quiero compartir con vosotros dos mazos que han cobrado nueva vida gracias a Delta Reign. Al principio solo los probaba por diversión, sin esperar que realmente fueran buenos."
-   }
-  },
-  {
-   "id": "157176",
-   "url": "https://www.pokebeach.com/forums/threads/pokemon-center-sending-out-invitations-to-purchase-%E2%80%9C30th-celebration%E2%80%9D-ultra-premium-collections.157176/",
-   "fecha": "2026-12-04T14:17:39.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "Pokemon Center Sending Out Invitations to Purchase “30th Celebration” Ultra-Premium Collections!",
-    "resumen": "The Pokemon Center is now sending out e-mails with invitation links to purchase the 30th Celebration Ultra-Premium Collections! The bundle includes the day and night versions for $359.98 MSRP, or about $400 after taxes."
-   },
-   "es": {
-    "titulo": "¡El Pokémon Center está enviando invitaciones para adquirir las colecciones «30.º aniversario» Ultra-Premium!",
-    "resumen": "¡El Pokémon Center ya está enviando correos electrónicos con enlaces de invitación para comprar las colecciones «Ultra-Premium» de la celebración del 30.º aniversario! El pack incluye las versiones diurna y nocturna por un PVP de 359,98 dólares, lo que supone unos 400 dólares con impuestos incluidos."
    }
   },
   {
