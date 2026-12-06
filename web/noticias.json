@@ -3,8 +3,22 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-05T20:25:07.424Z",
+ "actualizado": "2026-12-06T02:19:11.787Z",
  "noticias": [
+  {
+   "id": "157183",
+   "url": "https://www.pokebeach.com/forums/threads/pokemon-center-tcg-merchandise-revealed-for-december.157183/",
+   "fecha": "2026-12-05T23:43:05.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "Pokemon Center TCG Merchandise Revealed for December!",
+    "resumen": "Japan's Pokemon Centers will release new TCG accessories on December 11th. Many of the sleeve designs have already released in the past, but these upcoming releases feature different border colors. Thus, they serve more as re-releases. Deck Sleeves Run Pikachu & Snorlax[/b]889 yen ($6)..."
+   },
+   "es": {
+    "titulo": "¡Ya se han desvelado los productos del Juego de Cartas de Pokémon del Pokémon Center para diciembre!",
+    "resumen": "Los Centros Pokémon de Japón lanzarán nuevos accesorios para el juego de cartas coleccionables el 11 de diciembre. Muchos de los diseños de las fundas ya se han comercializado anteriormente, pero estos próximos lanzamientos presentan colores de borde diferentes. Por lo tanto, se trata más bien de reediciones. Fundas para mazos con Pikachu y Snorlax[/b] 889 yenes (6 dólares)..."
+   }
+  },
   {
    "id": "157176",
    "url": "https://www.pokebeach.com/forums/threads/pokemon-center-sending-out-invitations-to-purchase-%E2%80%9C30th-celebration%E2%80%9D-ultra-premium-collections.157176/",
@@ -157,20 +171,6 @@
    "es": {
     "titulo": "Se revelan cuatro cartas «Aura Seeker» de rareza secreta: ¡Blastoise, Hatterene, Hawlucha y Mega Lucario Z ex!",
     "resumen": "Creatures ha revelado oficialmente tres cartas raras con ilustración y una carta rara con ilustración especial de «Aura Seeker». La expansión saldrá a la venta en Japón el 27 de noviembre. En inglés, las cartas se incluirán en nuestra colección «Flowing Fists» el 5 de febrero. #081: Blastoise[/b]Rareza: ARIllus. Nurikabe..."
-   }
-  },
-  {
-   "id": "157056",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9C30th-celebration%E2%80%9D-pull-rates-and-most-valuable-cards-worldwide-friendliest-pull-rates-of-the-modern-era.157056/",
-   "fecha": "2026-11-24T16:05:43.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“30th Celebration” Pull Rates and Most Valuable Cards Worldwide: Friendliest Pull Rates of the Modern Era!",
-    "resumen": "The pull rates for 30th Celebration have been determined by our friends at TCGplayer after opening 3,000 English booster packs. As expected, like 2021's Celebrations, the set gives fans easy access to most rarities -- making it a true celebration!"
-   },
-   "es": {
-    "titulo": "«30.º aniversario»: índices de obtención y las cartas más valiosas a nivel mundial: ¡los índices de obtención más generosos de la era moderna!",
-    "resumen": "Las tasas de aparición de «30th Celebration» las han determinado nuestros amigos de TCGplayer tras abrir 3.000 sobres en inglés. Como era de esperar, al igual que las «Celebrations» de 2021, esta colección ofrece a los aficionados un fácil acceso a la mayoría de las rarezas, ¡lo que la convierte en una auténtica celebración!"
    }
   }
  ]
