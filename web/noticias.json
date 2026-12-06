@@ -3,12 +3,26 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-06T11:47:28.961Z",
+ "actualizado": "2026-12-06T20:27:02.437Z",
  "noticias": [
+  {
+   "id": "157186",
+   "url": "https://www.pokebeach.com/forums/threads/china-enters-the-mega-era-with-%E2%80%9Csoaring-above-the-rest%E2%80%9D-set-featuring-exclusive-mega-mawile-ex.157186/",
+   "fecha": "2026-12-06T20:17:55.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "China Enters the MEGA Era with “Soaring Above the Rest” Set Featuring Exclusive Mega Mawile ex!",
+    "resumen": "Soaring Above the Rest (超群划空) starring Mega Dragonite ex will kick off the MEGA era in mainland China on January 15th! The set will combine a selection of cards from Japan’s Mega Brave & Mega Symphonia, Inferno X, and MEGA Dream ex. Booster packs will be available in the usual 5-card and 20-card configurations. ..."
+   },
+   "es": {
+    "titulo": "¡China entra en la era MEGA con el set «Soaring Above the Rest», que incluye una Mega Mawile ex exclusiva!",
+    "resumen": "¡«Soaring Above the Rest» (超群划空), protagonizada por Mega Dragonite ex, dará inicio a la era MEGA en China continental el 15 de enero! La colección combinará una selección de cartas de las series japonesas «Mega Brave & Mega Symphonia», «Inferno X» y «MEGA Dream ex». Los sobres estarán disponibles en los formatos habituales de 5 y 20 cartas. ..."
+   }
+  },
   {
    "id": "157183",
    "url": "https://www.pokebeach.com/forums/threads/pokemon-center-tcg-merchandise-revealed-for-december.157183/",
-   "fecha": "2026-12-06T11:33:01.000Z",
+   "fecha": "2026-12-06T18:59:45.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "Pokemon Center TCG Merchandise Revealed for December!",
@@ -157,20 +171,6 @@
    "es": {
     "titulo": "«Aura Seeker»: ¡Se han revelado las 78 cartas de la colección principal!",
     "resumen": "¡Ya se han revelado oficialmente las 78 cartas principales de la expansión «Aura Seeker»! La expansión tiene como protagonista a Mega Lucario Z ex y saldrá a la venta en Japón el 27 de noviembre como su séptima expansión de megaevoluciones. Se trata de la primera expansión que incluye las megaevoluciones Z del DLC «Mega Dimension». ..."
-   }
-  },
-  {
-   "id": "157161",
-   "url": "https://www.pokebeach.com/forums/threads/four-%E2%80%9Caura-seeker%E2%80%9D-secret-rares-revealed-blastoise-hatterene-hawlucha-mega-lucario-z-ex.157161/",
-   "fecha": "2026-11-25T23:17:16.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "Four “Aura Seeker” Secret Rares Revealed: Blastoise, Hatterene, Hawlucha, Mega Lucario Z ex!",
-    "resumen": "Creatures has officially revealed three Illustration Rares and one Special Illustration Rare from Aura Seeker. The set will release in Japan on November 27th. In English we'll get the cards in our Flowing Fists set on February 5th. #081: Blastoise[/b]Rarity: ARIllus. Nurikabe..."
-   },
-   "es": {
-    "titulo": "Se revelan cuatro cartas «Aura Seeker» de rareza secreta: ¡Blastoise, Hatterene, Hawlucha y Mega Lucario Z ex!",
-    "resumen": "Creatures ha revelado oficialmente tres cartas raras con ilustración y una carta rara con ilustración especial de «Aura Seeker». La expansión saldrá a la venta en Japón el 27 de noviembre. En inglés, las cartas se incluirán en nuestra colección «Flowing Fists» el 5 de febrero. #081: Blastoise[/b]Rareza: ARIllus. Nurikabe..."
    }
   }
  ]
