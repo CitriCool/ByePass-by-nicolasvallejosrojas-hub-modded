@@ -3,12 +3,12 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-06T20:27:02.437Z",
+ "actualizado": "2026-12-07T02:30:58.515Z",
  "noticias": [
   {
    "id": "157186",
    "url": "https://www.pokebeach.com/forums/threads/china-enters-the-mega-era-with-%E2%80%9Csoaring-above-the-rest%E2%80%9D-set-featuring-exclusive-mega-mawile-ex.157186/",
-   "fecha": "2026-12-06T20:17:55.000Z",
+   "fecha": "2026-12-07T01:46:34.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "China Enters the MEGA Era with “Soaring Above the Rest” Set Featuring Exclusive Mega Mawile ex!",
@@ -20,9 +20,23 @@
    }
   },
   {
+   "id": "157175",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cheroic-charge-tins%E2%80%9D-revealed-for-february-featuring-pikachu-ex-eevee-ex-and-mega-rayquaza-ex.157175/",
+   "fecha": "2026-12-06T21:35:06.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“Heroic Charge Tins” Revealed for February Featuring Pikachu ex, Eevee ex, and Mega Rayquaza ex!",
+    "resumen": "The spring 2027 tins have been revealed, featuring Pikachu ex, Eevee ex, and Mega Rayquaza ex! They will be named the \"Heroic Charge Tins\" and will release on February 12th for $26.99 each. Each will come with two Flowing Fists booster packs, a Delta Reign booster pack, and a Pitch Black booster pack. ..."
+   },
+   "es": {
+    "titulo": "¡Se han desvelado las «latas Heroic Charge» de febrero, con Pikachu ex, Eevee ex y Mega Rayquaza ex!",
+    "resumen": "¡Ya se han desvelado las cajas de primavera de 2027, que incluyen a Pikachu ex, Eevee ex y Mega Rayquaza ex! Se llamarán «Heroic Charge Tins» y saldrán a la venta el 12 de febrero a un precio de 26,99 $ cada una. Cada una incluirá dos sobres de «Flowing Fists», un sobre de «Delta Reign» y un sobre de «Pitch Black». ..."
+   }
+  },
+  {
    "id": "157183",
    "url": "https://www.pokebeach.com/forums/threads/pokemon-center-tcg-merchandise-revealed-for-december.157183/",
-   "fecha": "2026-12-06T18:59:45.000Z",
+   "fecha": "2026-12-06T21:28:50.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "Pokemon Center TCG Merchandise Revealed for December!",
@@ -59,20 +73,6 @@
    "es": {
     "titulo": "¡A por ello! – ¡El carrito Precious vuelve con fuerza!",
     "resumen": "Últimamente he tenido un éxito sorprendente en mis intentos por recuperar algunos de mis mazos favoritos de antaño. Hoy quiero compartir con vosotros dos mazos que han cobrado nueva vida gracias a Delta Reign. Al principio solo los probaba por diversión, sin esperar que realmente fueran buenos."
-   }
-  },
-  {
-   "id": "157175",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cheroic-charge-tins%E2%80%9D-revealed-for-february-featuring-pikachu-ex-eevee-ex-and-mega-rayquaza-ex.157175/",
-   "fecha": "2026-12-04T03:17:27.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Heroic Charge Tins” Revealed for February Featuring Pikachu ex, Eevee ex, and Mega Rayquaza ex!",
-    "resumen": "The spring 2027 tins have been revealed, featuring Pikachu ex, Eevee ex, and Mega Rayquaza ex! They will be named the \"Heroic Charge Tins\" and will release on February 12th for $26.99 each. Each will come with two Flowing Fists booster packs, a Delta Reign booster pack, and a Pitch Black booster pack. ..."
-   },
-   "es": {
-    "titulo": "¡Se han desvelado las «latas Heroic Charge» de febrero, con Pikachu ex, Eevee ex y Mega Rayquaza ex!",
-    "resumen": "¡Ya se han desvelado las cajas de primavera de 2027, que incluyen a Pikachu ex, Eevee ex y Mega Rayquaza ex! Se llamarán «Heroic Charge Tins» y saldrán a la venta el 12 de febrero a un precio de 26,99 $ cada una. Cada una incluirá dos sobres de «Flowing Fists», un sobre de «Delta Reign» y un sobre de «Pitch Black». ..."
    }
   },
   {
