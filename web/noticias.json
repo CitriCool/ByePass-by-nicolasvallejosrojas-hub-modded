@@ -3,12 +3,12 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-07T02:30:58.515Z",
+ "actualizado": "2026-12-07T13:12:22.873Z",
  "noticias": [
   {
    "id": "157186",
    "url": "https://www.pokebeach.com/forums/threads/china-enters-the-mega-era-with-%E2%80%9Csoaring-above-the-rest%E2%80%9D-set-featuring-exclusive-mega-mawile-ex.157186/",
-   "fecha": "2026-12-07T01:46:34.000Z",
+   "fecha": "2026-12-07T13:07:09.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "China Enters the MEGA Era with “Soaring Above the Rest” Set Featuring Exclusive Mega Mawile ex!",
@@ -17,6 +17,20 @@
    "es": {
     "titulo": "¡China entra en la era MEGA con el set «Soaring Above the Rest», que incluye una Mega Mawile ex exclusiva!",
     "resumen": "¡«Soaring Above the Rest» (超群划空), protagonizada por Mega Dragonite ex, dará inicio a la era MEGA en China continental el 15 de enero! La colección combinará una selección de cartas de las series japonesas «Mega Brave & Mega Symphonia», «Inferno X» y «MEGA Dream ex». Los sobres estarán disponibles en los formatos habituales de 5 y 20 cartas. ..."
+   }
+  },
+  {
+   "id": "157176",
+   "url": "https://www.pokebeach.com/forums/threads/pokemon-center-sending-out-invitations-to-purchase-%E2%80%9C30th-celebration%E2%80%9D-ultra-premium-collections.157176/",
+   "fecha": "2026-12-07T09:21:27.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "Pokemon Center Sending Out Invitations to Purchase “30th Celebration” Ultra-Premium Collections!",
+    "resumen": "The Pokemon Center is now sending out e-mails with invitation links to purchase the 30th Celebration Ultra-Premium Collections! The bundle includes the day and night versions for $359.98 MSRP, or about $400 after taxes."
+   },
+   "es": {
+    "titulo": "¡El Pokémon Center está enviando invitaciones para adquirir las colecciones «30.º aniversario» Ultra-Premium!",
+    "resumen": "¡El Pokémon Center ya está enviando correos electrónicos con enlaces de invitación para comprar las colecciones «Ultra-Premium» de la celebración del 30.º aniversario! El pack incluye las versiones diurna y nocturna por un PVP de 359,98 dólares, lo que supone unos 400 dólares con impuestos incluidos."
    }
   },
   {
@@ -45,20 +59,6 @@
    "es": {
     "titulo": "¡Ya se han desvelado los productos del Juego de Cartas de Pokémon del Pokémon Center para diciembre!",
     "resumen": "Los Centros Pokémon de Japón lanzarán nuevos accesorios para el juego de cartas coleccionables el 11 de diciembre. Muchos de los diseños de las fundas ya se han comercializado anteriormente, pero estos próximos lanzamientos presentan colores de borde diferentes. Por lo tanto, se trata más bien de reediciones. Fundas para mazos con Pikachu y Snorlax[/b] 889 yenes (6 dólares)..."
-   }
-  },
-  {
-   "id": "157176",
-   "url": "https://www.pokebeach.com/forums/threads/pokemon-center-sending-out-invitations-to-purchase-%E2%80%9C30th-celebration%E2%80%9D-ultra-premium-collections.157176/",
-   "fecha": "2026-12-05T16:50:41.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "Pokemon Center Sending Out Invitations to Purchase “30th Celebration” Ultra-Premium Collections!",
-    "resumen": "The Pokemon Center is now sending out e-mails with invitation links to purchase the 30th Celebration Ultra-Premium Collections! The bundle includes the day and night versions for $359.98 MSRP, or about $400 after taxes."
-   },
-   "es": {
-    "titulo": "¡El Pokémon Center está enviando invitaciones para adquirir las colecciones «30.º aniversario» Ultra-Premium!",
-    "resumen": "¡El Pokémon Center ya está enviando correos electrónicos con enlaces de invitación para comprar las colecciones «Ultra-Premium» de la celebración del 30.º aniversario! El pack incluye las versiones diurna y nocturna por un PVP de 359,98 dólares, lo que supone unos 400 dólares con impuestos incluidos."
    }
   },
   {
