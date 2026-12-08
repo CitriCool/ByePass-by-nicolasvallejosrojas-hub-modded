@@ -3,12 +3,26 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-08T04:20:22.977Z",
+ "actualizado": "2026-12-08T18:14:26.258Z",
  "noticias": [
+  {
+   "id": "157192",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cpokemon-wild-card%E2%80%9D-tcg-movie-to-release-in-summer-2027-new-trailer-released.157192/",
+   "fecha": "2026-12-08T17:49:31.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“Pokemon: Wild Card” TCG Movie to Release in Summer 2027, New Trailer Released!",
+    "resumen": "A new trailer for the Pokemon TCG movie Pokemon: Wild Card has just released! It will hit theaters in Japan in summer 2027. The human protagonist is named Mikiya, who travels across real-world Japan competing in Pokemon TCG battles."
+   },
+   "es": {
+    "titulo": "La película del juego de cartas «Pokémon: Wild Card» se estrenará en verano de 2027. ¡Ya se ha publicado un nuevo tráiler!",
+    "resumen": "¡Acaba de salir un nuevo tráiler de la película del Juego de Cartas de Pokémon, «Pokémon: Wild Card»! Llegará a los cines de Japón en el verano de 2027. El protagonista humano se llama Mikiya, que recorre el Japón real participando en combates del Juego de Cartas de Pokémon."
+   }
+  },
   {
    "id": "157186",
    "url": "https://www.pokebeach.com/forums/threads/china-enters-the-mega-era-with-%E2%80%9Csoaring-above-the-rest%E2%80%9D-set-featuring-exclusive-mega-mawile-ex.157186/",
-   "fecha": "2026-12-08T00:50:38.000Z",
+   "fecha": "2026-12-08T13:58:10.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "China Enters the MEGA Era with “Soaring Above the Rest” Set Featuring Exclusive Mega Mawile ex!",
@@ -157,20 +171,6 @@
    "es": {
     "titulo": "Talonflame ex alza el vuelo: un análisis de la carta más poderosa de Delta Reign",
     "resumen": "Hola, lectores de PokeBeach, aquí SmartTCG. ¡Estoy encantado de volver a escribir otro artículo para todos vosotros! Ahora que por fin tenemos entre manos la nueva expansión «Delta Reign», he dedicado muchísimo tiempo a probar las nuevas cartas, explorar diferentes ideas de mazos y averiguar cómo va a influir esta expansión en el mundo competitivo del Juego de Cartas de Pokémon…"
-   }
-  },
-  {
-   "id": "157157",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Caura-seeker%E2%80%9D-all-78-main-set-cards-revealed.157157/",
-   "fecha": "2026-11-26T05:45:14.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Aura Seeker” All 78 Main Set Cards Revealed!",
-    "resumen": "All 78 main set cards from Aura Seeker have been officially revealed! The set stars Mega Lucario Z ex and will release in Japan on November 27th as their seventh Mega Evolution set. This is the first set to feature the Z Mega Evolutions from the Mega Dimension DLC. ..."
-   },
-   "es": {
-    "titulo": "«Aura Seeker»: ¡Se han revelado las 78 cartas de la colección principal!",
-    "resumen": "¡Ya se han revelado oficialmente las 78 cartas principales de la expansión «Aura Seeker»! La expansión tiene como protagonista a Mega Lucario Z ex y saldrá a la venta en Japón el 27 de noviembre como su séptima expansión de megaevoluciones. Se trata de la primera expansión que incluye las megaevoluciones Z del DLC «Mega Dimension». ..."
    }
   }
  ]
