@@ -3,12 +3,26 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-14T13:57:19.986Z",
+ "actualizado": "2026-12-15T11:59:08.088Z",
  "noticias": [
+  {
+   "id": "157198",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cflowing-fists%E2%80%9D-preorders-now-live-on-pokemon-center.157198/",
+   "fecha": "2026-12-15T02:15:02.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“Flowing Fists” Preorders Now Live on Pokemon Center!",
+    "resumen": "Preorders for select Flowing Fists products are now available on the Pokemon Center. Do not click these links until you've passed the queue: Pokemon Center Elite Trainer Box (limit 2) Booster Bundle (limit 3) Booster Box (limit 1) The set officially releases on February 6th. Thus, preorders opened 54 days early."
+   },
+   "es": {
+    "titulo": "¡Ya están disponibles las reservas de «Flowing Fists» en el Pokémon Center!",
+    "resumen": "Ya están disponibles en el Pokémon Center las reservas de determinados productos de «Flowing Fists». No hagas clic en estos enlaces hasta que hayas pasado la cola: Caja de Entrenador Élite del Pokémon Center (límite de 2), Paquete de sobres (límite de 3) y Caja de sobres (límite de 1). La colección sale oficialmente a la venta el 6 de febrero. Por lo tanto, las reservas se han abierto con 54 días de antelación."
+   }
+  },
   {
    "id": "157192",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cpokemon-wild-card%E2%80%9D-tcg-movie-to-release-in-summer-2027-new-trailer-released.157192/",
-   "fecha": "2026-12-14T03:59:31.000Z",
+   "fecha": "2026-12-14T15:41:51.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "“Pokemon: Wild Card” TCG Movie to Release in Summer 2027, New Trailer Released!",
@@ -157,20 +171,6 @@
    "es": {
     "titulo": "¡Los productos de la colección de cartas de Oro y Plata saldrán a la venta junto con la serie Pokémon ex★!",
     "resumen": "Tal y como se informó a principios de esta semana, la nueva serie Pokémon ex★ saldrá a la venta en Japón el 21 de mayo con tres colecciones: «Magma Heartbeat», «Lightning Impact» y «Aurora Ripples», protagonizadas por Entei, Raikou y Suicune, respectivamente. Esta es la primera vez que se lanzan tres colecciones del juego de cartas el mismo día. ..."
-   }
-  },
-  {
-   "id": "157169",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Caura-seeker%E2%80%9D-all-36-secret-rares-revealed-tcg-release-schedule-through-mid-2027.157169/",
-   "fecha": "2026-11-29T14:38:50.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Aura Seeker” All 36 Secret Rares Revealed, TCG Release Schedule Through Mid-2027",
-    "resumen": "We now have all 36 secret rares from Aura Seeker! The set releases in Japan this Friday, November 27th, as the last regular set of the MEGA series. All of its main set cards were officially revealed last week. #079: Bellsprout[/b]Rarity: ARIllus. okayamatakatoshi ..."
-   },
-   "es": {
-    "titulo": "«Aura Seeker»: se revelan las 36 cartas raras secretas; calendario de lanzamientos del juego de cartas hasta mediados de 2027",
-    "resumen": "¡Ya tenemos las 36 cartas raras secretas de «Aura Seeker»! La expansión sale a la venta en Japón este viernes, 27 de noviembre, como la última expansión regular de la serie MEGA. Todas las cartas de la expansión principal se revelaron oficialmente la semana pasada. #079: Bellsprout[/b]Rareza: ARIllus. okayamatakatoshi ..."
    }
   }
  ]
