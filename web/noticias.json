@@ -3,12 +3,12 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-16T05:54:41.473Z",
+ "actualizado": "2026-12-16T17:08:28.707Z",
  "noticias": [
   {
    "id": "157206",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Clegend-of-the-silver-ocean%E2%80%9D-all-132-cards-revealed-from-%E2%80%9Cpocket-%E2%80%9D.157206/",
-   "fecha": "2026-12-16T04:14:13.000Z",
+   "fecha": "2026-12-16T16:16:59.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "“Legend of the Silver Ocean” All 132 Cards Revealed from “Pocket!”",
@@ -17,6 +17,20 @@
    "es": {
     "titulo": "«La leyenda del océano plateado»: ¡«Pocket!» desvela las 132 cartas!",
     "resumen": "¡Ya está disponible en Pokémon TCG Pocket la expansión «La leyenda del océano plateado» con Lugia ex! Se trata de la segunda expansión del nuevo bloque C. La expansión contiene un total de 132 cartas, entre las que se incluyen 88 cartas de la expansión principal y 44 cartas raras secretas..."
+   }
+  },
+  {
+   "id": "157198",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cflowing-fists%E2%80%9D-preorders-now-live-on-pokemon-center.157198/",
+   "fecha": "2026-12-16T13:11:19.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“Flowing Fists” Preorders Now Live on Pokemon Center!",
+    "resumen": "Preorders for select Flowing Fists products are now available on the Pokemon Center. Do not click these links until you've passed the queue: Pokemon Center Elite Trainer Box (limit 2) Booster Bundle (limit 3) Booster Box (limit 1) The set officially releases on February 6th. Thus, preorders opened 54 days early."
+   },
+   "es": {
+    "titulo": "¡Ya están disponibles las reservas de «Flowing Fists» en el Pokémon Center!",
+    "resumen": "Ya están disponibles en el Pokémon Center las reservas de determinados productos de «Flowing Fists». No hagas clic en estos enlaces hasta que hayas pasado la cola: Caja de Entrenador Élite del Pokémon Center (límite de 2), Paquete de sobres (límite de 3) y Caja de sobres (límite de 1). La colección sale oficialmente a la venta el 6 de febrero. Por lo tanto, las reservas se han abierto con 54 días de antelación."
    }
   },
   {
@@ -31,20 +45,6 @@
    "es": {
     "titulo": "¡China entra en la era MEGA con el set «Soaring Above the Rest», que incluye una Mega Mawile ex exclusiva!",
     "resumen": "¡«Soaring Above the Rest» (超群划空), protagonizada por Mega Dragonite ex, dará inicio a la era MEGA en China continental el 15 de enero! La colección combinará una selección de cartas de las series japonesas «Mega Brave & Mega Symphonia», «Inferno X» y «MEGA Dream ex». Los sobres estarán disponibles en los formatos habituales de 5 y 20 cartas. ..."
-   }
-  },
-  {
-   "id": "157198",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cflowing-fists%E2%80%9D-preorders-now-live-on-pokemon-center.157198/",
-   "fecha": "2026-12-15T17:53:11.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Flowing Fists” Preorders Now Live on Pokemon Center!",
-    "resumen": "Preorders for select Flowing Fists products are now available on the Pokemon Center. Do not click these links until you've passed the queue: Pokemon Center Elite Trainer Box (limit 2) Booster Bundle (limit 3) Booster Box (limit 1) The set officially releases on February 6th. Thus, preorders opened 54 days early."
-   },
-   "es": {
-    "titulo": "¡Ya están disponibles las reservas de «Flowing Fists» en el Pokémon Center!",
-    "resumen": "Ya están disponibles en el Pokémon Center las reservas de determinados productos de «Flowing Fists». No hagas clic en estos enlaces hasta que hayas pasado la cola: Caja de Entrenador Élite del Pokémon Center (límite de 2), Paquete de sobres (límite de 3) y Caja de sobres (límite de 1). La colección sale oficialmente a la venta el 6 de febrero. Por lo tanto, las reservas se han abierto con 54 días de antelación."
    }
   },
   {
