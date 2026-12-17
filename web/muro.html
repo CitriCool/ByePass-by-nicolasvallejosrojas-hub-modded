@@ -23,22 +23,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="tema.js?v=2efd744ba33e"></script>
+<script src="tema.js?v=20c36dab0fd7"></script>
 <title>ByePass — Inicio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=2efd744ba33e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
+<link rel="stylesheet" href="tokens.css?v=20c36dab0fd7">
+<link rel="stylesheet" href="estilo.css?v=20c36dab0fd7">
 <!-- ▌BLOQUE 1 · Estilos del muro — Rejilla de tres columnas, perfil, publicaciones, en vivo e insignias. -->
 
-<link rel="stylesheet" href="/paginas/muro.css?v=2efd744ba33e">
-<link rel="stylesheet" href="/sistema.css?v=2efd744ba33e">
-<script src="/sistema.js?v=2efd744ba33e" defer></script>
+<link rel="stylesheet" href="/paginas/muro.css?v=20c36dab0fd7">
+<link rel="stylesheet" href="/paginas/coleccion.css?v=20c36dab0fd7">
+<link rel="stylesheet" href="/sistema.css?v=20c36dab0fd7">
+<script src="/sistema.js?v=20c36dab0fd7" defer></script>
 </head>
 <body data-pagina="muro">
 
 <header class="barra vidrio">
   <div class="dentro">
-    <a class="logo bp-brand" href="muro.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-4 -1.5 44 44" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g transform="rotate(4 18 38)"><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a>
+    <a class="logo bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a>
     <input id="buscar" type="search" placeholder="Buscar un jugador en el historial" aria-label="Buscar un jugador en el historial">
     <div class="yo">
       <span id="miNombre"></span>
@@ -51,6 +54,7 @@
   <div class="dentro">
     <button data-tab="inicio" class="on">Inicio</button>
     <button data-tab="perfil">Mi perfil</button>
+    <button data-tab="coleccion">Mi colección</button>
     <button data-tab="vivo">En vivo</button>
   </div>
 </nav>
@@ -76,6 +80,11 @@
         <li class="oculto" id="liPedir"><a href="cuenta.html#tienda" id="aPedir">Pedir una tienda</a></li>
         <li class="oculto" id="liHerr"><a href="herramientas.html" id="aHerr">Herramientas de administrador</a></li>
         <li><a href="mazos.html" id="aMazos">Mis mazos</a></li>
+        <li><a href="partidas.html" id="aPartidas">Mis partidas</a></li>
+        <li><a href="#coleccion">Mi colección</a></li>
+        <li><a href="temporada.html" id="aTemporada">Temporada 2027</a></li>
+        <li><a href="meta-chile.html" id="aMetaCl">Meta de Chile</a></li>
+        <li><a href="blog.html">Blog</a></li>
         <li class="oculto" id="liRulings"><a href="rulings.html" id="aRulings">Rulings</a></li>
         <li><a href="cuenta.html#ajustes" id="aCuenta">Ajustes</a></li>
         <li><button type="button" id="bTema" aria-pressed="false"></button></li>
@@ -99,9 +108,19 @@
   <!-- ================= columna central ================= -->
   <main>
     <div class="aviso accion oculto" id="avisoCorreo" role="status"></div>
+    <div class="aviso accion oculto" id="avisoPartidas" role="status"></div>
+    <div class="aviso accion oculto" id="avisoIdTodas" role="status"></div>
     <section id="tabInicio" aria-labelledby="hInicio">
       <h1 class="solo-lector" id="hInicio">Inicio</h1>
       <div id="muro" aria-live="polite"></div>
+      <!-- Noticias de Pokémon TCG: las pinta noticias.js (el mismo de la portada); sin noticias, no aparece. -->
+      <div class="bloque noticias oculto" id="noticias" data-pocas="3">
+        <h2 class="conBoton">Lo último del TCG
+          <span class="noticias-lengua" role="group" aria-label="Idioma de las noticias"><button type="button" data-lengua="es" aria-pressed="true">Español</button><button type="button" data-lengua="en" aria-pressed="false">English</button></span></h2>
+        <ul class="noticias-lista" id="noticiasLista"></ul>
+        <div class="noticias-pie"><button class="btn" type="button" id="noticiasMas" hidden>Ver más noticias</button>
+          <p><span id="noticiasNota"></span> Fuente: <a href="https://www.pokebeach.com/" target="_blank" rel="noopener">PokéBeach</a>.</p></div>
+      </div>
     </section>
 
     <section id="tabPerfil" class="oculto" aria-labelledby="hPerfil">
@@ -131,6 +150,10 @@
       <div class="bloque">
         <h2>Mis resultados</h2>
         <div class="cuerpo junto" id="misResultados"></div>
+      </div>
+      <div class="bloque oculto" id="bEresTu">
+        <h2>¿Eres tú?</h2>
+        <div class="cuerpo junto" id="eresTu"></div>
       </div>
       <div class="bloque">
         <h2>Rachas</h2>
@@ -173,6 +196,9 @@
       </div>
     </section>
 
+    <!-- Mi colección: la arma coleccion.js la primera vez que se abre la pestaña (es privada: colecciones/<uid>). -->
+    <section id="tabColeccion" class="oculto" aria-label="Mi colección"></section>
+
     <section id="tabVivo" class="oculto" aria-labelledby="hVivo">
       <h1 class="solo-lector" id="hVivo">En vivo</h1>
       <div class="seg" id="vivoElegir" role="group" aria-label="Tienda en vivo" hidden></div>
@@ -210,23 +236,25 @@
 <dialog class="hojaIns" id="dlgIns" aria-labelledby="dlgTitulo"><div id="dlgCuerpo"></div></dialog>
 <dialog class="celebra" id="dlgNueva" aria-labelledby="celTitulo"><div class="rayos"></div><div id="celCuerpo"></div></dialog>
 
-<script src="config.js?v=2efd744ba33e"></script>
+<script src="config.js?v=20c36dab0fd7"></script>
+<script src="noticias.js?v=20c36dab0fd7"></script>
 <!-- ▌BLOQUE 3 · Módulos que usa el muro — Imports de Firebase y módulos compartidos. -->
 <script type="module">
-import { avisarError } from "./errores.js?v=2efd744ba33e";
+import { avisarError } from "./errores.js?v=20c36dab0fd7";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, onValue, get, set, update, serverTimestamp, query, limitToLast }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getAuth, connectAuthEmulator, signOut, onAuthStateChanged, sendEmailVerification }
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, signOut, onAuthStateChanged, sendEmailVerification }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { estaVigente, urlGoogle, fechaLegible, cuantoFalta, ordenar } from "./agenda.js?v=2efd744ba33e";
-import { TIENDA, nombreTienda, iniciales, COLOR_TIENDA } from "./sala.js?v=2efd744ba33e";
-import { nombreMes, claveJugador, porCategoria, CATEGORIAS } from "./clasificacion.js?v=2efd744ba33e";
-import { estoyEnLinea } from "./presencia.js?v=2efd744ba33e";
-import { perfilCompleto } from "./registro.js?v=2efd744ba33e";
-import { leerHistorial } from "./historial.js?v=2efd744ba33e";
-import { vigilar } from "./mantenimiento.js?v=2efd744ba33e";
-import { permanentes, deTienda, medalla, parche, colorTienda, fechaLarga, norm } from "./insignias.js?v=2efd744ba33e";
+import { estaVigente, urlGoogle, fechaLegible, cuantoFalta, ordenar } from "./agenda.js?v=20c36dab0fd7";
+import { TIENDA, nombreTienda, iniciales, COLOR_TIENDA } from "./sala.js?v=20c36dab0fd7";
+import { nombreMes, claveJugador, porCategoria, CATEGORIAS } from "./clasificacion.js?v=20c36dab0fd7";
+import { estoyEnLinea } from "./presencia.js?v=20c36dab0fd7";
+import { perfilCompleto } from "./registro.js?v=20c36dab0fd7";
+import { parecido } from "./jugadores.js?v=20c36dab0fd7";
+import { leerHistorial } from "./historial.js?v=20c36dab0fd7";
+import { vigilar } from "./mantenimiento.js?v=20c36dab0fd7";
+import { permanentes, deTienda, medalla, parche, colorTienda, fechaLarga, norm } from "./insignias.js?v=20c36dab0fd7";
 
 const $ = id => document.getElementById(id);
 /* El muro es el inicio de cada persona y no depende de una tienda. El ?sala= solo cuenta con #jugador=
@@ -240,7 +268,7 @@ if (location.search.includes("sala=")){ const u0 = new URL(location.href); u0.se
    Firebase, enlaces con ?emu y ?sala, perfil pedido por #jugador, estado global. */
 const app  = initializeApp(FIREBASE_CONFIG);
 const db   = getDatabase(app);
-const auth = getAuth(app);
+const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence] });
 auth.languageCode = "es";   // el correo de confirmación, en español
 if (typeof EMULADOR !== "undefined" && EMULADOR){
   connectAuthEmulator(auth, "http://" + EMULADOR.host + ":" + EMULADOR.auth, { disableWarnings: true });
@@ -263,7 +291,7 @@ $("aAjustes").href = "cuenta.html" + qs + "#ajustes";
 $("aPanel").href = "admin.html" + qs;
 $("aPedir").href = "cuenta.html" + qs + "#tienda";
 $("aHerr").href = "herramientas.html" + qs;
-$("aMazos").href = "mazos.html" + qs; $("aRulings").href = "rulings.html" + qs;
+$("aMazos").href = "mazos.html" + qs; $("aPartidas").href = "partidas.html" + qs; $("aMetaCl").href = "meta-chile.html" + (qs.includes("emu=1") ? "?emu=1" : ""); $("aTemporada").href = "temporada.html" + (qs.includes("emu=1") ? "?emu=1" : ""); $("aRulings").href = "rulings.html" + qs;
 /* Modo noche (tema.js): el botón dice lo que hace */
 const pintarTema = () => { const n = temaNoche(); $("bTema").innerHTML = (n ? ICONO_SOL : ICONO_LUNA) + (n ? "Modo día" : "Modo noche"); $("bTema").setAttribute("aria-pressed", n); };
 $("bTema").onclick = () => cambiarTema(); addEventListener("tema", pintarTema); pintarTema();
@@ -276,7 +304,11 @@ let TIENDAS = null, errTienda = "";
 /* ------------------------------------------------------------
    Pestañas
    ------------------------------------------------------------ */
-const TABS = { inicio:"tabInicio", perfil:"tabPerfil", vivo:"tabVivo", jugador:"tabJugador" };
+const TABS = { inicio:"tabInicio", perfil:"tabPerfil", coleccion:"tabColeccion", vivo:"tabVivo", jugador:"tabJugador" };
+/* Mi colección se carga solo si se abre (coleccion.js), y necesita la sesión: si la pestaña se pide antes, espera a onAuthStateChanged. */
+let COLECCION = false;
+const abrirColeccion = () => { if (COLECCION || !usuario || $("tabColeccion").classList.contains("oculto")) return; COLECCION = true;
+  import("./coleccion.js?v=20c36dab0fd7").then(m => m.montar(db, usuario.uid, $("tabColeccion"))).catch(e => { COLECCION = false; avisarError(e); }); };
 let JUGADOR = null;   // el nombre (normalizado) del jugador cuyo perfil se mira
 function verTab(t){
   if (!TABS[t] || (t === "jugador" && !JUGADOR)) t = "inicio";
@@ -291,7 +323,10 @@ function verTab(t){
      dice nombre y récord. */
   $("bFicha").classList.toggle("oculto", t === "perfil");
   document.querySelector(".hoja").classList.toggle("sinDerecha", t === "vivo");
+  /* La colección necesita el ancho entero (carpetas abiertas, sets): sin columnas a los lados. */
+  document.querySelector(".hoja").classList.toggle("ancha", t === "coleccion");
   if (location.hash.slice(1) !== t) history.replaceState(null, "", "#" + t);
+  abrirColeccion();
 }
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => verTab(b.dataset.tab));
 /* Un enlace #jugador=<nombre> abierto con el muro ya cargado solo cambia el #:
@@ -335,10 +370,10 @@ const esMia = p => {
    mismos jugadores salía vacío («Jugador», sin resultados ni rachas). */
 function torneosDeMisTiendas(){
   const out = [];
-  misSalas().forEach(s => {
+  salasPerfil().forEach(s => {
     cargarTienda(s);
     const h = s === MIRA && !(TD[s] && TD[s].hist) ? HIST : TD[s] && TD[s].hist;
-    Object.values(h || {}).forEach(t => out.push({ t, sala: s }));
+    Object.entries(h || {}).forEach(([tid, t]) => out.push({ t, sala: s, tid }));
   });
   return out;
 }
@@ -546,10 +581,47 @@ function pintarPerfil(){
   $("pfFicha").innerHTML = fichaHtml(mios);
   $("misResultados").innerHTML = resultadosHtml(mios,
     '<div class="vacio">Todavía no apareces en ningún torneo archivado.<br>' +
-    "Si la tienda te inscribió con otro nombre, síguela y comparte tu ID: " +
-    "desde ahí tus resultados entran solos.</div>");
+    "Si jugaste con tu nombre escrito de otra forma, mira «¿Eres tú?» o pídele a la tienda que enlace tu resultado. " +
+    "Inscribirte con tu cuenta o compartir tu ID con la tienda hace que entren solos.</div>");
+  pintarEresTu(mios);
   $("misRachas").innerHTML = rachasHtml(rachasDe(esMia), true);
   pintarInsigniasPropias();
+}
+
+/* «¿Eres tú?»: filas sin cuenta de mis tiendas (y de las que jugué) con un nombre parecido al mío
+   (jugadores.js: «Marco» / «Marco B.» / «Benítez Marco» / una letra de diferencia). «Soy yo» le pide a la
+   tienda que la enlace con mi cuenta (reclamos/<tienda>/<uid>/<torneo>~<puesto>); la tienda acepta o
+   rechaza desde su panel. Nunca se enlaza solo: el nombre parecido puede ser otra persona. */
+function pintarEresTu(mios){
+  const yo = perfil && perfil.nombre;
+  if (!yo || HIST === null){ $("bEresTu").classList.add("oculto"); return; }
+  const ya = new Set(mios.map(m => m.torneo));
+  const cand = [];
+  torneosDeMisTiendas().forEach(({ t, sala, tid }) => {
+    if (ya.has(t)) return;   // ya estoy en ese torneo
+    Object.entries(t.standings || {}).forEach(([i, f]) => {
+      if (f && !f.uid && !f.reservado && parecido(f.name, yo)) cand.push({ t, sala, tid, i, f, pedido: !!((TD[sala] || {}).reclamos || {})[tid + "~" + i] });
+    });
+  });
+  $("bEresTu").classList.toggle("oculto", !cand.length);
+  if (!cand.length) return;
+  cand.sort((a, b) => (b.t.fecha || "").localeCompare(a.t.fecha || ""));
+  $("eresTu").innerHTML = '<p class="mtPie">Encontramos resultados con un nombre parecido al tuyo. Si alguno es tuyo, pídele a la tienda que lo pase a tu perfil.</p>' +
+    '<table class="tabla"><tbody>' + cand.slice(0, 8).map((c, n) =>
+      "<tr><td>" + esc(c.f.name) + '<div class="rec">' + esc(c.t.nombre) + " · " + esc(fechaLegible(c.t.fecha)) + " · " + esc(nomTienda(c.sala)) + "</div></td>" +
+      '<td class="pts">' + c.f.place + "º · " + (c.f.w || 0) + "-" + (c.f.l || 0) + "-" + (c.f.t || 0) + "</td>" +
+      '<td class="pts">' + (c.pedido ? '<span class="rec">Pedido a la tienda</span> <button class="btn chico" data-cancelar="' + n + '">Cancelar</button>'
+                                       : '<button class="btn chico" data-soyyo="' + n + '">Soy yo</button>') + "</td></tr>").join("") +
+    "</tbody></table>";
+  const ruta = c => "reclamos/" + c.sala + "/" + usuario.uid + "/" + c.tid + "~" + c.i;
+  $("eresTu").querySelectorAll("[data-soyyo]").forEach(b => b.onclick = () => {
+    const c = cand[+b.dataset.soyyo]; b.disabled = true;
+    set(ref(db, ruta(c)), { nombre: yo.slice(0, 80), fila: String(c.f.name).slice(0, 120), creado: serverTimestamp() })
+      .catch(e => { b.disabled = false; avisarError(e, "No se pudo enviar el pedido. Puedes volver a intentarlo."); });
+  });
+  $("eresTu").querySelectorAll("[data-cancelar]").forEach(b => b.onclick = () => {
+    b.disabled = true; set(ref(db, ruta(cand[+b.dataset.cancelar])), null).catch(e => { b.disabled = false; avisarError(e); });
+  });
 }
 
 function fichaHtml(mios){
@@ -618,10 +690,18 @@ function cargarTienda(sala){
   get(ref(db, "salas/" + sala + "/config")).then(s => listo("cfg", s.val()), () => listo("cfg", null));
   onValue(ref(db, "tiendas/" + sala), s => listo("tienda", s.val() || {}), () => listo("tienda", {}));
   onValue(ref(db, "salas/" + sala + "/agenda"), s => listo("agenda", s.val() || {}), () => listo("agenda", {}));
+  if (usuario) onValue(ref(db, "reclamos/" + sala + "/" + usuario.uid), s => listo("reclamos", s.val() || {}), () => listo("reclamos", {}));
 }
 const cargada = s => !!TD[s] && TD[s].hist !== undefined && TD[s].cfg !== undefined && TD[s].tienda !== undefined;
 let ORGANIZA = {};   // organiza/<uid>: las tiendas que organizo
 const misSalas = () => [...new Set([MIRA, ...Object.keys(TIENDAS || {}), ...Object.keys(ORGANIZA)])].filter(Boolean);
+/* El perfil (resultados, rachas, insignias) lee además las tiendas donde jugué aunque no las siga:
+   jugo/<uid>/<tienda>, que anota la tienda al archivar un torneo con mi cuenta. El muro y En vivo siguen
+   con misSalas: ahí van solo las tiendas elegidas. */
+let JUGO = {};
+/* Mis partidas (para las insignias de Analista y Especialista, solo en el perfil propio) y lo que dejó la tienda para anotar. */
+let MIS_PARTIDAS = {};
+const salasPerfil = () => [...new Set([...misSalas(), ...Object.keys(JUGO)])];
 let pintura = 0;
 function repintarInsignias(){
   cancelAnimationFrame(pintura);
@@ -636,7 +716,7 @@ function insigniasDe(esDe, uid, salas){
   const listas = salas.filter(cargada);
   const perm = permanentes({ tiendas: Object.fromEntries(listas.map(s => [s, TD[s].hist])), esDe,
                              alta: uid && ALTAS ? ALTAS[uid] || null : null, numero: numeroDe(uid),
-                             tester: !!(uid && TESTERS[uid]) });
+                             tester: !!(uid && TESTERS[uid]), partidas: usuario && uid === usuario.uid ? MIS_PARTIDAS : null });
   const grupos = listas.map(sala => {
     const t = TD[sala], perfilT = (t.tienda && t.tienda.perfil) || null, nombre = nombreTienda(perfilT, sala);
     const color = (perfilT && perfilT.color) || COLOR_TIENDA;
@@ -680,7 +760,7 @@ function pintarVitrina(cont, claves, porClave, propia){
 let INS_MIAS = null;
 function pintarInsigniasPropias(){
   if (!usuario) return;
-  const salas = misSalas();
+  const salas = salasPerfil();
   salas.forEach(cargarTienda);
   if (HIST === null || TIENDAS === null || ALTAS === null || !salas.every(cargada)){
     $("insPerm").innerHTML = '<div class="vacio">Cargando…</div>';
@@ -1217,6 +1297,25 @@ $("btnSalir").onclick = () => signOut(auth);
    Recuperar la contraseña depende de que el correo sea de verdad de quien se
    registró. No se bloquea nada: se avisa hasta que lo confirme. Las cuentas
    de antes del 25-09 también lo ven, y piden el enlace desde acá. */
+/* Invitación a «Que todas las tiendas de ByePass reconozcan mis torneos» (Ajustes → Privacidad; functions/idtodas.js): a quien tiene
+   su ID y no lo ha encendido, hasta que lo encienda o diga «Ahora no» (en este navegador). */
+function pintarIdTodas(){
+  const a = $("avisoIdTodas");
+  let no = false;
+  try { no = localStorage.getItem("avisoIdTodas") === "no"; } catch(e){}
+  const ver = !!(perfil && perfil.playerId && !perfil.idTodas && !no);
+  a.classList.toggle("oculto", !ver);
+  if (!ver) return;
+  a.innerHTML = "<b>¿Juegas en tiendas que no sigues?</b> Activa que todas las tiendas de ByePass reconozcan tus torneos con tu ID: " +
+    "se lo comparte solo a las que ya lo tienen en sus torneos y nunca se publica. " +
+    '<div class="acc"><button class="btn" id="bIdTodas">Activarlo</button><button class="btn" id="bIdTodasNo">Ahora no</button></div>';
+  $("bIdTodas").onclick = async () => {
+    try { await set(ref(db, "usuarios/" + usuario.uid + "/idTodas"), true); perfil.idTodas = true;
+      a.innerHTML = "Listo: en unos segundos, las tiendas que tienen tu ID en sus torneos lo reciben. Lo cambias en Ajustes → Privacidad."; }
+    catch(e){ a.innerHTML = "No se pudo guardar. Revisa la conexión o hazlo en Ajustes → Privacidad."; }
+  };
+  $("bIdTodasNo").onclick = () => { try { localStorage.setItem("avisoIdTodas", "no"); } catch(e){} a.classList.add("oculto"); };
+}
 function pintarCorreo(msg){
   const a = $("avisoCorreo");
   a.classList.toggle("oculto", usuario.emailVerified);
@@ -1267,11 +1366,23 @@ onAuthStateChanged(auth, async u => {
   }
   usuario = u;
   pintarCorreo(); revisarCorreo();
+  abrirColeccion();
   try { perfil = (await get(ref(db, "usuarios/" + u.uid))).val(); }
   catch(e){ location.replace("cuenta.html" + qs + "#ajustes"); return; }
   if (!perfilCompleto(perfil)){ location.replace("cuenta.html" + qs + "#ajustes"); return; }
-  pintarFicha(); pintarPerfil();
+  pintarFicha(); pintarPerfil(); pintarIdTodas();
   /* Quien organiza alguna tienda, o administra el sitio, llega a eso desde el menú. */
+  onValue(ref(db, "jugo/" + u.uid), s => { JUGO = s.val() || {}; repintarInsignias(); }, () => {});
+  get(ref(db, "partidas/" + u.uid)).then(s => { MIS_PARTIDAS = s.val() || {}; repintarInsignias();
+    /* «Para anotar»: torneos que la tienda archivó con mis rondas y que todavía no anoto */
+    return get(ref(db, "prellenado/" + u.uid)).then(p => {
+      const hechos = new Set(Object.values(MIS_PARTIDAS).map(g => g.src).filter(Boolean));
+      const n = Object.entries(p.val() || {}).reduce((a, [t, ts]) => a + Object.keys(ts || {}).filter(k => !hechos.has(t + "/" + k)).length, 0);
+      $("avisoPartidas").innerHTML = n ? (n === 1 ? "Una tienda dejó tus rondas de un torneo" : "Las tiendas dejaron tus rondas de " + n + " torneos") +
+        ' para anotar en Mis partidas. <a href="partidas.html' + qs + '">Anotar</a>' : "";
+      $("avisoPartidas").classList.toggle("oculto", !n);
+    });
+  }).catch(() => {});
   get(ref(db, "organiza/" + u.uid)).then(s => {
     ORGANIZA = s.val() || {};
     $("liPanel").classList.toggle("oculto", !s.exists());

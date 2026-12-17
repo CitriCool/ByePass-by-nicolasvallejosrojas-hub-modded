@@ -36,7 +36,13 @@ ByePass es una web para la comunidad de juegos de cartas y sus tiendas. Los juga
 | Cuenta | `web/cuenta.html` | Registro, ingreso, datos personales, ID de jugador en otros juegos, privacidad en las tablas públicas, mazos, contacto y borrado de la cuenta. |
 | Tiendas | `web/tienda.html` | Tiendas verificadas con su perfil, fotos, organizadores, jugadores, timers, rifas, publicaciones, últimos torneos, clasificación y próximas fechas. |
 | Inscripción | `web/inscripcion.html` | Inscribirse a un torneo con lista de mazo, respetando cupos. |
-| Mis mazos | `web/mazos.html` | Guardar listas de mazo para reutilizarlas al inscribirse. |
+| Mis mazos | `web/mazos.html` | Guardar listas de mazo para reutilizarlas al inscribirse, **Probar mazo** (probabilidades de apertura, motores, atacantes y contador de cartas), **Comparar dos listas** e imprimir proxies. |
+| Cómo usar Probar mazo | `web/tutorial-probar.html` | Tutorial paso a paso de Probar mazo. |
+| Mis partidas | `web/partidas.html` | Anotar con qué baraja jugaste cada torneo, contra qué barajas y cómo te fue. |
+| Mi colección | `web/muro.html#coleccion` | Carpetas, avance de cada set y listas de «busco» y «cambio», con imagen para compartir. Es privada. |
+| Meta de Chile | `web/meta-chile.html` | Barajas más jugadas mes a mes, winrate, enfrentamientos y «¿qué baraja llevo?». |
+| Temporada 2027 | `web/temporada.html` | Ranking de Chile y por región con los torneos archivados de las tiendas. |
+| Blog | `web/blog.html` | Artículos y guías con comentarios. |
 | Rulings | `web/rulings.html` | Buscador de rulings de Pokémon TCG con filtros y traducción de apoyo al español junto al original en inglés. |
 | Rifa | `web/rifa.html` | Premios y números disponibles de la rifa de una tienda. |
 | Timer sin cuenta | `web/invitado.html` | Probar el timer por 24 horas sin registrarse: reloj en la tele, mesas en el celular y sorteo. |
@@ -48,6 +54,8 @@ ByePass es una web para la comunidad de juegos de cartas y sus tiendas. Los juga
 | --- | --- | --- |
 | Panel del organizador | `web/admin.html` | Pestañas de Timer (iniciar, pausar, tiempo extra por mesa, diseño de la pantalla), Emparejamientos (sistema suizo, resultados, top cut, publicación), Sorteo, Calendario, Tienda (perfil público, logo y color), Estadísticas y Chat con el staff. |
 | Pantalla para la tele | `web/tele.html` | Reloj, mesas y sorteo a pantalla completa, manejable con el control remoto. |
+| Tele por código | `web/tv.html` | Abrir el timer de una tienda en la tele escribiendo su código de 5 dígitos. |
+| Meta del torneo | `web/meta.html` | Cruza las listas de los inscritos con los resultados: barajas, matchups, jugadores e imágenes para redes. |
 | Staff | `web/staff.html` | Jueces y ayudantes entran con un código, el organizador los admite y ven el reloj, las mesas y el chat. |
 | Afiches | `web/afiche.html` | Editor de afiches para redes en formato post (1080×1350) e historia (1080×1920). |
 | Widget | `web/widget.html` | Próximos torneos y ranking del mes para incrustar en otra web. |
@@ -58,6 +66,7 @@ ByePass es una web para la comunidad de juegos de cartas y sus tiendas. Los juga
 | --- | --- | --- |
 | Herramientas | `web/herramientas.html` | Mantenimiento del sitio, avisos globales, limpieza, rulings, beta cerrada, salas de invitado, solicitudes y alta de tiendas, cuentas, correos y buzón de sugerencias. |
 | Estadísticas | `web/estadisticas.html` | Cuentas, tiendas, torneos, visitas y partidas por período, con descarga en CSV. |
+| Editor del blog | `web/blog.html?nuevo` | Escribir y editar artículos del blog. |
 
 La aplicación es HTML, CSS y JavaScript sin framework. Usa Firebase Authentication y Realtime Database, y se instala como app (PWA) gracias a `manifest.webmanifest` y `sw.js`.
 
@@ -123,7 +132,7 @@ En el panel, Tienda > Perfil público permite subir el logo de la tienda, propon
 
 ### 7. Minijuegos para la espera entre rondas
 
-En la vista del torneo, Mesas > Jugar mientras espero. Para jugar hay que tener cuenta y que el nombre del perfil coincida con un jugador de la ronda con resultado ya publicado. Cada juego tiene marca personal, historial y ranking optativo de 20 puestos. El servidor local calcula los puntajes: el navegador no puede enviar un puntaje ni elegir otra cuenta. Si empieza una ronda nueva, la partida se cierra.
+En la vista del torneo, Mesas > Jugar mientras espero. Para jugar hay que tener cuenta. Quien juega la ronda puede jugar cuando su resultado ya está publicado; quien no está en la ronda (o si no hay torneo) juega libre. Los juegos tienen efectos de sonido (`web/sonidos.js`). Cada juego tiene marca personal, historial y ranking optativo de 20 puestos. El servidor local calcula los puntajes: el navegador no puede enviar un puntaje ni elegir otra cuenta. Si empieza una ronda nueva, la partida se cierra.
 
 | Juego | Cómo se juega | Detalle |
 | --- | --- | --- |
@@ -149,6 +158,17 @@ La portada muestra las últimas noticias del TCG en la sección «Lo último del
 - **Actualizar a mano:** `npm run noticias` en el PC, o «Run workflow» en la pestaña Actions de GitHub.
 
 <p align="center"><img src="docs/capturas/noticias-escritorio.png" alt="Sección de noticias de Pokémon TCG en la portada, en español" width="80%"></p>
+
+### 9. Versión de diciembre del original
+
+El 17-dic-2026 se trajo a `web/` la versión más reciente del proyecto original, que suma:
+
+- **Probar mazo y Comparar** en Mis mazos (`probar.js`, `probabilidad.js`, `motores.js`, `atacantes.js`, `contador.js`, `efectos.js`, `comparar.js`, `proxies.js`), con el texto de las cartas pedido a TCGdex (`tcgdex.js`) y un tutorial.
+- **Mi colección** en el muro (`coleccion.js`, `buscoimg.js`), **Mis partidas** (`partidas.html`), **Meta del torneo** y **Meta de Chile** (`meta.js`, `metaimg.js`, `arquetipos.js`), **Temporada 2027**, **Blog** con comentarios y editor, y **Tele por código** (`tv.html`).
+- Sonidos en los minijuegos, 1.165 sprites de Pokémon (`web/sprites/`), calendario de eventos oficiales (`eventos-pokemon.json`) y base de cartas actualizada.
+- Juego libre en la espera: quien no está en la ronda puede jugar igual (se ajustaron las pruebas de usabilidad y memorice).
+
+Para que siga corriendo en local se mantuvo lo propio del mod: `config.js` con el proyecto `demo-byepass` y el emulador obligatorio, los minijuegos contra el servidor local (`/api/...`) y no contra Cloud Functions, las noticias desde `noticias.json` y no desde Firebase, y `404.html` contra la base local. No se trajo el workflow semanal de cartas del original, porque publica en la raíz del repo y aquí el sitio vive en `web/`. Subir fotos al blog no funciona en local, porque no hay emulador de Storage.
 
 ---
 
@@ -235,4 +255,4 @@ El informe completo está en [docs/ByePass_Informe_de_evolucion_y_pendientes.doc
 - **Proyecto original:** ByePass, de [nicolasvallejosrojas-hub](https://github.com/nicolasvallejosrojas-hub) ([byepass.cl](https://byepass.cl)). El código base y la idea son de su autor.
 - **Mod:** [CitriCool](https://github.com/CitriCool), con ayuda de asistentes de IA.
 - Las noticias vienen de [PokéBeach](https://www.pokebeach.com/), con un resumen corto y un enlace a cada artículo, y las traduce [DeepL](https://www.deepl.com/).
-- Las ilustraciones de cartas del memorice vienen de [TCGdex](https://tcgdex.dev). Pokémon y sus nombres pertenecen a sus respectivos titulares. Este proyecto no está afiliado a ellos.
+- Las ilustraciones y el texto de las cartas (memorice, Probar mazo, Mi colección) vienen de [TCGdex](https://tcgdex.dev). Pokémon y sus nombres pertenecen a sus respectivos titulares. Este proyecto no está afiliado a ellos.

@@ -71,6 +71,15 @@
   .fila b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
   .dos{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--e3);}
 
+  /* ---------------------------------------------------------- barajas */
+  .grupo > .controles{margin:0;padding:var(--e3) var(--e4);border-bottom:1px solid var(--divider);}
+  .controles label{display:inline-flex;align-items:center;gap:8px;font-size:var(--t2);color:var(--apagado);}
+  .controles select{min-height:40px;font-size:var(--t2);}
+  #bLeido{font-size:var(--t2);color:var(--rotulo);}
+  #bEditor{margin-top:var(--e3);}
+  #bEditor summary{padding:14px var(--e4);cursor:pointer;font-size:var(--t2);color:var(--apagado);}
+  #bEditor select{min-height:36px;font-size:var(--t2);max-width:100%;}
+
   @media (max-width:760px){
     .cifras{grid-template-columns:repeat(2,1fr);}
     .dos{grid-template-columns:1fr;}
@@ -84,9 +93,10 @@
 [data-pagina="estadisticas"] .grande {font-size:40px;letter-spacing:-1.5px}
 [data-pagina="estadisticas"] .bajada {line-height:1.8;margin-top:13px}
 [data-pagina="estadisticas"] .gtit {font-size:11px;font-weight:650;letter-spacing:.7px;margin-top:32px;padding-bottom:5px}
-[data-pagina="estadisticas"] .grupo {box-shadow:var(--sombra)}
+[data-pagina="estadisticas"] .grupo {box-shadow:var(--sombra);border:1px solid var(--divider)}
 [data-pagina="estadisticas"] .cifra {border:1px solid var(--divider);background:var(--sup);border-radius:15px;padding:24px}
 [data-pagina="estadisticas"] .cifra:nth-child(3n+1) {background:var(--lila)}
 [data-pagina="estadisticas"] .cifra:nth-child(3n+2) {background:var(--amarillo-suave)}
 [data-pagina="estadisticas"] .cifra:nth-child(3n) {background:var(--menta)}
 @media(max-width:600px) {[data-pagina="estadisticas"] main.ancho{padding-top:30px}[data-pagina="estadisticas"] .grande{font-size:32px}[data-pagina="estadisticas"] .cifra{padding:19px}}
+  table.t.matriz td small{display:block;font-size:var(--t1);color:var(--apagado);} table.t.matriz .espejo{color:var(--apagado);}

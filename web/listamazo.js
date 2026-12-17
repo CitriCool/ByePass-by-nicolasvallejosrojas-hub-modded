@@ -33,15 +33,19 @@
 
 /* ▌BLOQUE 1 · Temporada y división ══════════════════════════════════════════════
    Junior / Senior / Masters por año de nacimiento. */
-/* La temporada de la hoja oficial. Las divisiones se definen por AÑO de
-   nacimiento y se corren un año con cada temporada: al salir la hoja nueva,
-   cambiar este número y listo. */
-export const TEMPORADA = 2026;
+/* Reglas de Play! Pokémon (5.1.3): la temporada empieza el 1 de septiembre a las 00:00 UTC y la categoría va por AÑO de
+   nacimiento. Se nombra por el año en que empieza: desde el 1-09-2026 rige la «2026» con Júnior 2015 o después, Sénior
+   2011–2014 y Máster 2010 o antes. Se calcula con la fecha (la del torneo cuando se conoce: usarTemporadaDe), así se
+   corre sola cada septiembre. */
+export const temporada = (ms = Date.now()) => { const d = new Date(ms); return d.getUTCFullYear() - (d.getUTCMonth() < 8 ? 1 : 0); };
+export let TEMPORADA = temporada();
+export const usarTemporadaDe = ms => { if (ms) TEMPORADA = temporada(ms); return TEMPORADA; };
+export const RANGOS = (t = TEMPORADA) => ({ Junior: t - 11 + " o después", Senior: t - 15 + "–" + (t - 12), Masters: t - 16 + " o antes" });
 
-export function division(nacimiento){
+export function division(nacimiento, t = TEMPORADA){
   const a = +String(nacimiento || "").slice(0, 4);
   if (!a) return "";
-  return a >= TEMPORADA - 12 ? "Junior" : a >= TEMPORADA - 16 ? "Senior" : "Masters";
+  return a >= t - 11 ? "Junior" : a >= t - 15 ? "Senior" : "Masters";
 }
 
 /* ▌BLOQUE 2 · Formato de la lista ═══════════════════════════════════════════════
@@ -68,7 +72,11 @@ const COLA  = /^(.*\S)\s+((?=[A-Z0-9]*[A-Z])[A-Z0-9]{2,5}(?:-[A-Z0-9]{1,4})?)\s+
 const sinCeros = n => String(n || "").replace(/^0+(?=\d)/, "");
 const normNom = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
   .replace(/[’`´]/g, "'").replace(/\s+/g, " ").trim();
-const BASICA = /\bbasic\b.*energy|energ[ií]a .*b[aá]sica/i;
+/* Energía básica: no tiene tope de copias. En la base (Limitless) se llaman «Psychic Energy», sin «Basic»; en la
+   lista exportada del juego, «Basic {P} Energy»; en castellano, «Energía Psíquica» (con o sin «Básica»). Las
+   especiales («Telepathic Psychic Energy», «Energía Prisma») no calzan: el nombre tiene que ser solo el tipo. */
+const BASICA = /^(?:basic\s+)?(?:\{[grwlpfdmy]\}|grass|fire|water|lightning|psychic|fighting|darkness|metal|fairy)\s+energy$|^energ[ií]a\s+(?:b[aá]sica\s+)?(?:\{[grwlpfdmy]\}|planta|fuego|agua|rayo|ps[ií]quica|lucha|oscura|met[aá]lica|hada)(?:\s+b[aá]sica)?$/i;
+export const esEnergiaBasica = nombre => BASICA.test(String(nombre || "").replace(/\s+/g, " ").trim());
 export const norm = normNom;
 /* porCodigo: «TWM 130» → { reg, x } (x: B = Pokémon Básico, A = ACE SPEC,
    R = impresión vieja de un Entrenador que tiene reimpresión legal).
@@ -76,15 +84,27 @@ export const norm = normNom;
    impresiones viejas. `cartas` queda entera para el buscador, con las
    reimpresiones (lista «reimp» del JSON) al final. Una impresión vieja de un
    Entrenador legal vale tanto como la nueva: se juega igual. */
+/* «es» (cartas-estandar.py --espanol): «SVI 196» → el nombre en castellano, solo de las que cambian. Los nombres en
+   castellano también entran en `nombres`, así una lista pegada en español se revisa igual que en inglés. */
 export function indexar(d){
-  const porCodigo = new Map(), nombres = new Map();
+  const porCodigo = new Map(), nombres = new Map(), es = d.es || {};
+  const anotar = (nom, x) => { const k = normNom(nom); nombres.set(k, (nombres.get(k) || "") + x); };
   d = { ...d, cartas: d.cartas.concat((d.reimp || []).map(c => [...c, "R"])) };
+  /* El castellano de una carta vale para todas sus impresiones (mismo nombre en inglés): TCGdex no traduce todas,
+     y sin esto «Fábrica del Team Rocket» encontraba la de ASC y no la de DRI. */
+  const esN = new Map();
+  d.cartas.forEach(([s, n, nom]) => { const t = es[s + " " + sinCeros(n)]; if (t && !esN.has(nom)) esN.set(nom, t); });
   d.cartas.forEach(([s, n, nom, , reg, x = ""]) => {
     porCodigo.set(s + " " + sinCeros(n), { reg, x });
-    const k = normNom(nom); nombres.set(k, (nombres.get(k) || "") + x);
+    anotar(nom, x);
+    const t = es[s + " " + sinCeros(n)] || esN.get(nom);
+    if (t) anotar(t, x);
   });
-  return { porCodigo, nombres, cartas: d.cartas, actualizado: d.actualizado, imagenes: d.imagenes || {} };
+  return { porCodigo, nombres, cartas: d.cartas, actualizado: d.actualizado, imagenes: d.imagenes || {}, es, esN };
 }
+/* El nombre de una carta de la base en el idioma elegido ("es" o "en"); sin traducción, el de otra impresión de la
+   misma carta y, si ninguna tiene, el de Limitless (inglés). */
+export const nombreEn = (base, c, idioma) => (idioma === "es" && base && (base.es[c[0] + " " + sinCeros(c[1])] || (base.esN && base.esN.get(c[2])))) || c[2];
 /* La foto de una carta: no se guarda en ningún lado nuestro, el navegador la pide a TCGdex. «imagenes» (lo arma
    cartas-estandar.py --imagenes) dice, por expansión, su ruta allá y con cuántas cifras van los números («sv/sv01|3»:
    SVI 5 → …/sv/sv01/005). Sin ruta, con un número raro (TG01) o sin base: "" (la fila se ve sin foto). */
@@ -119,7 +139,7 @@ function revisarLegal(r, base){
     if (c.x === "A") ace += c.cant;
     if (c.x === "B" && r.pokemon.includes(c)) basicos += c.cant;
     if (hit){ c.reg = hit.reg; c.estado = "ok"; return; }
-    if (BASICA.test(c.nombre)){ c.estado = "ok"; return; }
+    if (esEnergiaBasica(c.nombre)){ c.estado = "ok"; return; }
     const quien = c.nombre + (c.set ? " " + c.set + " " + c.num : "");
     if (porNombre === undefined){ c.estado = "fuera"; fuera.push(quien); }
     else if (r.pokemon.includes(c) && c.set){ c.estado = "reimp"; reimp.push(quien); }
@@ -169,7 +189,7 @@ export function leerLista(texto, base = null){
   /* Tope de 4 por nombre, salvo Energía básica. Es aviso y no error: las
      excepciones (ACE SPEC, cartas con regla propia) no las sabe esta página. */
   const n = {};
-  [...r.pokemon, ...r.entrenador, ...r.energia.filter(c => !/b[aá]sic/i.test(c.nombre))]
+  [...r.pokemon, ...r.entrenador, ...r.energia.filter(c => !esEnergiaBasica(c.nombre))]
     .forEach(c => n[c.nombre.toLowerCase()] = (n[c.nombre.toLowerCase()] || 0) + c.cant);
   const pasadas = Object.keys(n).filter(k => n[k] > 4);
   if (pasadas.length) r.avisos.push("Más de 4 copias de: " + pasadas.join(", ") + ".");
@@ -188,7 +208,7 @@ export const ddmmaaaa = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? iso.split
    columnas que la hoja oficial. La columna Reg. sale de la base de Estándar
    (el juego en línea no la exporta); sin base, o si la carta no está, en blanco. */
 export function hoja(ins, ev, base = null){
-  const r = leerLista(ins.lista, ev.formato === "expandido" ? null : base), div = division(ins.nacimiento);
+  const r = leerLista(ins.lista, ev.formato === "expandido" ? null : base), t = ev.inicioMs ? temporada(ev.inicioMs) : TEMPORADA, div = division(ins.nacimiento, t), R = RANGOS(t);
   const filas = (sec, n, conSet) => {
     const cs = r[sec].map(c => "<tr><td>" + c.cant + "</td><td>" + esc(c.nombre) + "</td>" +
       (conSet ? "<td>" + esc(c.set) + "</td><td>" + esc(c.num) + "</td><td>" + esc(c.reg || "") + "</td>" : "") + "</tr>");
@@ -205,16 +225,16 @@ export function hoja(ins, ev, base = null){
      ponytail: sobre ~45 líneas igual se parte; ahí habría que ir a 2 columnas. */
   const denso = Math.max(r.pokemon.length, 12) + Math.max(r.entrenador.length, 20) > 32;
   return '<section class="hojaLista' + (denso ? " denso" : "") + '">' +
-    '<header><div><b>Lista de mazo · Temporada ' + TEMPORADA + "</b><br>" + esc(ev.titulo) + " · " + esc(ddmmaaaa(ev.fecha)) +
+    '<header><div><b>Lista de mazo · Temporada ' + t + "</b><br>" + esc(ev.titulo) + " · " + esc(ddmmaaaa(ev.fecha)) +
       (ev.tienda ? " · " + esc(ev.tienda) : "") + "</div><div>Formato: " + caja("Estándar", ev.formato !== "expandido") +
       " " + caja("Expandido", ev.formato === "expandido") + "</div></header>" +
     '<div class="datos"><div><small>Nombre del jugador</small>' + esc(ins.nombre + " " + ins.apellido) + "</div>" +
       "<div><small>ID de jugador</small>" + esc(ins.playerId) + "</div>" +
       "<div><small>Fecha de nacimiento (DD/MM/AAAA)</small>" + esc(ddmmaaaa(ins.nacimiento)) + "</div>" +
       "<div><small>Nick</small>" + esc(ins.nick) + "</div></div>" +
-    '<div class="div">División: ' + caja("Junior (" + (TEMPORADA - 12) + " o después)", div === "Junior") + " " +
-      caja("Senior (" + (TEMPORADA - 16) + "–" + (TEMPORADA - 13) + ")", div === "Senior") + " " +
-      caja("Masters (" + (TEMPORADA - 17) + " o antes)", div === "Masters") + "</div>" +
+    '<div class="div">División: ' + caja("Junior (" + R.Junior + ")", div === "Junior") + " " +
+      caja("Senior (" + R.Senior + ")", div === "Senior") + " " +
+      caja("Masters (" + R.Masters + ")", div === "Masters") + "</div>" +
     tabla("pokemon", 12, true) + '<div class="dos">' + tabla("entrenador", 20, false) + "<div>" + tabla("energia", 6, false) +
       '<table class="adm"><thead><tr class="t"><th>Uso administrativo</th></tr></thead><tbody><tr><td>&nbsp;</td></tr><tr><td>&nbsp;</td></tr></tbody></table></div></div>' +
     "<footer>Total: " + r.total + " cartas · Inscripción " + new Date(ins.actualizado || Date.now()).toLocaleString("es-CL") + "</footer></section>";

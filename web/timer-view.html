@@ -35,12 +35,17 @@
 })();
 </script>
 <title>Torneo — Timer y emparejamientos</title>
-<link rel="stylesheet" href="estilo.css?v=2efd744ba33e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
+<script src="tema.js?v=20c36dab0fd7"></script>
+<link rel="stylesheet" href="tokens.css?v=20c36dab0fd7">
+<link rel="stylesheet" href="estilo.css?v=20c36dab0fd7">
 <!-- ▌BLOQUE 2 · Estilos de la vista de jugadores — Reloj, pestañas, mesas, clasificación, ruleta y agenda.
      -->
 
-<link rel="stylesheet" href="/paginas/timer-view.css?v=2efd744ba33e">
-<link rel="stylesheet" href="/sistema.css?v=2efd744ba33e">
+<link rel="stylesheet" href="/paginas/timer-view.css?v=20c36dab0fd7">
+<link rel="stylesheet" href="/sistema.css?v=20c36dab0fd7">
 </head>
 <body data-pagina="timer-view">
 
@@ -157,19 +162,19 @@
 
 </main>
 
-<script src="config.js?v=2efd744ba33e"></script>
+<script src="config.js?v=20c36dab0fd7"></script>
 <!-- ▌BLOQUE 4 · Módulos que usa la vista — Imports de Firebase y módulos compartidos. -->
 <script type="module">
-import { montarEspera } from "./espera.js";
-import { aplicarMarca } from "./identidad.js";
+import { montarEspera } from "./espera.js?v=20c36dab0fd7";
+import { aplicarMarca } from "./identidad.js?v=20c36dab0fd7";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, connectAuthEmulator, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { vigilar } from "./mantenimiento.js?v=2efd744ba33e";
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { vigilar } from "./mantenimiento.js?v=20c36dab0fd7";
 import { getDatabase, connectDatabaseEmulator, ref, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { estaVigente, urlGoogle, bajarIcs, fechaLegible, cuantoFalta, ordenar,
-         MES_LARGO, DOWS, mesDesplazado, celdasDelMes, porFecha, mesDeInteres } from "./agenda.js?v=2efd744ba33e";
-import { SALA, BASE, TIENDA, BASE_T, INVITADO, SIN_TIENDA, numTimer } from "./sala.js?v=2efd744ba33e";
-import { estoyEnLinea } from "./presencia.js?v=2efd744ba33e";
+         MES_LARGO, DOWS, mesDesplazado, celdasDelMes, porFecha, mesDeInteres } from "./agenda.js?v=20c36dab0fd7";
+import { SALA, BASE, TIENDA, BASE_T, INVITADO, SIN_TIENDA, numTimer } from "./sala.js?v=20c36dab0fd7";
+import { estoyEnLinea } from "./presencia.js?v=20c36dab0fd7";
 
 /* Sin ?sala= no hay qué mostrar (antes abría «principal», que no era de
    nadie): se va al directorio, a elegir la tienda. */
@@ -191,9 +196,9 @@ if (!new URLSearchParams(location.search).get("sala"))
   document.getElementById("aPerfil").href = "tienda.html?" + q;
 }
 import { resolver as palResolver, esOriginal as palEsOriginal, aplicar as palAplicarEn,
-         alDia } from "./paleta.js?v=2efd744ba33e";
-import { vistaDe } from "./vistapub.js?v=2efd744ba33e";
-import { nombreMes, mesDe, mesesDe, clasificarPorCategoria, rankingDelMes, VISTA_RANKING, PUNTOS_DEF, deTimer, porCategoria } from "./clasificacion.js?v=2efd744ba33e";
+         alDia } from "./paleta.js?v=20c36dab0fd7";
+import { vistaDe } from "./vistapub.js?v=20c36dab0fd7";
+import { nombreMes, mesDe, mesesDe, clasificarPorCategoria, rankingDelMes, VISTA_RANKING, PUNTOS_DEF, deTimer, porCategoria } from "./clasificacion.js?v=20c36dab0fd7";
 
 /* ▌BLOQUE 5 · Arranque ══════════════════════════════════════════════════════════
    Conecta Firebase en modo lectura y calcula la hora del servidor. */
@@ -206,7 +211,7 @@ const db  = getDatabase(app);
 /* Esta pantalla solo lee. Auth está solo para la pantalla de mantenimiento:
    saber si quien mira administra el sitio. Igual tiene que apuntar al emulador
    o estaría mostrando los datos reales mientras el panel escribe en los falsos. */
-const auth = getAuth(app);
+const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence] });
 if (typeof EMULADOR !== "undefined" && EMULADOR){
   connectAuthEmulator(auth, "http://" + EMULADOR.host + ":" + EMULADOR.auth, { disableWarnings: true });
   connectDatabaseEmulator(db, EMULADOR.host, EMULADOR.db);
@@ -496,6 +501,7 @@ window.addEventListener("orientationchange", () => setTimeout(() => { if (TH) ap
 if (SIN_TIENDA){
   $("marcaBP").style.display = "block";
   ["tabC", "tabA"].forEach(id => $(id).style.display = "none");   // la barra les pone display: hidden no alcanza
+  $("aPerfil").style.display = "none";   // sin tienda no hay perfil que ver
 }
 if (INVITADO){
   const vencida = () => { $("vencida").style.display = "flex"; };
@@ -533,7 +539,8 @@ async function memoriaApi(accion,extra={}){
   const u=auth.currentUser;if(!u||u.isAnonymous)throw Error('Ingresa con tu cuenta para jugar.');
   const token=await u.getIdToken();
   const {juego,...datos}=extra;
-  const r=await fetch(juego==='minas'?'/api/minas':juego==='salto'?'/api/salto':'/api/memoria',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...datos,accion,sala:SALA,token}),signal:AbortSignal.timeout(12000)});
+  /* Copia local: los juegos los atiende el servidor local (scripts/server.mjs → /api/memoria, /api/minas, /api/salto). */
+  const r=await fetch(juego==='minas'?'/api/minas':juego==='salto'?'/api/salto':'/api/memoria',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...datos,accion,sala:SALA,token}),signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});
   const data=await r.json();if(!r.ok)throw Object.assign(new Error(data.error||'No se pudo guardar tu partida.'),{status:r.status});return data;
 }
 const espera = montarEspera({root:$("espera"),api:memoriaApi,volver:nombre=>{show('pair');$("q").value=nombre;renderPair();$("q").focus();}});

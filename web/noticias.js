@@ -1,4 +1,4 @@
-/* Noticias de Pokémon TCG en la portada. Lee noticias.json (lo genera scripts/noticias.mjs cada 3 horas desde el
+/* Noticias de Pokémon TCG en la portada y en el muro. Lee noticias.json (lo genera scripts/noticias.mjs cada 3 horas desde el
    RSS de PokéBeach) y muestra las últimas, en español o en el original en inglés, a elección de cada persona.
    Si el archivo no está o viene vacío, la sección no aparece. */
 (() => {
@@ -8,7 +8,7 @@
   const mas = document.getElementById('noticiasMas');
   const nota = document.getElementById('noticiasNota');
   const botones = [...caja.querySelectorAll('[data-lengua]')];
-  const CLAVE = 'bp-noticias-lengua', POCAS = matchMedia('(max-width:560px)').matches ? 3 : 6;
+  const CLAVE = 'bp-noticias-lengua', POCAS = +caja.dataset.pocas || (matchMedia('(max-width:560px)').matches ? 3 : 6);   // el muro muestra 3
   let lengua = 'es', todas = false, datos = null;
   try { lengua = localStorage.getItem(CLAVE) === 'en' ? 'en' : 'es'; } catch { /* sin almacenamiento */ }
 
@@ -23,6 +23,9 @@
     return fmtDia.format(t);
   }
 
+  /* Un hilo viejo que PokéBeach volvió a subir (lo marca functions/noticias.mjs): «Actualizada hace 2 h», no «Hace 2 h». */
+  const actualizada = c => 'Actualizada ' + (/^\d/.test(c) ? 'el ' + c : c.charAt(0).toLowerCase() + c.slice(1));
+
   function pintar(){
     const ns = datos.noticias.slice(0, todas ? datos.noticias.length : POCAS);
     const hayEs = datos.noticias.some(n => n.es);
@@ -31,7 +34,7 @@
     lista.innerHTML = ns.map(n => {
       const en = lengua === 'en' || !n.es, t = en ? n.en : n.es;
       return '<li><a class="noticia" href="' + esc(n.url) + '" target="_blank" rel="noopener">' +
-        '<span class="noticia-meta"><time datetime="' + esc(n.fecha) + '">' + esc(cuando(n.fecha)) + '</time>' +
+        '<span class="noticia-meta"><time datetime="' + esc(n.fecha) + '">' + esc(n.actualizada ? actualizada(cuando(n.fecha)) : cuando(n.fecha)) + '</time>' +
         (lengua === 'es' && !n.es ? '<span class="noticia-sin">Solo en inglés</span>' : '') + '</span>' +
         '<b' + (en ? ' lang="en"' : '') + '>' + esc(t.titulo) + '</b>' +
         (t.resumen ? '<span class="noticia-resumen"' + (en ? ' lang="en"' : '') + '>' + esc(t.resumen) + '</span>' : '') +
@@ -50,9 +53,11 @@
   }));
   mas.addEventListener('click', () => { todas = true; pintar(); lista.querySelectorAll('a')[POCAS]?.focus(); });
 
+  /* Copia local: noticias.json lo genera scripts/noticias.mjs (y el workflow noticias.yml cada 3 h). */
   fetch('noticias.json', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : null)
     .then(d => {
+      if (d && d.noticias && !Array.isArray(d.noticias)) d.noticias = Object.values(d.noticias);
       if (!d || !Array.isArray(d.noticias) || !d.noticias.length) return;
       datos = d; pintar(); caja.classList.remove('oculto');
     })

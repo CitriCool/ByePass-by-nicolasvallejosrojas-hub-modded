@@ -10,20 +10,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=2efd744ba33e"></script>
+<script src="tema.js?v=20c36dab0fd7"></script>
 <meta name="description" content="Tus listas de mazo guardadas, para usarlas al inscribirte en un torneo.">
 <title>Mis mazos — ByePass</title>
-<link rel="stylesheet" href="estilo.css?v=2efd744ba33e">
-<link rel="stylesheet" href="armador.css?v=2efd744ba33e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
+<link rel="stylesheet" href="tokens.css?v=20c36dab0fd7">
+<link rel="stylesheet" href="estilo.css?v=20c36dab0fd7">
+<link rel="stylesheet" href="armador.css?v=20c36dab0fd7">
 <!-- ▌BLOQUE 1 · Estilos — La lista de mazos y el editor (el armador trae los suyos en armador.css). -->
 
-<link rel="stylesheet" href="/paginas/mazos.css?v=2efd744ba33e">
-<link rel="stylesheet" href="/sistema.css?v=2efd744ba33e">
-<script src="/sistema.js?v=2efd744ba33e" defer></script>
+<link rel="stylesheet" href="/paginas/mazos.css?v=20c36dab0fd7">
+<link rel="stylesheet" href="/sistema.css?v=20c36dab0fd7">
+<script src="/sistema.js?v=20c36dab0fd7" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 2 · Marcado — La lista de mazos guardados y el editor de uno. -->
-  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-4 -1.5 44 44" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g transform="rotate(4 18 38)"><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><a id="aMuro" href="muro.html">Mi muro</a></header>
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><a id="aMuro" href="muro.html">Mi muro</a></header>
   <main>
     <div>
       <h1>Mis mazos</h1>
@@ -34,9 +38,28 @@
 
     <section class="caja oculto" id="vistaLista" aria-labelledby="tLista">
       <h2 id="tLista">Tus mazos <span id="cupo"></span></h2>
-      <div id="lista"><p class="vacio">Cargando…</p></div>
-      <div class="acc"><button class="btn primario" type="button" id="nuevo">Nuevo mazo</button></div>
+      <!-- La caja (como el PC de los juegos): 10 espacios con el sprite de cada mazo; el elegido se ve a la izquierda. -->
+      <div class="pc">
+        <div class="pcDet" id="pcDet" aria-live="polite"><p class="vacio">Cargando…</p></div>
+        <div class="pcCaja">
+          <div class="pcTit">Caja de mazos</div>
+          <div class="pcGrid" id="lista"></div>
+        </div>
+      </div>
+      <div class="acc"><button class="btn primario" type="button" id="nuevo">Nuevo mazo</button><button class="btn" type="button" id="importarLista">Importar lista</button><button class="btn" type="button" id="comparar">Comparar dos mazos</button></div>
       <p class="pista" id="listaMsg" role="status"></p>
+    </section>
+
+    <!-- Ver una lista: la foto de cada carta con su cantidad, y exportarla como texto. -->
+    <section class="oculto" id="vistaVer" aria-labelledby="tVer">
+      <div class="acc"><button class="btn" type="button" id="verVolver">← Volver a la caja</button></div>
+      <div class="caja verCab">
+        <div class="verTit" id="verTit"></div>
+        <div class="acc"><button class="btn primario" type="button" id="verCopiar">Copiar para TCG Live</button><button class="btn" type="button" id="verTxt">Descargar .txt</button><button class="btn" type="button" id="verEditar">Editar</button><button class="btn" type="button" id="verProbar">Probar</button><button class="btn" type="button" id="verProxies">Imprimir proxies</button></div>
+        <p class="pista" id="verMsg" role="status"></p>
+        <textarea class="oculto" id="verTexto" rows="8" readonly spellcheck="false" aria-label="La lista como texto"></textarea>
+      </div>
+      <div id="verCartas"></div>
     </section>
 
     <section class="oculto" id="vistaEditor" aria-labelledby="tEditor">
@@ -50,20 +73,44 @@
       <div class="caja armar" id="cajaLista" style="margin-top:var(--e4)"></div>
       <div class="acc" id="editorAcc" style="margin-top:var(--e4)">
         <button class="btn primario" type="button" id="guardar">Guardar el mazo</button>
+        <button class="btn" type="button" id="probarEditor">Probar mazo</button>
+        <button class="btn" type="button" id="compararEditor">Comparar con otro mazo</button>
         <button class="btn" type="button" id="volver">Volver a mis mazos</button>
         <p class="pista" id="editorMsg" role="status" style="flex:1 1 100%"></p>
       </div>
     </section>
+
+    <section class="oculto" id="vistaProbar" aria-labelledby="tProbar">
+      <div class="acc"><button class="btn" type="button" id="probarVolver">← Volver</button></div>
+      <h2 id="tProbar" class="tProbar">Probar mazo</h2>
+      <div id="probarCaja" class="probar"></div>
+    </section>
+
+    <section class="oculto" id="vistaComparar" aria-labelledby="tComparar">
+      <div class="acc"><button class="btn" type="button" id="compararVolver">← Volver</button></div>
+      <h2 id="tComparar" class="tProbar">Comparar dos listas</h2>
+      <div class="caja elegirCmp">
+        <label class="campo"><span>Lista A</span><select id="cmpA"></select></label>
+        <label class="campo"><span>Lista B</span><select id="cmpB"></select></label>
+      </div>
+      <div id="compararCaja" class="probar"></div>
+    </section>
   </main>
 
-<script src="config.js?v=2efd744ba33e"></script>
+<script src="config.js?v=20c36dab0fd7"></script>
 <!-- ▌BLOQUE 3 · Módulos — Firebase, sesion, listamazo y el armador. -->
 <script type="module">
 import { ref, get, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, params, urlCuenta, urlMuro } from "./sesion.js?v=2efd744ba33e";
-import { leerLista, cargarEstandar, imagenCarta } from "./listamazo.js?v=2efd744ba33e";
-import { armador } from "./armador.js?v=2efd744ba33e";
+import { db, auth, params, urlCuenta, urlMuro } from "./sesion.js?v=20c36dab0fd7";
+import { abrirProxies } from "./proxies.js?v=20c36dab0fd7";
+import { leerLista, cargarEstandar, imagenCarta, esEnergiaBasica } from "./listamazo.js?v=20c36dab0fd7";
+import { montarComparar } from "./comparar.js?v=20c36dab0fd7";
+import { montarProbar } from "./probar.js?v=20c36dab0fd7";
+import { armador } from "./armador.js?v=20c36dab0fd7";
+import { pokemonDe, clasificar } from "./arquetipos.js?v=20c36dab0fd7";
+import { armarCartas } from "./analisis.js?v=20c36dab0fd7";
+import { spr, respaldoSprites } from "./metaimg.js?v=20c36dab0fd7";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 4 · Mis mazos ═════════════════════════════════════════════════════════
@@ -71,14 +118,15 @@ const $ = id => document.getElementById(id);
    mazos/<uid>/m1…m10. */
 const MAX = 10, NOM_FMT = { estandar: "Estándar", expandido: "Expandido" };
 const fecha = ms => ms ? new Date(ms).toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" }) : "";
-let UID = null, MAZOS = {}, EDITANDO = null, SUCIO = false;
+let UID = null, MAZOS = {}, EDITANDO = null, SUCIO = false, SEL = null, BASE = null, VIENDO = null;
+respaldoSprites();
 $("aMuro").href = urlMuro();
 const A = armador({ estandar: true, alCambiar: () => { SUCIO = true; } });
 ["nombre", "formato"].forEach(id => $(id).addEventListener("input", () => { SUCIO = true; }));
 $("formato").onchange = () => { SUCIO = true; A.formato($("formato").value === "estandar"); };
 addEventListener("beforeunload", e => { if (SUCIO && !$("vistaEditor").classList.contains("oculto")) e.preventDefault(); });
 
-const ver = editor => { $("vistaLista").classList.toggle("oculto", editor); $("vistaEditor").classList.toggle("oculto", !editor); scrollTo(0, 0); };
+const ver = editor => { $("vistaLista").classList.toggle("oculto", editor); $("vistaEditor").classList.toggle("oculto", !editor); ["vistaProbar", "vistaComparar", "vistaVer"].forEach(v => $(v).classList.add("oculto")); scrollTo(0, 0); };
 const libre = () => Array.from({ length: MAX }, (_, k) => "m" + (k + 1)).find(k => !MAZOS[k]);
 
 async function cargar(){
@@ -86,29 +134,102 @@ async function cargar(){
   catch(e){ $("lista").innerHTML = '<p class="vacio">No se pudieron cargar tus mazos. Revisa la conexión y recarga.</p>'; return; }
   pintar();
 }
-async function pintar(){
-  const ids = Object.keys(MAZOS).sort((a, b) => (MAZOS[b].actualizado || 0) - (MAZOS[a].actualizado || 0)), base = await cargarEstandar();
-  $("cupo").textContent = "· " + ids.length + " de " + MAX;
-  $("nuevo").disabled = ids.length >= MAX;
-  $("listaMsg").textContent = ids.length >= MAX ? "Llegaste a " + MAX + " mazos: borra uno para guardar otro." : "";
-  $("lista").innerHTML = ids.map(id => {
-    const m = MAZOS[id], p = leerLista(m.lista).pokemon[0], tapa = p ? imagenCarta(base, p.set, p.num) : "";
-    return '<div class="mazoF">' + (tapa ? '<img class="tapa" loading="lazy" alt="" src="' + esc(tapa) + '">' : '<span class="tapa" aria-hidden="true"></span>') +
-      '<div class="dato"><b>' + esc(m.nombre) + "</b><small>" + esc(NOM_FMT[m.formato] + " · " + m.cartas + (m.cartas === 1 ? " carta" : " cartas") + " · editado el " + fecha(m.actualizado)) + "</small></div>" +
-      '<div class="acc"><button class="btn" type="button" data-editar="' + id + '">Editar</button>' +
-      '<button class="btn" type="button" data-borrar="' + id + '">Borrar</button></div></div>';
-  }).join("") || '<p class="vacio">Todavía no guardas ningún mazo. Crea uno aquí o guárdalo desde una inscripción.</p>';
+/* La caja: los espacios en orden fijo (m1…m10, así un mazo no se mueve al editarlo), cada uno con el sprite de su baraja
+   (arquetipos.js) o, si no se reconoce, la foto de su primer Pokémon. El elegido se ve a la izquierda con sus botones. */
+const arqDe = m => { if (!BASE) return ""; const a = clasificar(pokemonDe(m.lista, BASE)).arquetipo; return a && a !== "Sin clasificar" ? a : ""; };
+function figura(m){
+  if (m.arq) return spr(m.arq);
+  const p = leerLista(m.lista).pokemon[0], tapa = p ? imagenCarta(BASE, p.set, p.num) : "";
+  return tapa ? '<img class="tapa" loading="lazy" alt="" src="' + esc(tapa) + '">' : '<span class="tapa" aria-hidden="true"></span>';
 }
-$("lista").addEventListener("error", e => { if (e.target.classList && e.target.classList.contains("tapa")) e.target.replaceWith(Object.assign(document.createElement("span"), { className: "tapa" })); }, true);
-$("lista").onclick = async e => {
+const ordenIds = () => Object.keys(MAZOS).sort((a, b) => +a.slice(1) - +b.slice(1));
+async function pintar(){
+  BASE = await cargarEstandar();
+  Object.values(MAZOS).forEach(m => { if (m.arq === undefined) m.arq = arqDe(m); });
+  const ids = ordenIds();
+  if (!MAZOS[SEL]) SEL = ids.slice().sort((a, b) => (MAZOS[b].actualizado || 0) - (MAZOS[a].actualizado || 0))[0] || null;
+  $("cupo").textContent = "· " + ids.length + " de " + MAX;
+  $("nuevo").disabled = $("importarLista").disabled = ids.length >= MAX; $("comparar").disabled = ids.length < 2;
+  $("listaMsg").textContent = ids.length >= MAX ? "Llegaste a " + MAX + " mazos: borra uno para guardar otro." : "";
+  $("lista").innerHTML = Array.from({ length: MAX }, (_, k) => {
+    const id = ids[k];
+    if (!id) return '<button class="pcSlot pcLibre" type="button" data-nuevo aria-label="Espacio libre: armar un mazo nuevo"' + (ids.length >= MAX ? " disabled" : "") + '><span aria-hidden="true">+</span></button>';
+    const m = MAZOS[id];
+    return '<button class="pcSlot" type="button" data-sel="' + id + '" aria-pressed="' + (id === SEL) + '" aria-label="' + esc(m.nombre) + '">' + figura(m) + '<span class="pcNom" aria-hidden="true">' + esc(m.nombre) + "</span></button>";
+  }).join("");
+  pintarDet();
+}
+function pintarDet(){
+  const m = MAZOS[SEL];
+  $("pcDet").innerHTML = m ? '<div class="pcVista">' + figura(m) + "</div>" +
+    '<div class="pcInfo"><b>' + esc(m.nombre) + "</b>" + (m.arq ? "<span>" + esc(m.arq) + "</span>" : "") +
+    "<small>" + esc(NOM_FMT[m.formato] + " · " + m.cartas + (m.cartas === 1 ? " carta" : " cartas") + " · editado el " + fecha(m.actualizado)) + "</small></div>" +
+    '<div class="pcAcc"><button class="btn primario" type="button" data-ver>Ver la lista</button><button class="btn" type="button" data-probar>Probar</button>' +
+    '<button class="btn" type="button" data-editar>Editar</button><button class="btn" type="button" data-borrar>Borrar</button></div>'
+    : '<p class="pcVacia">Tu caja está vacía. Toca un espacio para armar tu primer mazo, o importa una lista que ya tengas.</p>';
+}
+const sinTapa = e => { if (e.target.classList && e.target.classList.contains("tapa")) e.target.replaceWith(Object.assign(document.createElement("span"), { className: "tapa" })); };
+$("lista").addEventListener("error", sinTapa, true); $("pcDet").addEventListener("error", sinTapa, true);
+$("lista").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.editar) abrir(b.dataset.editar);
-  if (b.dataset.borrar){
-    const m = MAZOS[b.dataset.borrar];
-    if (!m || !confirm("¿Borrar «" + m.nombre + "»? No se puede deshacer. Las inscripciones donde ya lo usaste no cambian.")) return;
-    try { await remove(ref(db, "mazos/" + UID + "/" + b.dataset.borrar)); delete MAZOS[b.dataset.borrar]; pintar(); }
+  if (b.hasAttribute("data-nuevo")) return abrir(null);
+  if (b.dataset.sel){ SEL = b.dataset.sel; $("lista").querySelectorAll("[data-sel]").forEach(x => x.setAttribute("aria-pressed", x === b)); pintarDet();
+    if (matchMedia("(max-width:520px)").matches) $("pcDet").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+};
+$("lista").ondblclick = e => { const b = e.target.closest("[data-sel]"); if (b) verLista(b.dataset.sel); };
+$("pcDet").onclick = async e => {
+  const b = e.target.closest("button"), m = MAZOS[SEL]; if (!b || !m) return;
+  if (b.hasAttribute("data-ver")) verLista(SEL);
+  if (b.hasAttribute("data-editar")) abrir(SEL);
+  if (b.hasAttribute("data-probar")) probar(m.nombre, m.lista, SEL, "lista");
+  if (b.hasAttribute("data-borrar")){
+    if (!confirm("¿Borrar «" + m.nombre + "»? No se puede deshacer. Las inscripciones donde ya lo usaste no cambian.")) return;
+    try { await remove(ref(db, "mazos/" + UID + "/" + SEL)); delete MAZOS[SEL]; SEL = null; pintar(); }
     catch(err){ $("listaMsg").textContent = "No se pudo borrar. Revisa la conexión."; }
   }
+};
+
+/* Ver una lista: la foto de cada carta (TCGdex) con su cantidad en la base, por sección. */
+async function verLista(id){
+  const m = MAZOS[id]; if (!m) return;
+  VIENDO = id;
+  const a = armarCartas(m.lista, BASE || await cargarEstandar());
+  $("verTit").innerHTML = (m.arq ? spr(m.arq) : "") + '<div><h2 id="tVer">' + esc(m.nombre) + "</h2><p>" + esc(NOM_FMT[m.formato] + " · " + a.N + (a.N === 1 ? " carta" : " cartas") + (m.arq ? " · " + m.arq : "")) + "</p></div>";
+  $("verCartas").innerHTML = ["Pokémon", "Entrenador", "Energía"].map(sec => {
+    const cs = a.CARTAS.filter(c => c.sec === sec); if (!cs.length) return "";
+    return '<section class="caja verSec"><h2>' + sec + " · " + cs.reduce((t, c) => t + c.cant, 0) + '</h2><ul class="cartasG">' + cs.map(c => '<li class="cartaV">' +
+      (c.foto ? '<img loading="lazy" alt="' + esc(c.cant + " × " + c.nombre) + '" src="' + esc(c.foto) + '">' : '<span class="sinFoto">' + esc(c.nombre) + "</span>") +
+      '<span class="cant" aria-hidden="true">' + c.cant + "</span></li>").join("") + "</ul></section>";
+  }).join("");
+  $("verMsg").textContent = ""; $("verTexto").classList.add("oculto");
+  ["vistaLista", "vistaEditor", "vistaProbar", "vistaComparar"].forEach(v => $(v).classList.add("oculto"));
+  $("vistaVer").classList.remove("oculto"); scrollTo(0, 0);
+}
+$("verCartas").addEventListener("error", e => { const i = e.target; if (i.tagName === "IMG") i.replaceWith(Object.assign(document.createElement("span"), { className: "sinFoto", textContent: i.alt })); }, true);
+$("verVolver").onclick = () => ver(false);
+$("verEditar").onclick = () => abrir(VIENDO);
+$("verProbar").onclick = () => { const m = MAZOS[VIENDO]; if (m) probar(m.nombre, m.lista, VIENDO, "ver"); };
+/* Proxies del mazo (proxies.js): la foto grande de cada carta, tantas copias como tiene la lista; las Energías básicas, opcionales. */
+$("verProxies").onclick = async () => { const m = MAZOS[VIENDO]; if (!m) return; const b = BASE || await cargarEstandar();
+  abrirProxies(armarCartas(m.lista, b).CARTAS.map(c => ({ foto: c.set ? imagenCarta(b, c.set, c.num, "high") : "", nombre: c.nombre, cant: c.cant, basica: c.sec === "Energía" && esEnergiaBasica(c.nombre) })), m.nombre); };
+/* La lista en el formato de Pokémon TCG Live (nombres en inglés, «Trainer», «Energy», «Total Cards»): se pega allá y también
+   aquí (el importador del armador la lee igual). */
+function textoLive(m){
+  const a = armarCartas(m.lista, BASE), T = [["Pokémon", "Pokémon"], ["Entrenador", "Trainer"], ["Energía", "Energy"]];
+  return T.map(([sec, en]) => { const cs = a.CARTAS.filter(c => c.sec === sec);
+    return cs.length ? en + ": " + cs.reduce((t, c) => t + c.cant, 0) + "\n" + cs.map(c => [c.cant, c.en, c.set, c.num].filter(Boolean).join(" ")).join("\n") : ""; })
+    .filter(Boolean).join("\n\n") + "\n\nTotal Cards: " + a.N + "\n";
+}
+$("verCopiar").onclick = async () => {
+  const m = MAZOS[VIENDO]; if (!m) return;
+  try { await navigator.clipboard.writeText(textoLive(m)); $("verMsg").textContent = "Copiada ✓ Pégala en Pokémon TCG Live (Mazos → Importar) o donde quieras."; }
+  catch(e){ const t = $("verTexto"); t.value = textoLive(m); t.classList.remove("oculto"); t.focus(); t.select();
+    $("verMsg").textContent = "Este navegador no deja copiar solo: la lista quedó seleccionada abajo, cópiala tú (o usa «Descargar .txt»)."; }
+};
+$("verTxt").onclick = () => {
+  const m = MAZOS[VIENDO]; if (!m) return;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([textoLive(m)], { type: "text/plain;charset=utf-8" }));
+  a.download = (m.nombre.replace(/[^\p{L}\p{N} _-]+/gu, "").trim() || "mazo") + ".txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 };
 
 function abrir(id){
@@ -117,10 +238,65 @@ function abrir(id){
   $("tEditor").textContent = m ? "Editar «" + m.nombre + "»" : "Nuevo mazo";
   $("nombre").value = m ? m.nombre : ""; $("formato").value = m ? m.formato : "estandar";
   A.poner(m ? m.lista : ""); A.formato($("formato").value === "estandar");
-  $("editorMsg").textContent = ""; SUCIO = false; ver(true);
+  $("editorMsg").textContent = ""; SUCIO = false; $("compararEditor").disabled = !Object.keys(MAZOS).length; ver(true);
   if (!m) $("nombre").focus();
 }
 $("nuevo").onclick = () => abrir(null);
+/* Importar: un mazo nuevo con el importador del armador ya abierto (lee las listas de TCG Live, Limitless y la de aquí). */
+$("importarLista").onclick = () => { abrir(null); const d = $("importar"); if (d){ d.open = true; $("pegado").focus(); } };
+/* «Probar mazo»: la lista guardada o, desde el editor, la que está armada aunque no esté guardada. */
+let VOLVER_A = "lista";
+async function probar(nombre, lista, clave, desde){
+  VOLVER_A = desde;
+  $("tProbar").textContent = "Probar «" + (nombre || "mazo sin nombre") + "»";
+  ["vistaLista", "vistaEditor", "vistaVer"].forEach(v => $(v).classList.add("oculto"));
+  $("vistaProbar").classList.remove("oculto"); scrollTo(0, 0);
+  $("probarCaja").innerHTML = '<p class="vacio">Calculando…</p>';
+  montarProbar($("probarCaja"), { lista, base: await cargarEstandar(), clave, alComparar: () => abrirComparar("probar", desde === "editor" ? "__editor" : clave) });
+}
+$("probarEditor").onclick = () => probar($("nombre").value.trim(), A.lista(), EDITANDO || "nuevo", "editor");
+$("probarVolver").onclick = () => {
+  $("vistaProbar").classList.add("oculto");
+  if (VOLVER_A === "editor"){ $("vistaEditor").classList.remove("oculto"); scrollTo(0, 0); } else if (VOLVER_A === "ver") verLista(VIENDO); else ver(false);
+};
+/* «Comparar dos listas»: de Mis mazos (dos guardados), del editor (la que armas contra una guardada) o desde Probar mazo (este contra otro). */
+let CMP_DESDE = "lista";
+const EDITOR = "__editor";
+const datosCmp = v => v === EDITOR ? { nombre: $("nombre").value.trim() || "La lista que armas", lista: A.lista(), clave: EDITANDO || "nuevo" }
+  : MAZOS[v] ? { nombre: MAZOS[v].nombre, lista: MAZOS[v].lista, clave: v } : null;
+function opcionesCmp(conEditor){
+  const ids = Object.keys(MAZOS).sort((x, y) => (MAZOS[y].actualizado || 0) - (MAZOS[x].actualizado || 0));
+  return (conEditor ? [[EDITOR, "La lista que estás armando (sin guardar)"]] : []).concat(ids.map(id => [id, MAZOS[id].nombre + " · " + MAZOS[id].cartas + " cartas"]))
+    .map(([v, t]) => '<option value="' + esc(v) + '">' + esc(t) + "</option>").join("");
+}
+async function ejecutarCmp(){
+  const a = datosCmp($("cmpA").value), b = datosCmp($("cmpB").value);
+  if (!a || !b || $("cmpA").value === $("cmpB").value){ $("compararCaja").innerHTML = '<p class="vacio">Elige dos listas distintas para compararlas.</p>'; return; }
+  $("compararCaja").innerHTML = '<p class="vacio">Calculando…</p>';
+  montarComparar($("compararCaja"), { a, b, base: await cargarEstandar() });
+}
+function abrirComparar(desde, a){
+  CMP_DESDE = desde;
+  const conEditor = desde === "editor" || a === EDITOR, ops = opcionesCmp(conEditor);
+  $("cmpA").innerHTML = ops; $("cmpB").innerHTML = ops;
+  const valores = [...$("cmpA").options].map(o => o.value);
+  /* por defecto: A = la lista de la que vienes (o la más reciente) y B = la siguiente, o la del editor */
+  const va = a || (desde === "editor" ? (EDITANDO && MAZOS[EDITANDO] ? EDITANDO : valores.find(v => v !== EDITOR)) : valores[0]);
+  const vb = desde === "editor" ? EDITOR : valores.find(v => v !== va);
+  if (va) $("cmpA").value = va; if (vb) $("cmpB").value = vb;
+  ["vistaLista", "vistaEditor", "vistaProbar", "vistaVer"].forEach(v => $(v).classList.add("oculto"));
+  $("vistaComparar").classList.remove("oculto"); scrollTo(0, 0);
+  ejecutarCmp();
+}
+$("comparar").onclick = () => abrirComparar("lista");
+$("compararEditor").onclick = () => abrirComparar("editor");
+$("cmpA").onchange = $("cmpB").onchange = ejecutarCmp;
+$("compararVolver").onclick = () => {
+  $("vistaComparar").classList.add("oculto");
+  if (CMP_DESDE === "editor"){ $("vistaEditor").classList.remove("oculto"); scrollTo(0, 0); }
+  else if (CMP_DESDE === "probar"){ $("vistaProbar").classList.remove("oculto"); scrollTo(0, 0); }
+  else ver(false);
+};
 $("volver").onclick = () => { if (SUCIO && !confirm("¿Salir sin guardar los cambios?")) return; SUCIO = false; ver(false); };
 $("guardar").onclick = async () => {
   const nombre = $("nombre").value.trim().replace(/\s+/g, " ").slice(0, 60), r = A.revisar(), lista = A.lista(), msg = t => { $("editorMsg").textContent = t; };
@@ -133,7 +309,7 @@ $("guardar").onclick = async () => {
   try {
     const m = { nombre, formato: $("formato").value, lista, cartas: r.total, actualizado: Date.now() };
     await set(ref(db, "mazos/" + UID + "/" + id), m);
-    MAZOS[id] = m; SUCIO = false; pintar(); ver(false);
+    MAZOS[id] = m; SEL = id; SUCIO = false; pintar(); ver(false);
     $("listaMsg").textContent = "Guardado «" + nombre + "»" + (r.total !== 60 ? " (tiene " + r.total + " cartas: para inscribirte necesitas 60)." : ".");
   } catch(e){ msg("No se pudo guardar. Revisa la conexión y vuelve a intentarlo."); }
   $("guardar").disabled = false;
@@ -144,7 +320,7 @@ onAuthStateChanged(auth, u => {
   if (!u || u.isAnonymous){
     $("sinSesion").innerHTML = 'Entra con tu cuenta de ByePass para guardar tus mazos. <a href="' +
       esc(urlCuenta("ingresar").replace("#", (params() ? "&" : "?") + "volver=" + encodeURIComponent("mazos.html" + params()) + "#")) + '">Entrar</a>';
-    $("sinSesion").classList.remove("oculto"); $("vistaLista").classList.add("oculto"); $("vistaEditor").classList.add("oculto");
+    $("sinSesion").classList.remove("oculto"); $("vistaLista").classList.add("oculto"); $("vistaEditor").classList.add("oculto"); $("vistaProbar").classList.add("oculto"); $("vistaComparar").classList.add("oculto"); $("vistaVer").classList.add("oculto");
     return;
   }
   $("sinSesion").classList.add("oculto"); ver(false); cargar();

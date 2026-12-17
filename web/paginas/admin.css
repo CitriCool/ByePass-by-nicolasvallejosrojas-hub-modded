@@ -544,3 +544,53 @@
 [data-pagina="admin"] #monTit {padding:12px 16px;margin-bottom:0;border-bottom:1px solid var(--divider);background:var(--pagina);font-size:11px;font-weight:600;letter-spacing:.4px}
 
 #identidadTienda{margin-top:24px} .marcaPreview{padding:24px;border:2px solid var(--franja);border-radius:18px;margin-top:16px;max-width:420px;background:var(--sup);color:var(--texto)} .marcaPreview img{width:88px;height:88px;object-fit:contain;border-radius:12px} .marcaPreview button{background:var(--accion);color:var(--sobre-accion)}
+
+/* Calendario en el celular: el mes va en su propia línea y los botones debajo, sin partirse («Imagen del mes» quedaba en
+   tres renglones); en «Próximos torneos» los botones bajan bajo el texto (en la misma fila lo dejaban en una palabra por línea). */
+#calNav button{white-space:nowrap;}
+@media (max-width:620px){
+  #calNav{flex-wrap:wrap;}
+  #calMes{flex:1 1 100%;}
+  .evRow{flex-wrap:wrap;}
+  .evFecha{min-width:48px;}
+  .evMid{flex:1 1 calc(100% - 60px);}
+  .evAcc{flex:1 1 100%;justify-content:flex-start;padding-left:60px;}
+}
+
+/* Torneos archivados: pedidos de enlace de los jugadores y las filas de un torneo para enlazarlas a mano. */
+.pedidosEnl{background:var(--aviso-accion);border-radius:var(--radio-chico);padding:10px 12px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px;}
+.pedidosEnl .pedido{align-items:center;gap:8px;flex-wrap:wrap;}
+.filasEnl{padding:4px 0 10px 14px;border-bottom:1px solid var(--divider);display:flex;flex-direction:column;gap:2px;}
+.filaEnl{align-items:center;gap:8px;flex-wrap:wrap;padding:3px 0;}
+.filaEnl select{max-width:100%;min-width:200px;}
+
+/* Imágenes para compartir: plantillas, imagen del mes y encuadre (BLOQUE 43 de admin-panel.js) */
+.fiPlantillas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.fiPlant{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;
+  padding:8px 12px 8px 8px;border:2px solid var(--divider);border-radius:var(--radio);background:var(--sup);color:var(--texto);cursor:pointer;min-width:200px}
+.fiPlant[aria-pressed="true"]{border-color:var(--accion)}
+.fiPlant b{font-size:var(--t3)} .fiPlant small{grid-column:2;color:var(--apagado);font-size:var(--t1)}
+.fiMuestra{grid-row:span 2;width:54px;height:40px;border-radius:6px}
+.fiByepass{background:linear-gradient(#1B2C49,#121E30);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.fiPlay{background:linear-gradient(104deg,#111 0 56%,#fff 56% 60%,#E3000F 60%)}
+/* la imagen de la tabla final (admin.html #tfDlg) */
+#tfDlg{width:min(620px,calc(100vw - 28px));box-sizing:border-box}
+#tfDlg .fiPlantillas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} #tfDlg .fiPlant{min-width:0}
+@media (max-width:520px){ #tfDlg .fiPlant{grid-template-columns:1fr;row-gap:6px;padding:8px} #tfDlg .fiMuestra{grid-row:auto;width:100%;height:32px} #tfDlg .fiPlant small{display:none} }
+.fiClara{background:#F4F1E8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.fiFoto{display:grid;place-items:center;border:1px dashed var(--apagado);color:var(--apagado);font-size:22px;background:center/cover no-repeat}
+.fiFoto.con{border:0;color:transparent}
+.tfPrev{max-height:52vh;overflow:auto;border-radius:8px;background:var(--campo);min-height:120px}
+.tfPrev[aria-busy="true"]{opacity:.6}
+.fiMes,.fiEncuadre{margin-top:14px;padding-top:12px;border-top:1px solid var(--divider);display:flex;flex-direction:column;gap:4px}
+.fiVista{flex:0 1 340px;max-width:100%}
+#fiPrev canvas{cursor:grab;touch-action:none}
+#fiPrev.arrastrando canvas{cursor:grabbing}
+
+/* Eventos oficiales de Play! Pokémon (Calendario) */
+.ofFila{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:10px 4px;border-top:1px solid var(--divider);cursor:pointer}
+.ofFila:first-child{border-top:0}
+.ofFila input{width:20px;height:20px;accent-color:var(--accion)}
+.ofFila b{font-size:var(--t3)} .ofFila small{display:block;color:var(--apagado)}
+.ofFila .ofTipo{font-size:var(--t1);text-transform:uppercase;letter-spacing:.04em;color:var(--apagado);text-align:right}
+.ofFila.ya{opacity:.6;cursor:default}

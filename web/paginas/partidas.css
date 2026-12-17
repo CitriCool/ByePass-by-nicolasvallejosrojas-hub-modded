@@ -1,0 +1,164 @@
+/* partidas.html — Mis partidas. Usa la composición de mazos.css (cajas, campos, filas); aquí solo lo propio. */
+.pt-datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3);}
+.pt-datos .ancho{grid-column:1 / -1;}
+.pt-datos .medio{grid-column:span 2;}
+.pt-tienda:empty{display:none;}
+.pt-tienda .si{color:var(--ok);font-weight:600;}
+@media (max-width:640px){ .pt-datos{grid-template-columns:1fr 1fr;} }
+
+.spr{display:inline-flex;flex:none;align-items:center;min-width:40px;height:40px;}
+.spr img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated;margin-right:-10px;}
+.spr img:last-child{margin-right:0;}
+.mazoF .spr{min-width:56px;}
+.nomB{display:flex;align-items:center;gap:10px;min-width:0;} .nomB b{font-weight:550;overflow-wrap:break-word;}
+.pt-tabla td:first-child{width:100%;}
+@media (max-width:560px){ .nomB{flex-direction:column;align-items:flex-start;gap:2px;} .pt-tabla{font-size:var(--t2);} .pt-tabla th,.pt-tabla td{padding-left:4px;padding-right:4px;} }
+
+.pt-tabla{width:100%;border-collapse:collapse;font-size:var(--t3);font-variant-numeric:tabular-nums;}
+.pt-tabla th{font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;color:var(--rotulo);font-weight:600;text-align:left;padding:0 6px 8px;}
+.pt-tabla td{padding:6px;border-top:1px solid var(--divider);vertical-align:middle;}
+.pt-tabla .n{text-align:right;white-space:nowrap;}
+.pt-tabla tr.fila{cursor:pointer;}
+.pt-tabla tr.fila:hover td,.pt-tabla tr.fila:focus-visible td,.pt-tabla tr[aria-current] td{background:var(--campo);}
+.pt-tabla .bien{color:var(--ok);} .pt-tabla .mal{color:var(--negativo);}
+#vsCaja{display:flex;flex-direction:column;gap:var(--e3);margin-top:var(--e3);}
+
+.pt-pie{margin-top:var(--e3);}
+@media (min-width:960px){ #vistaResumen,#vistaEditor{width:100%;max-width:640px;margin-left:auto;margin-right:auto;box-sizing:border-box;} }
+
+/* Más datos por ronda (quién empezó, marcador, nota), notas del torneo y lo que viene de la tienda. */
+.campo textarea{width:100%;padding:12px 14px;font-size:var(--t4);box-sizing:border-box;font-family:inherit;resize:vertical;}
+.chip{display:inline-block;font-size:var(--t1);font-weight:600;padding:2px 8px;border-radius:999px;background:var(--aviso-accion);color:var(--accion-texto);vertical-align:middle;margin-left:4px;}
+.mazoF .dato small.nota{display:block;font-style:italic;margin-top:2px;}
+.pt-tabla small.sub{display:block;font-size:var(--t1);color:var(--apagado);font-weight:400;}
+.pt-tabla small.cambios{color:var(--texto);}
+button.enlace{background:none;border:0;padding:0;color:var(--accion-texto);font:inherit;text-decoration:underline;cursor:pointer;}
+#versiones h2{margin-top:var(--e3);}
+[data-pagina="mazos"] .meta a{color:var(--accion-texto);}
+
+/* La lista de torneos: cada uno es un botón que abre su ficha; la tira son sus rondas. */
+#lista{display:flex;flex-direction:column;gap:var(--e2);}
+.ptT{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--e3);align-items:center;width:100%;text-align:left;font:inherit;color:var(--texto);
+  background:var(--sup);border:1px solid var(--divider);border-radius:var(--radio-chico);padding:12px 14px;cursor:pointer;transition:border-color .15s,transform .15s;}
+.ptT:hover{border-color:var(--apagado);}
+.ptT:active{transform:scale(.99);}
+.ptT:focus-visible{outline:2px solid var(--accion);outline-offset:2px;}
+.ptT .spr{min-width:56px;}
+.ptT .dato{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ptT .dato b{font-weight:650;overflow-wrap:break-word;}
+.ptT .dato small{color:var(--apagado);font-size:var(--t2);}
+.ptT .rec{font-size:var(--t5,1.5rem);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+.tira{display:flex;gap:3px;margin-top:3px;}
+.tira i{width:14px;height:8px;border-radius:2px;background:var(--sup-alta);}
+.tira .rG{background:var(--ok);} .tira .rP{background:var(--negativo);}
+
+/* La ficha: una entrada de torneo (siempre azul) con el récord en colores, el troquel, las rondas y el código de barras de resultados. */
+#vistaFicha{display:flex;flex-direction:column;gap:var(--e4);}
+.fChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--e3);}
+.fChips > span:not(.chip){font-size:var(--t2);font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--divider);}
+.fChips .chip{margin-left:0;padding:4px 10px;}
+.tk{--tkG:#91D9BE;--tkP:#F58D76;--tkE:#F3CF64;--tkS:#C2CEE0;--tkL:#3A4D6E;background:#1B2C49;color:#F8F7F2;border-radius:18px;padding:22px 22px 20px;box-shadow:var(--sombra);}
+.tkLin{margin:0;font-size:var(--t1);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tkS);}
+.tk h2{margin:4px 0 0;font-size:clamp(1.5rem,4.5vw,2rem);line-height:1.1;letter-spacing:-.02em;font-weight:800;text-transform:none;color:inherit;}
+.tkRec{display:flex;justify-content:space-between;align-items:center;gap:var(--e3);}
+.tkRec b{font-family:"Barlow Condensed",var(--familia,Inter),sans-serif;font-style:italic;font-weight:800;font-size:clamp(5rem,22vw,7.5rem);line-height:1.05;color:#5C6F92;font-variant-numeric:tabular-nums;}
+.tk .vg{color:var(--tkG);} .tk .vp{color:var(--tkP);} .tk .ve{color:var(--tkE);}
+.ptT .vg{color:var(--ok);} .ptT .vp{color:var(--negativo);} .ptT .ve{color:var(--accion-texto);}
+.tkMazo{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:42%;text-align:center;}
+.tkMazo .spr{height:84px;} .tkMazo .spr img{width:84px;height:84px;margin-right:-24px;} .tkMazo .spr img:last-child{margin-right:0;}
+.tkMazo small{font-family:"Barlow Condensed",var(--familia,Inter),sans-serif;font-weight:700;font-size:var(--t3);color:var(--tkS);}
+.tk .fChips > span:not(.chip){border-color:var(--tkL);color:var(--tkS);}
+.tkPerf{position:relative;border-top:2px dashed var(--tkL);margin:var(--e4) -22px var(--e2);}
+.tkPerf::before,.tkPerf::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:var(--pagina);}
+.tkPerf::before{left:-14px;} .tkPerf::after{right:-14px;}
+.tkR{list-style:none;margin:0;padding:0;}
+.tkR li{display:flex;align-items:center;gap:var(--e3);padding:8px 0;}
+.tkR .k{flex:none;width:2rem;font-family:"Barlow Condensed",var(--familia,Inter),sans-serif;font-weight:700;font-size:1.05rem;color:var(--tkS);}
+.tkR .spr{flex:none;width:64px;min-width:0;justify-content:center;}
+.tkR .op{flex:1;min-width:0;display:flex;flex-direction:column;} .tkR .op b{font-weight:600;overflow-wrap:anywhere;} .tkR .op small{font-size:var(--t1);color:var(--tkS);}
+.tkR .res{flex:none;min-width:36px;height:30px;padding:0 6px;box-sizing:border-box;border-radius:8px;display:grid;place-items:center;font-family:"Barlow Condensed",var(--familia,Inter),sans-serif;font-weight:800;font-size:1.2rem;color:#1B2C49;background:var(--tkL);}
+.tkR .rG{background:var(--tkG);} .tkR .rP{background:var(--tkP);} .tkR .rE{background:var(--tkE);} .tkR .rB{color:var(--tkS);}
+.tkCod{display:flex;gap:4px;height:34px;margin-top:var(--e3);} .tkCod i{background:#F8F7F2;} .tkCod::before{content:"";width:2px;background:#F8F7F2;}
+.tk .fNota{margin:var(--e3) 0 0;font-style:italic;color:var(--tkS);}
+.tk .vacio{color:var(--tkS);}
+.fOpc{display:flex;flex-wrap:wrap;gap:var(--e2);}
+.fCol{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.fCol button{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid var(--divider);cursor:pointer;background:linear-gradient(135deg,var(--a,#C74432) 0 50%,var(--b,#1B2C49) 50%);}
+.fCol button:not([style]){background:linear-gradient(135deg,#C74432 0 33%,#F3CF64 33% 66%,#1B2C49 66%);}
+.fCol button[aria-pressed="true"]{outline:3px solid var(--accion);outline-offset:2px;}
+.fOtro{display:inline-flex;align-items:center;gap:6px;font-size:var(--t2);font-weight:600;color:var(--apagado);cursor:pointer;}
+.fOtro input{width:34px;height:34px;padding:0;border:2px solid var(--divider);border-radius:50%;background:none;cursor:pointer;}
+.fOtro input::-webkit-color-swatch-wrapper{padding:0;} .fOtro input::-webkit-color-swatch{border:0;border-radius:50%;} .fOtro input::-moz-color-swatch{border:0;border-radius:50%;}
+.fImg{display:flex;flex-direction:column;gap:var(--e3);align-items:flex-start;}
+.fImg .seg,.pt-fmts{display:inline-flex;} .pt-fmts{margin:0 0 12px;flex-wrap:wrap;}
+.fImg .seg button,.pt-fmts button{padding:0 14px;font:inherit;font-size:var(--t2);border:0;background:transparent;color:var(--apagado);cursor:pointer;}
+.fImg .seg button[aria-pressed="true"],.pt-fmts button[aria-pressed="true"]{color:var(--texto);}
+.fPrev{width:100%;display:flex;justify-content:center;}
+.fPrev canvas{display:block;width:100%;max-width:360px;height:auto;border-radius:var(--radio-chico);box-shadow:0 6px 24px #0B142233;}
+.fPrev[data-fmt="historia"] canvas{max-width:300px;}
+@media (min-width:960px){ #vistaFicha{width:100%;max-width:640px;margin-left:auto;margin-right:auto;} }
+@media (max-width:560px){
+  .ptT .rec{font-size:1.15rem;}
+}
+@media (prefers-reduced-motion:reduce){ .ptT{transition:none;} .ptT:active{transform:none;} }
+
+/* (#nombre por id: la regla general de los campos tiene mucha especificidad) */
+/* El editor: se anota sobre la misma entrada de la ficha (.tk), en contexto oscuro (.isla) para que campos y botones se lean.
+   Cada ronda es una fila: R#, el rival, G/P/E/Bye y «⋯» (quién empezó, marcador, nota y quitar). */
+#vistaEditor{display:flex;flex-direction:column;gap:var(--e3);}
+#vistaEditor > h2{margin:0;font-size:var(--t2);text-transform:uppercase;letter-spacing:.06em;color:var(--rotulo);font-weight:600;}
+.ed{color-scheme:dark;display:flex;flex-direction:column;--campo:rgba(255,255,255,.08);--sup-hover:rgba(255,255,255,.18);--sobre-ok:#192B49;--sobre-negativo:#192B49;}   /* lo que .isla no invierte */
+.edLin{display:flex;align-items:baseline;justify-content:space-between;gap:var(--e3);}
+.edLin .tkLin{min-width:0;}
+.ed button.enlace{text-decoration:none;font-weight:700;color:var(--tkP);min-height:44px;flex:none;}
+#ptDatos{margin:var(--e2) 0 var(--e3);display:flex;flex-direction:column;gap:var(--e2);}
+#nombre{background:transparent;border:0;border-bottom:2px dashed transparent;border-radius:0;padding:2px 0;margin-top:2px;width:100%;box-sizing:border-box;
+  font:inherit;font-size:clamp(1.4rem,4.5vw,1.9rem);font-weight:800;letter-spacing:-.02em;color:#F8F7F2;box-shadow:none;}
+#nombre::placeholder{color:#5C6F92;}
+#nombre:hover,#nombre:focus{border-bottom-color:var(--tkL);box-shadow:none;outline:0;}
+.ed .tkRec b{font-size:clamp(4.2rem,18vw,6.2rem);}
+.edSpr{flex:none;width:96px;height:96px;display:grid;place-items:center;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;}
+.edSpr .spr{height:88px;} .edSpr .spr img{width:88px;height:88px;margin-right:-26px;} .edSpr .spr img:last-child{margin-right:0;}
+.edQ{width:80px;height:80px;border-radius:50%;border:2px dashed #5C6F92;display:grid;place-items:center;font-size:2rem;font-weight:800;color:#5C6F92;}
+.edSpr:focus-visible{outline:2px solid var(--accion);outline-offset:2px;}
+.edMia{display:flex;flex-direction:column;gap:6px;}
+.edMia small{font-size:var(--t1);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tkS);}
+/* el selector de Pokémon en una línea: el segundo, vacío, es un «+» chico */
+.ed .selp{display:flex;gap:6px;align-self:stretch;}
+.ed .selp-b{flex:1;}
+.ed .rondas .selp-x{display:none;}
+.ed .rondas li:has(.rB input:checked) .selp{opacity:.3;pointer-events:none;}   /* con bye no hay rival */
+.ed .selp-b[data-i="1"]:disabled{display:none;}
+.ed .selp-b[data-i="1"].selp-vacio{flex:none;width:44px;padding:0;justify-content:center;}
+.ed .selp-b[data-i="1"].selp-vacio > *{display:none;}
+.ed .selp-b[data-i="1"].selp-vacio::after{content:"+";font-size:22px;line-height:1;color:var(--apagado);}
+.res{display:flex;border-radius:var(--radio-chico);background:var(--campo);padding:3px;gap:2px;}
+.res label{position:relative;}
+.res input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;}
+.res span{display:flex;align-items:center;justify-content:center;min-width:58px;min-height:38px;padding:0 8px;border-radius:calc(var(--radio-chico) - 2px);font-size:var(--t2);font-weight:600;color:var(--apagado);}
+.res input:focus-visible + span{outline:2px solid var(--accion);outline-offset:1px;}
+.res .rG input:checked + span{background:var(--ok);color:var(--sobre-ok);}
+.res .rP input:checked + span{background:var(--negativo);color:var(--sobre-negativo);}
+.res .rE input:checked + span,.res .rB input:checked + span{background:var(--sup-alta);color:var(--texto);}
+.res.turno input:checked + span{background:var(--sup-alta);color:var(--texto);box-shadow:inset 0 0 0 1.5px var(--texto);}
+.ed .rondas{list-style:none;margin:0;padding:0;}
+.ed .rondas li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"n op op" ". res det" ". mas mas";gap:6px 8px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff14;}
+.ed .rondas li::before{content:attr(data-n);grid-area:n;font-family:"Barlow Condensed",var(--familia,Inter),sans-serif;font-weight:700;font-size:1.05rem;color:var(--tkS);}
+.ed .rondas .selp{grid-area:op;}
+.ed .rondas .res{grid-area:res;justify-self:start;background:transparent;padding:0;gap:6px;}
+.ed .res span{min-width:44px;min-height:44px;padding:0 6px;box-sizing:border-box;border:1px solid var(--divider);border-radius:10px;font-weight:800;font-size:1rem;}
+.ed .res .rE input:checked + span{background:var(--tkE);color:#1B2C49;border-color:transparent;}
+.ed .res .rB input:checked + span{background:var(--sup-alta);color:var(--texto);}
+.ed .res .rG input:checked + span,.ed .res .rP input:checked + span{border-color:transparent;}
+.edDet{grid-area:det;width:44px;height:44px;border-radius:10px;border:1px solid var(--divider);background:none;color:var(--apagado);font-size:20px;line-height:1;cursor:pointer;}
+.edDet[aria-expanded="true"]{background:var(--sup-alta);color:var(--texto);}
+.ed .rondas .mas{grid-area:mas;display:none;flex-wrap:wrap;gap:var(--e2);align-items:center;}
+.ed .rondas li.abierta .mas{display:flex;}
+.ed .mas .res.turno span{border:0;font-weight:600;font-size:var(--t2);}
+.ed .mas .j{min-height:44px;padding:0 10px;font-family:inherit;font-size:var(--t3);}
+.ed .mas .notaR{flex:1 1 160px;min-height:44px;padding:0 12px;font-family:inherit;font-size:var(--t3);box-sizing:border-box;}
+.ed .mas .quitar{min-height:44px;}
+.edOtra{align-self:flex-start;padding:0;margin-top:var(--e2);}
+.edOtra:disabled{opacity:.4;cursor:default;}
+/* con espacio, la ronda va en una sola línea */
+@media (min-width:600px){ .ed .rondas li{grid-template-columns:28px minmax(0,1fr) auto auto;grid-template-areas:"n op res det" ". mas mas mas";} }
