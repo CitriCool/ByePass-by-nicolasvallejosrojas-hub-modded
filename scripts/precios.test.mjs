@@ -129,3 +129,14 @@ test('el PDF de la carpeta tiene una hoja por imagen y su índice apunta bien', 
   entradas.forEach((o, i) => assert.equal(t.slice(o, o + String(i + 1).length + 6), `${i + 1} 0 obj`));
   assert.ok(t.includes('/Title <FEFF00560065006E00740061')); assert.ok(t.includes('00D1007500F1006F0061>'));   // «Venta… Ñuñoa» en UTF-16
 });
+
+test('PDF: el QR de cada hoja lleva a QR_DESTINO', async () => {
+  const { modulosQr, QR_DESTINO } = await import('../web/ventapdf.js');
+  assert.equal(QR_DESTINO, 'https://byepass.cl');
+  const m = modulosQr(QR_DESTINO);
+  assert.equal(m.length, 25); assert.ok(m.every(f => f.length === 25));   // versión 2, nivel M
+  /* los tres patrones de búsqueda (esquinas) tienen el borde negro de 7×7 */
+  for (const [f, c] of [[0, 0], [0, 18], [18, 0]]) for (let i = 0; i < 7; i++) {
+    assert.ok(m[f][c + i] && m[f + 6][c + i] && m[f + i][c] && m[f + i][c + 6]);
+  }
+});

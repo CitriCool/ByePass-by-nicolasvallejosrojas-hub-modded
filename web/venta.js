@@ -15,8 +15,8 @@
    Las cartas se sacan de la colección (sin quitarlas de ella) o se agregan nuevas buscándolas en TCGdex.
    La monta coleccion.js la primera vez que se abre la pestaña: montarVenta(opciones) → { pintar() }.
    ============================================================ */
-import { acabado, setDe, rutaFoto, esPocket, IDIOMAS, sets, pocket } from "./coleccion.js?v=6e76b8d46191";
-import { idTcgmatch, precioFila } from "./precios.js?v=6e76b8d46191";
+import { acabado, setDe, rutaFoto, esPocket, IDIOMAS, sets, pocket } from "./coleccion.js?v=54ce034c02d7";
+import { idTcgmatch, precioFila } from "./precios.js?v=54ce034c02d7";
 
 const API = "https://api.tcgdex.net/v2/en/";
 export const ESTADOS = {
@@ -136,7 +136,7 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
       const ts = filas.map(([, c]) => v.precios?.[claveP(c.id)]?.t).filter(Boolean), total = filas.reduce((s, [, c]) => s + ((c.p || "vt") !== "t" ? (precioDe(v, c)?.clp || 0) * c.c : 0), 0);
       const sinV = f === "tcgmatch" ? filas.filter(([, c]) => v.precios?.[claveP(c.id)] && !c.tm && !v.precios[claveP(c.id)].tmId && !(c.pm > 0)).length : 0;
       $("vtEst").innerHTML = (ts.length ? `Precios del ${new Date(Math.min(...ts)).toLocaleDateString("es-CL")}` : "Aún sin precios")
-        + (f === "tcgplayer" && v.dolar ? ` · dólar ${pesos(v.dolar.valor)}` : "") + (total ? ` · <b>venta total ${pesos(total)}</b>` : "")
+        + (total ? ` · <b>venta total ${pesos(total)}</b>` : "")
         + (sinV ? ` · ${sinV} no ${sinV === 1 ? "se encontró" : "se encontraron"} en TCGmatch` : "");
     }
     if (document.activeElement !== $("vtNom")) $("vtNom").value = v.n || "";
@@ -244,10 +244,10 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
     const l = filasPdf(); if (!l.length){ avisar("No hay cartas para el PDF", "Revisa el filtro de cartas."); return null; }
     const fu = $("vtPFue").value, v = V(), hoy = new Date().toLocaleDateString("es-CL");
     guardar({ "venta/cfg/pt": $("vtPTit").value.trim() || null, "venta/cfg/pc": $("vtPCon").value.trim() || null, "venta/cfg/pn": $("vtPNota").value.trim() || null });
-    const bajada = fu === "no" ? `${l.length} cartas · ${hoy}` : `Precios de referencia: mercado de ${FUENTES[fu]}${fu === "tcgplayer" && v.dolar ? ` (dólar ${pesos(v.dolar.valor)})` : ""} · ${hoy}`;
+    const bajada = fu === "no" ? `${l.length} cartas · ${hoy}` : `Precios de referencia: mercado de ${FUENTES[fu]} · ${hoy}`;
     $("vtPOk").disabled = true;
     try {
-      const m = await import("./ventapdf.js?v=6e76b8d46191");
+      const m = await import("./ventapdf.js?v=54ce034c02d7");
       return await m.pdfVenta({ titulo: $("vtPTit").value.trim() || "Venta y trade", bajada, contacto: $("vtPCon").value.trim(), nota: $("vtPNota").value.trim(), cartas: l },
         (h, de) => $("vtPOk").textContent = de > 1 ? `Armando hoja ${h} de ${de}…` : "Armando el PDF…");
     } catch(err){ console.warn("PDF de venta", err); avisar("No se pudo armar el PDF", "Revisa la conexión (las fotos vienen de TCGdex)."); return null; }

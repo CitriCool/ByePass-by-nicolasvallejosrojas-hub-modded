@@ -181,7 +181,7 @@ Una cuarta parte de **Mi colección** (`web/venta.js`) para las cartas que vende
   - **TCGplayer:** el precio de mercado en dólares según el acabado (normal, holo, reverse), desde TCGdex, convertido con el dólar del día de [mindicador.cl](https://mindicador.cl).
   - Las consultas van de a una, con una pausa de 1,5 segundos entre cartas de TCGmatch, y quedan guardadas 24 horas en `data/precios/cache.json`.
   - El precio **no se ajusta por estado**: ninguna fuente pública lo separa así. El estado se muestra aparte y cada uno puede poner su precio.
-- **Exportar PDF** (`web/ventapdf.js`) arma un A4 con 12 cartas por hoja: foto, estado, para qué es y el precio de la fuente que elijas (o sin precios), con título, contacto y nota. Se genera en el navegador, sin librerías.
+- **Exportar PDF** (`web/ventapdf.js`) arma un A4 con 12 cartas por hoja: foto, estado, para qué es y el precio de la fuente que elijas (o sin precios), con título, contacto y nota. Cada hoja lleva el logo de ByePass en el encabezado, un QR a [byepass.cl](https://byepass.cl) y el pie «Hecho con ByePass · byepass.cl» con el número de hoja. El destino del QR está en la constante `QR_DESTINO` de `web/ventapdf.js`. Se genera en el navegador; el QR usa [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT, en `web/vendor/qrcode.js`).
 - La lectura de cada fuente y el PDF tienen pruebas sin internet: `npm run test:precios`.
 
 ---
@@ -218,7 +218,7 @@ Para detenerlo, presiona Ctrl+C y espera a que Firebase exporte los datos a `dat
 | `npm run test:registro` | 17 casos de registro y recuperación. |
 | `npm run test:sistema` | 6 casos de publicación, avisos y arreglos de Firebase. |
 | `npm run test:usabilidad` | 11 casos de identidad de tiendas y espera entre rondas. |
-| `npm run test:precios` | 7 casos de la carpeta de venta: lectura de TCGmatch y TCGplayer, búsqueda automática, caché de 24 horas y PDF. |
+| `npm run test:precios` | 8 casos de la carpeta de venta: lectura de TCGmatch y TCGplayer, búsqueda automática, caché de 24 horas, PDF y su QR. |
 | `npm run test:memoria` / `test:salto` / `test:minas` | Motores de los tres juegos (9, 8 y 8 casos). |
 | `npm run test:memoria:api` / `test:salto:api` / `test:minas:api` | Juegos completos con cuentas reales del emulador: privacidad, reintentos, ranking y nueva ronda. |
 | `npm run test:registro:emuladores` / `test:sistema:emuladores` | Laboratorios con reglas restrictivas, cupos concurrentes y un torneo completo. |
@@ -271,4 +271,4 @@ El informe completo está en [docs/ByePass_Informe_de_evolucion_y_pendientes.doc
 - **Proyecto original:** ByePass, de [nicolasvallejosrojas-hub](https://github.com/nicolasvallejosrojas-hub) ([byepass.cl](https://byepass.cl)). El código base y la idea son de su autor.
 - **Mod:** [CitriCool](https://github.com/CitriCool), con ayuda de asistentes de IA.
 - Las noticias vienen de [PokéBeach](https://www.pokebeach.com/), con un resumen corto y un enlace a cada artículo, y las traduce [DeepL](https://www.deepl.com/).
-- Las ilustraciones y el texto de las cartas (memorice, Probar mazo, Mi colección) vienen de [TCGdex](https://tcgdex.dev). Los precios de la carpeta de venta vienen de [TCGmatch](https://tcgmatch.cl) y de TCGplayer (vía TCGdex). Pokémon y sus nombres pertenecen a sus respectivos titulares. Este proyecto no está afiliado a ellos.
+- Las ilustraciones y el texto de las cartas (memorice, Probar mazo, Mi colección) vienen de [TCGdex](https://tcgdex.dev). Los precios de la carpeta de venta vienen de [TCGmatch](https://tcgmatch.cl) y de TCGplayer (vía TCGdex). El QR del PDF usa [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), de Kazuhiko Arase (MIT). Pokémon y sus nombres pertenecen a sus respectivos titulares. Este proyecto no está afiliado a ellos.
