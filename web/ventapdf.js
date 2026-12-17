@@ -5,7 +5,7 @@
    armado acá mismo: no hace falta ninguna librería ni subir nada a otro servidor.
    pdfVenta(datos) → Blob. armarPdf(hojas) es puro y se prueba en node (scripts/precios.test.mjs).
    ============================================================ */
-const W = 1240, H = 1754, M = 70, COLS = 4, FILAS = 3, GAP = 24, CAB = 222, PIE = 60, TEXTO = 128;
+const W = 1240, H = 1754, M = 70, COLS = 4, FILAS = 3, GAP = 24, CAB = 250, PIE = 60, TEXTO = 128;
 export const POR_HOJA = COLS * FILAS;
 const PT = [595.28, 841.89];   // A4 en puntos
 
@@ -62,7 +62,7 @@ export async function pdfVenta(datos, alAvanzar = () => {}){
     x.font = "500 24px Inter"; x.fillStyle = "#4A5568";
     if (datos.bajada) x.fillText(corto(x, datos.bajada, W - 2 * M), M, M + 92);
     if (datos.contacto){ x.fillStyle = "#C2462F"; x.font = "600 24px Inter"; x.fillText(corto(x, datos.contacto, W - 2 * M), M, M + 128); }
-    x.fillStyle = "#E4E0D5"; x.fillRect(M, CAB - 26, W - 2 * M, 2);
+    x.fillStyle = "#E4E0D5"; x.fillRect(M, CAB - 30, W - 2 * M, 2);
     /* cartas */
     const lote = cartas.slice(h * POR_HOJA, (h + 1) * POR_HOJA), fotos = await Promise.all(lote.map(c => traer(c.foto)));
     lote.forEach((c, i) => {
