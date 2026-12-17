@@ -280,7 +280,7 @@ export async function montar(db, uid, raiz){
   let VENTA = null;
   function abrirVenta(){
     if (VENTA){ VENTA.then(m => m?.pintar()); return; }
-    VENTA = import("./venta.js?v=54ce034c02d7").then(m => m.montarVenta({ raiz: $("coVenta"), datos: () => D, guardar, nuevaClave, avisar, img, e, carpetas,
+    VENTA = import("./venta.js?v=cc43896d6eb0").then(m => m.montarVenta({ raiz: $("coVenta"), datos: () => D, guardar, nuevaClave, avisar, img, e, carpetas,
       nombreCarpeta: f => (carpeta(f) || SIN).n, ICO })).catch(err => { VENTA = null; console.warn("Venta y trade: no se pudo cargar", err); avisar("No se pudo abrir Venta y trade", "Revisa la conexión."); return null; });
   }
   raiz.querySelector(".co-sub").onclick = ev => { const b = ev.target.closest("[data-v]"); if (b) ir(b.dataset.v); };
@@ -685,7 +685,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=54ce034c02d7").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=cc43896d6eb0").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -694,7 +694,7 @@ export async function montar(db, uid, raiz){
      arrastre (mov: clave → [x, y] en pixeles de la imagen). Se vuelve a dibujar al cambiar algo; mientras arrastra, a cada cuadro. */
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
   const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0 };
-  const BI = () => import("./buscoimg.js?v=54ce034c02d7");
+  const BI = () => import("./buscoimg.js?v=cc43896d6eb0");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }

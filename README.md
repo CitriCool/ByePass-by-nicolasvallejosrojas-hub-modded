@@ -184,6 +184,19 @@ Una cuarta parte de **Mi colección** (`web/venta.js`) para las cartas que vende
 - **Exportar PDF** (`web/ventapdf.js`) arma un A4 con 12 cartas por hoja: foto, estado, para qué es y el precio de la fuente que elijas (o sin precios), con título, contacto y nota. Cada hoja lleva el logo de ByePass en el encabezado, un QR a [byepass.cl](https://byepass.cl) y el pie «Hecho con ByePass · byepass.cl» con el número de hoja. El destino del QR está en la constante `QR_DESTINO` de `web/ventapdf.js`. Se genera en el navegador; el QR usa [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT, en `web/vendor/qrcode.js`).
 - La lectura de cada fuente y el PDF tienen pruebas sin internet: `npm run test:precios`.
 
+### 11. Menú del celular
+
+En el celular, el muro (`web/muro.html`) tiene un botón **☰** arriba a la izquierda, junto al logo. Abre un panel desde la izquierda con tu ficha y las mismas opciones de la columna izquierda: Tiendas, Mis mazos, Mis partidas, Mi colección, Temporada 2027, Meta de Chile, Blog, Ajustes, modo noche y sugerencias. La sección abierta queda marcada, y el panel se cierra con la X, tocando fuera o al elegir una opción.
+
+- Aparece bajo los 900 px, que es cuando la página pasa a una sola columna. En el computador el menú sigue en la columna izquierda.
+- La ficha y la lista se mueven al panel, no se copian, así que ya no quedan repetidas al final de la página.
+- En la misma revisión en celular se arreglaron: el espacio de los avisos de arriba del muro, las cajas de archivos de **Meta del torneo** que se salían de la pantalla y el campo «Tipo de torneo» cortado en **Mis partidas**.
+
+<p align="center">
+  <img src="docs/capturas/muro-movil.png" alt="Muro en el celular con el botón de menú" width="22%">
+  <img src="docs/capturas/menu-movil.png" alt="Menú del celular abierto" width="22%">
+</p>
+
 ---
 
 ## Cómo ejecutarlo
