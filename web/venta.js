@@ -136,7 +136,7 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
       const ts = filas.map(([, c]) => v.precios?.[claveP(c.id)]?.t).filter(Boolean), total = filas.reduce((s, [, c]) => s + ((c.p || "vt") !== "t" ? (precioDe(v, c)?.clp || 0) * c.c : 0), 0);
       const sinV = f === "tcgmatch" ? filas.filter(([, c]) => v.precios?.[claveP(c.id)] && !c.tm && !v.precios[claveP(c.id)].tmId && !(c.pm > 0)).length : 0;
       $("vtEst").innerHTML = (ts.length ? `Precios del ${new Date(Math.min(...ts)).toLocaleDateString("es-CL")}` : "Aún sin precios")
-        + (f === "tcgplayer" && v.dolar ? ` · dólar ${pesos(v.dolar.valor)}` : "") + (total ? ` · <b>venta total ${pesos(total)}</b>` : "")
+        + (total ? ` · <b>venta total ${pesos(total)}</b>` : "")
         + (sinV ? ` · ${sinV} no ${sinV === 1 ? "se encontró" : "se encontraron"} en TCGmatch` : "");
     }
     if (document.activeElement !== $("vtNom")) $("vtNom").value = v.n || "";
@@ -244,7 +244,7 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
     const l = filasPdf(); if (!l.length){ avisar("No hay cartas para el PDF", "Revisa el filtro de cartas."); return null; }
     const fu = $("vtPFue").value, v = V(), hoy = new Date().toLocaleDateString("es-CL");
     guardar({ "venta/cfg/pt": $("vtPTit").value.trim() || null, "venta/cfg/pc": $("vtPCon").value.trim() || null, "venta/cfg/pn": $("vtPNota").value.trim() || null });
-    const bajada = fu === "no" ? `${l.length} cartas · ${hoy}` : `Precios de referencia: mercado de ${FUENTES[fu]}${fu === "tcgplayer" && v.dolar ? ` (dólar ${pesos(v.dolar.valor)})` : ""} · ${hoy}`;
+    const bajada = fu === "no" ? `${l.length} cartas · ${hoy}` : `Precios de referencia: mercado de ${FUENTES[fu]} · ${hoy}`;
     $("vtPOk").disabled = true;
     try {
       const m = await import("./ventapdf.js?v=54ce034c02d7");
