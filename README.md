@@ -201,7 +201,7 @@ En el celular, el muro (`web/muro.html`) tiene un botón **☰** arriba a la izq
 
 La carpeta `android/` deja lista la app Android de **byepass.cl** como *Trusted Web Activity* (TWA) con [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap): la misma web a pantalla completa, sin barra de Chrome, que se puede subir a Google Play y se actualiza sola cuando cambia el sitio.
 
-- `android/twa-manifest.json`: paquete `cl.byepass.app`, dominio `byepass.cl`, colores e íconos de la web y avisos push delegados a Android.
+- `android/twa-manifest.json`: paquete `cl.byepass.app`, dominio `byepass.cl`, colores e íconos de la web y avisos push delegados a Android. La pantalla de carga usa el logo redondo (`web/icono-redondo.png`) sobre el azul del logo, `#192B49`.
 - `android/assetlinks.plantilla.json` y `npm run apk:assetlinks -- <huellas> --guardar` (`scripts/assetlinks.mjs`): arman `web/.well-known/assetlinks.json`, que prueba que la app y el sitio son del mismo dueño.
 - `web/manifest.webmanifest` suma `id` y `categories`.
 - [android/README.md](android/README.md) es la guía para quien publica: crear la llave propia, compilar el APK y el AAB, sacar las huellas (la propia y la de Google Play), publicar `assetlinks.json` y probar.

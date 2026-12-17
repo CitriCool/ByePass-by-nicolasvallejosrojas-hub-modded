@@ -18,7 +18,8 @@ Para generar `assetlinks.json` con tus huellas está `npm run apk:assetlinks` (v
 ## Antes de empezar
 
 - La web tiene que estar publicada en **https://byepass.cl** con el `manifest.webmanifest` y los íconos
-  de este repo (Bubblewrap los baja desde ahí).
+  de este repo (Bubblewrap los baja desde ahí). Incluye `web/icono-redondo.png`, el logo redondo de la
+  pantalla de carga: si no está publicado, `bubblewrap update` falla.
 - Node.js 18 o más nuevo, e instalar Bubblewrap una vez: `npm i -g @bubblewrap/cli`.
 - La primera vez que corras un comando, Bubblewrap ofrece bajar el JDK 17 y el SDK de Android.
   Acepta las dos cosas. Quedan en `~/.bubblewrap/` (y la ruta en `~/.bubblewrap/config.json`).
