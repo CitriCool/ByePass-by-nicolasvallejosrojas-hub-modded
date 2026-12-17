@@ -62,3 +62,31 @@ export function precioFila({ fuente, tcgmatch, tcgplayer, dolar, idioma, acabado
   if (base === null) return null;
   return { clp: Math.max(100, Math.round(base / 100) * 100), detalle };
 }
+
+/* ── Encontrar la carta en TCGmatch sin pegar enlaces ──
+   El servidor abre la búsqueda pública de TCGmatch (/cartas/busqueda/q=<nombre número>) como cualquier visitante y
+   lee las cartas que muestra: [{ id, nombre, set, numero }] (numero como sale: «#160/217»). Acá se elige la que
+   corresponde a la carta de TCGdex por número, set y nombre. Sin número igual no se elige ninguna. */
+const plano = t => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+/* «#084/103» → «84»; «SWSH001» → «swsh1»; «TG01» → «tg1» */
+export const numeroCarta = t => plano(String(t ?? "").replace(/^#/, "").split("/")[0]).replace(/\s+/g, "").replace(/(^|[a-z])0+(?=\d)/g, "$1");
+/* «ME06: Delta Reign» → «delta reign» */
+const setPlano = t => plano(String(t ?? "").replace(/^[^:]*:\s*/, ""));
+/* «Mega Rayquaza ex - 138/103», «Exeggcute (Poke Ball Pattern)» → «mega rayquaza ex», «exeggcute» */
+const nombrePlano = t => plano(String(t ?? "").replace(/\([^)]*\)/g, "").replace(/\s+-\s+[A-Za-z]*\d+\s*\/\s*\d+.*$/, ""));
+export function elegirTcgmatch(resultados, carta){
+  const num = numeroCarta(carta.num), set = setPlano(carta.s), nom = nombrePlano(carta.n), ac = plano(carta.a);
+  const puntos = r => {
+    if (!num || numeroCarta(r.numero) !== num) return -1;
+    let p = 10;
+    const s = setPlano(r.set);
+    if (set && s && (s === set || s.includes(set) || set.includes(s))) p += 20; else if (set && s) p -= 8;
+    if (nombrePlano(r.nombre) === nom) p += 10; else if (!nombrePlano(r.nombre).includes(nom)) p -= 5;
+    /* versiones con patrón (Poké Ball, Master Ball…): solo si el acabado lo dice */
+    const patron = (String(r.nombre).match(/\(([^)]*)\)/) || [])[1];
+    if (patron){ const pp = plano(patron).replace(/ pattern$/, ""); p += pp && ac.replace(/ /g, "").includes(pp.replace(/ /g, "")) ? 5 : -6; }
+    return p;
+  };
+  const mejor = resultados.map(r => [puntos(r), r]).filter(([p]) => p >= 10).sort((a, b) => b[0] - a[0]);
+  return mejor.length ? Number(mejor[0][1].id) : null;
+}

@@ -25,6 +25,7 @@
     "test:precios": "node --test scripts/precios.test.mjs"
   },
   "dependencies": {
-    "firebase-tools": "15.35.0"
+    "firebase-tools": "15.35.0",
+    "playwright-core": "1.66.0"
   }
 }

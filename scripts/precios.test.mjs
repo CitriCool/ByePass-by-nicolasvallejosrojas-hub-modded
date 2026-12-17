@@ -5,7 +5,7 @@ import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { idTcgmatch, leerTcgmatch, leerTcgplayer, impresion, precioFila } from '../web/precios.js';
+import { idTcgmatch, leerTcgmatch, leerTcgplayer, impresion, precioFila, elegirTcgmatch, numeroCarta } from '../web/precios.js';
 import { crearPreciosApi } from './precios-api.mjs';
 
 /* La forma de la página de una carta de TCGmatch (Umbreon ex 092/128, 17-dic-2026), recortada. */
@@ -52,6 +52,23 @@ test('el precio de la fila usa el idioma de la carta y redondea a $100', () => {
   assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: null }), null);
 });
 
+test('elige la carta de la búsqueda de TCGmatch por número, set y versión', () => {
+  const R = [
+    { id: '343037', nombre: 'Mega Rayquaza ex', set: 'ME06: Delta Reign', numero: '#084/103' },
+    { id: '344604', nombre: 'Mega Rayquaza ex - 138/103', set: 'ME06: Delta Reign', numero: '#138/103' },
+    { id: '1', nombre: 'Exeggcute', set: 'SV: Prismatic Evolutions', numero: '#001/131' },
+    { id: '2', nombre: 'Exeggcute (Poke Ball Pattern)', set: 'SV: Prismatic Evolutions', numero: '#001/131' },
+    { id: '3', nombre: 'Umbreon ex - 060/131 (Prismatic Evolutions Stamp)', set: 'Miscellaneous Cards & Products', numero: '#060/131' },
+    { id: '4', nombre: 'Umbreon ex', set: 'SV: Prismatic Evolutions', numero: '#060/131' },
+  ];
+  assert.equal(elegirTcgmatch(R, { n: 'Mega Rayquaza ex', s: 'Delta Reign', num: '138', a: 'Holo' }), 344604);
+  assert.equal(elegirTcgmatch(R, { n: 'Exeggcute', s: 'Prismatic Evolutions', num: '001', a: 'Normal' }), 1);
+  assert.equal(elegirTcgmatch(R, { n: 'Exeggcute', s: 'Prismatic Evolutions', num: '1', a: 'Reverse Poké Ball' }), 2);
+  assert.equal(elegirTcgmatch(R, { n: 'Umbreon ex', s: 'Prismatic Evolutions', num: '060', a: 'Holo' }), 4);
+  assert.equal(elegirTcgmatch(R, { n: 'Mega Rayquaza ex', s: 'Delta Reign', num: '200' }), null);   // sin número igual, ninguna
+  assert.equal(numeroCarta('#TG01/TG30'), 'tg1'); assert.equal(numeroCarta('SWSH001'), 'swsh1');
+});
+
 test('la API consulta una vez, guarda 24 horas y respeta el origen', async () => {
   const pedidos = [];
   let t = 1_000_000;
@@ -63,7 +80,9 @@ test('la API consulta una vez, guarda 24 horas y respeta el origen', async () =>
     return { ok: false, status: 404 };
   };
   const dir = await mkdtemp(path.join(tmpdir(), 'precios-'));
-  const api = crearPreciosApi({ directorio: pathToFileURL(dir + path.sep), traer, pausa: 0, ahora: () => t });
+  const buscadas = [];
+  const buscador = { encontrar: async c => { buscadas.push(c); return c.n === 'Umbreon ex' ? 232714 : null; }, cerrar: async () => {} };
+  const api = crearPreciosApi({ directorio: pathToFileURL(dir + path.sep), traer, pausa: 0, ahora: () => t, buscador });
   const srv = http.createServer(async (req, res) => { if (!await api(req, res)) res.writeHead(404).end(); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   const port = srv.address().port, origen = `http://127.0.0.1:${port}`;
@@ -86,6 +105,13 @@ test('la API consulta una vez, guarda 24 horas y respeta el origen', async () =>
     assert.ok(JSON.parse(await readFile(path.join(dir, 'cache.json'), 'utf8')).vinc['sv08.5-060']);
     assert.equal((await post({ cartas: [{ id: 'sv08.5-060', tm: 'https://tcgplayer.com/x' }] })).status, 400);
     assert.equal(pedidos.some(u => u.includes('api.tcgmatch.cl')), false);
+    /* sin enlace: la carta se busca sola en TCGmatch y el vínculo queda guardado; si no aparece, no se reintenta en 24 h */
+    r = await (await post({ cartas: [{ id: 'sv08.5-061', n: 'Umbreon ex', s: 'Prismatic Evolutions', num: '060', a: 'Holo' }, { id: 'sv08-058', n: 'Nadie', num: '1' }] })).json();
+    assert.equal(r.cartas['sv08.5-061'].tmId, 232714);
+    assert.equal(r.cartas['sv08.5-061'].tm.en.mercado, 2105);
+    assert.match(r.cartas['sv08-058'].errores[0], /no se encontró Nadie/);
+    await post({ cartas: [{ id: 'sv08.5-061', n: 'Umbreon ex', num: '060' }, { id: 'sv08-058', n: 'Nadie', num: '1' }] });
+    assert.equal(buscadas.length, 2);
   } finally { srv.close(); }
 });
 

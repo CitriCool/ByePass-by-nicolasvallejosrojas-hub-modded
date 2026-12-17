@@ -113,14 +113,15 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
   function filaPrecio(v, k, c){
     const x = precioDe(v, c), f = v.cfg?.f || "tcgmatch", pr = v.precios?.[claveP(c.id)];
     const busca = "https://tcgmatch.cl/cartas/busqueda/q=" + encodeURIComponent(c.n);
-    const vinc = c.tm ? `<a href="https://tcgmatch.cl/producto/catalogo/${+c.tm}" target="_blank" rel="noopener">Ver en TCGmatch</a> · <button type="button" class="vt-link" data-vinc="${k}">cambiar</button>`
-      : `<button type="button" class="vt-link" data-vinc="${k}">Vincular con TCGmatch</button>`;
+    const tmId = c.tm || pr?.tmId;
+    const vinc = tmId ? `<a href="https://tcgmatch.cl/producto/catalogo/${+tmId}" target="_blank" rel="noopener">Ver en TCGmatch</a> · <button type="button" class="vt-link" data-vinc="${k}">¿Otra versión?</button>`
+      : pr ? `<button type="button" class="vt-link" data-vinc="${k}">Elegirla a mano</button>` : "";
     const abierto = vinculando === k ? `<div class="vt-vinc"><a class="btn chico" href="${e(busca)}" target="_blank" rel="noopener">${ICO.lupa}Buscar «${e(c.n)}» en TCGmatch</a>
         <input type="url" data-tm="${k}" placeholder="Pega el enlace de la carta" aria-label="Enlace de ${e(c.n)} en TCGmatch" value="${c.tm ? "https://tcgmatch.cl/producto/catalogo/" + (+c.tm) : ""}">
         <button class="btn primario chico" type="button" data-tmok="${k}">Guardar</button><button class="btn chico" type="button" data-tmno>Cancelar</button>
-        <small>Busca la carta en TCGmatch (fíjate en el número y la versión), ábrela y copia la dirección de la página.</small></div>` : "";
+        <small>Solo si la búsqueda automática no la encontró o eligió otra versión: abre la carta correcta en TCGmatch y copia la dirección de la página.</small></div>` : "";
     const txt = x ? `<b>${pesos(x.clp * c.c)}</b>${c.c > 1 ? ` <span>${pesos(x.clp)} c/u</span>` : ""} <span>${x.propio ? "tu precio" : `mercado ${FUENTES[x.fuente]} ${e(x.detalle)}`}</span>`
-      : `<span>${pr ? `Sin precio en ${FUENTES[f]}` : f === "tcgmatch" && !c.tm ? "Sin vincular" : "Sin precio todavía"}</span>`;
+      : `<span>${!pr ? "Sin precio todavía: aprieta «Generar precios»" : f === "tcgmatch" && !tmId ? "No se encontró en TCGmatch" : `Sin precio en ${FUENTES[f]}`}</span>`;
     return `<div class="vt-precio">${txt}</div><div class="vt-tm">${f === "tcgmatch" || c.tm ? vinc : ""}</div>${abierto}`;
   }
   let vinculando = null;
@@ -133,10 +134,10 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
     $("vtPre").hidden = !filas.length;
     if (!generando){
       const ts = filas.map(([, c]) => v.precios?.[claveP(c.id)]?.t).filter(Boolean), total = filas.reduce((s, [, c]) => s + ((c.p || "vt") !== "t" ? (precioDe(v, c)?.clp || 0) * c.c : 0), 0);
-      const sinV = f === "tcgmatch" ? filas.filter(([, c]) => !c.tm && !(c.pm > 0)).length : 0;
+      const sinV = f === "tcgmatch" ? filas.filter(([, c]) => v.precios?.[claveP(c.id)] && !c.tm && !v.precios[claveP(c.id)].tmId && !(c.pm > 0)).length : 0;
       $("vtEst").innerHTML = (ts.length ? `Precios del ${new Date(Math.min(...ts)).toLocaleDateString("es-CL")}` : "Aún sin precios")
         + (f === "tcgplayer" && v.dolar ? ` · dólar ${pesos(v.dolar.valor)}` : "") + (total ? ` · <b>venta total ${pesos(total)}</b>` : "")
-        + (sinV ? ` · ${sinV} sin vincular a TCGmatch` : "");
+        + (sinV ? ` · ${sinV} no ${sinV === 1 ? "se encontró" : "se encontraron"} en TCGmatch` : "");
     }
     if (document.activeElement !== $("vtNom")) $("vtNom").value = v.n || "";
     $("vtN").textContent = n ? `${n} ${n === 1 ? "carta" : "cartas"}` : "";
@@ -193,7 +194,7 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
       const c = cartas()[k]; vinculando = null;
       /* el mismo vínculo sirve para las otras filas de la misma carta */
       const r = {}; for (const [x, y] of Object.entries(cartas())) if (y.id === c.id) r[`venta/cartas/${x}/tm`] = n;
-      return guardar(r, ["Vinculada con TCGmatch", c.n + " · ahora genera los precios"]);
+      return guardar(r, ["Carta de TCGmatch elegida", c.n + " · vuelve a generar los precios"]);
     }
     if (!ev.target.closest("[data-quitar]")) return;
     const k = ev.target.closest(".vt-fila").dataset.k, c = cartas()[k];
@@ -206,10 +207,10 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
   /* Solo acá se piden precios: al servidor local (scripts/precios-api.mjs), que los guarda 24 horas. */
   $("vtGen").onclick = async () => {
     const filas = ordenadas(cartas()); if (!filas.length || generando) return;
-    const pedir = new Map(); for (const [, c] of filas) if (!pedir.has(c.id) || c.tm) pedir.set(c.id, { id: c.id, ...(c.tm ? { tm: c.tm } : {}) });
-    const nTm = [...pedir.values()].filter(x => x.tm).length;
+    const pedir = new Map(); for (const [, c] of filas) if (!pedir.has(c.id) || c.tm) pedir.set(c.id, { id: c.id, n: c.n, s: c.s || "", num: c.num || c.id.slice(c.id.lastIndexOf("-") + 1), a: c.a || "", ...(c.tm ? { tm: c.tm } : {}) });
+    const nTm = pedir.size;
     generando = true; $("vtGen").disabled = true;
-    $("vtEst").textContent = `Consultando ${pedir.size} ${pedir.size === 1 ? "carta" : "cartas"}…` + (nTm > 3 ? ` TCGmatch va de a una (unos ${Math.ceil(nTm * 1.5)} segundos).` : "");
+    $("vtEst").textContent = `Consultando ${pedir.size} ${pedir.size === 1 ? "carta" : "cartas"}…` + (nTm > 1 ? ` En TCGmatch se buscan de a una, la primera vez puede tardar unos ${Math.ceil(nTm * 5)} segundos.` : "");
     try {
       const r = await fetch("/api/precios", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cartas: [...pedir.values()] }) });
       const j = await r.json().catch(() => ({}));
