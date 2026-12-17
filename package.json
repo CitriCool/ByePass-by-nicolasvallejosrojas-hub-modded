@@ -21,9 +21,11 @@
     "test:minas": "node --test scripts/minas.test.mjs",
     "test:minas:api": "node scripts/test-minas-api.mjs",
     "verify:cartas": "node scripts/verificar-cartas.mjs",
-    "noticias": "node scripts/noticias.mjs"
+    "noticias": "node scripts/noticias.mjs",
+    "test:precios": "node --test scripts/precios.test.mjs"
   },
   "dependencies": {
-    "firebase-tools": "15.35.0"
+    "firebase-tools": "15.35.0",
+    "playwright-core": "1.66.0"
   }
 }

@@ -39,7 +39,7 @@ ByePass es una web para la comunidad de juegos de cartas y sus tiendas. Los juga
 | Mis mazos | `web/mazos.html` | Guardar listas de mazo para reutilizarlas al inscribirse, **Probar mazo** (probabilidades de apertura, motores, atacantes y contador de cartas), **Comparar dos listas** e imprimir proxies. |
 | Cómo usar Probar mazo | `web/tutorial-probar.html` | Tutorial paso a paso de Probar mazo. |
 | Mis partidas | `web/partidas.html` | Anotar con qué baraja jugaste cada torneo, contra qué barajas y cómo te fue. |
-| Mi colección | `web/muro.html#coleccion` | Carpetas, avance de cada set y listas de «busco» y «cambio», con imagen para compartir. Es privada. |
+| Mi colección | `web/muro.html#coleccion` | Carpetas, avance de cada set, listas de «busco» y «cambio» con imagen para compartir, y la **carpeta de venta y trade** con precios de TCGmatch o TCGplayer y PDF para publicar. Es privada. |
 | Meta de Chile | `web/meta-chile.html` | Barajas más jugadas mes a mes, winrate, enfrentamientos y «¿qué baraja llevo?». |
 | Temporada 2027 | `web/temporada.html` | Ranking de Chile y por región con los torneos archivados de las tiendas. |
 | Blog | `web/blog.html` | Artículos y guías con comentarios. |
@@ -170,6 +170,20 @@ El 17-dic-2026 se trajo a `web/` la versión más reciente del proyecto original
 
 Para que siga corriendo en local se mantuvo lo propio del mod: `config.js` con el proyecto `demo-byepass` y el emulador obligatorio, los minijuegos contra el servidor local (`/api/...`) y no contra Cloud Functions, las noticias desde `noticias.json` y no desde Firebase, y `404.html` contra la base local. No se trajo el workflow semanal de cartas del original, porque publica en la raíz del repo y aquí el sitio vive en `web/`. Subir fotos al blog no funciona en local, porque no hay emulador de Storage.
 
+### 10. Carpeta de venta y trade
+
+Una cuarta parte de **Mi colección** (`web/venta.js`) para las cartas que vendes o cambias:
+
+- Se llena **desde tus carpetas** (sin sacarlas de ellas, y nunca más copias de las que tienes) o con **cartas nuevas** buscadas en TCGdex.
+- Cada carta lleva su **estado** (NM, LP, MP, HP, DMG), cantidad, idioma, si es para venta, para trade o para las dos, y un **precio propio** opcional.
+- **Generar precios** consulta el servidor local (`scripts/precios-api.mjs`, ruta `POST /api/precios`) solo cuando lo pides:
+  - **TCGmatch:** el precio de mercado en pesos, en español o inglés según el idioma de la carta. Sale de la página pública de la carta (`tcgmatch.cl/producto/catalogo/<id>`). Cada carta se busca sola en el buscador público de TCGmatch por nombre y número (con Edge o Chrome sin ventana, vía `playwright-core`), y la carta encontrada queda guardada. Si elige otra versión, se puede corregir a mano con «¿Otra versión?». No se usa la API interna `api.tcgmatch.cl`.
+  - **TCGplayer:** el precio de mercado en dólares según el acabado (normal, holo, reverse), desde TCGdex, convertido con el dólar del día de [mindicador.cl](https://mindicador.cl).
+  - Las consultas van de a una, con una pausa de 1,5 segundos entre cartas de TCGmatch, y quedan guardadas 24 horas en `data/precios/cache.json`.
+  - El precio **no se ajusta por estado**: ninguna fuente pública lo separa así. El estado se muestra aparte y cada uno puede poner su precio.
+- **Exportar PDF** (`web/ventapdf.js`) arma un A4 con 12 cartas por hoja: foto, estado, para qué es y el precio de la fuente que elijas (o sin precios), con título, contacto y nota. Se genera en el navegador, sin librerías.
+- La lectura de cada fuente y el PDF tienen pruebas sin internet: `npm run test:precios`.
+
 ---
 
 ## Cómo ejecutarlo
@@ -204,6 +218,7 @@ Para detenerlo, presiona Ctrl+C y espera a que Firebase exporte los datos a `dat
 | `npm run test:registro` | 17 casos de registro y recuperación. |
 | `npm run test:sistema` | 6 casos de publicación, avisos y arreglos de Firebase. |
 | `npm run test:usabilidad` | 11 casos de identidad de tiendas y espera entre rondas. |
+| `npm run test:precios` | 7 casos de la carpeta de venta: lectura de TCGmatch y TCGplayer, búsqueda automática, caché de 24 horas y PDF. |
 | `npm run test:memoria` / `test:salto` / `test:minas` | Motores de los tres juegos (9, 8 y 8 casos). |
 | `npm run test:memoria:api` / `test:salto:api` / `test:minas:api` | Juegos completos con cuentas reales del emulador: privacidad, reintentos, ranking y nueva ronda. |
 | `npm run test:registro:emuladores` / `test:sistema:emuladores` | Laboratorios con reglas restrictivas, cupos concurrentes y un torneo completo. |
@@ -244,6 +259,7 @@ Este mod **no está listo para reemplazar el sitio publicado**:
 - No hay envío real de correos ni notificaciones push. Las funciones originales no estaban disponibles.
 - Las cabeceras de seguridad (CSP, X-Frame-Options, HSTS) hay que aplicarlas en el alojamiento real. `web/_headers` es la versión para Netlify.
 - Los rankings de los minijuegos usan un servidor Node local y un archivo en `data/`. Para publicarlos hace falta un backend autenticado. Hoy el jugador se vincula por el nombre del perfil, y falta hacerlo por UID.
+- Los precios de la carpeta de venta solo funcionan con el servidor local (`npm start`), porque TCGmatch no se puede leer desde el navegador. Para el sitio publicado haría falta una Cloud Function.
 - Queda pendiente medir en celulares reales, terminar de dividir `admin-panel.js` y sumar pruebas de top cut, importación y edición simultánea.
 
 El informe completo está en [docs/ByePass_Informe_de_evolucion_y_pendientes.docx](docs/ByePass_Informe_de_evolucion_y_pendientes.docx).
@@ -255,4 +271,4 @@ El informe completo está en [docs/ByePass_Informe_de_evolucion_y_pendientes.doc
 - **Proyecto original:** ByePass, de [nicolasvallejosrojas-hub](https://github.com/nicolasvallejosrojas-hub) ([byepass.cl](https://byepass.cl)). El código base y la idea son de su autor.
 - **Mod:** [CitriCool](https://github.com/CitriCool), con ayuda de asistentes de IA.
 - Las noticias vienen de [PokéBeach](https://www.pokebeach.com/), con un resumen corto y un enlace a cada artículo, y las traduce [DeepL](https://www.deepl.com/).
-- Las ilustraciones y el texto de las cartas (memorice, Probar mazo, Mi colección) vienen de [TCGdex](https://tcgdex.dev). Pokémon y sus nombres pertenecen a sus respectivos titulares. Este proyecto no está afiliado a ellos.
+- Las ilustraciones y el texto de las cartas (memorice, Probar mazo, Mi colección) vienen de [TCGdex](https://tcgdex.dev). Los precios de la carpeta de venta vienen de [TCGmatch](https://tcgmatch.cl) y de TCGplayer (vía TCGdex). Pokémon y sus nombres pertenecen a sus respectivos titulares. Este proyecto no está afiliado a ellos.
