@@ -15,8 +15,8 @@
    Las cartas se sacan de la colección (sin quitarlas de ella) o se agregan nuevas buscándolas en TCGdex.
    La monta coleccion.js la primera vez que se abre la pestaña: montarVenta(opciones) → { pintar() }.
    ============================================================ */
-import { acabado, setDe, rutaFoto, esPocket, IDIOMAS, sets, pocket } from "./coleccion.js?v=6e76b8d46191";
-import { idTcgmatch, precioFila } from "./precios.js?v=6e76b8d46191";
+import { acabado, setDe, rutaFoto, esPocket, IDIOMAS, sets, pocket } from "./coleccion.js?v=54ce034c02d7";
+import { idTcgmatch, precioFila } from "./precios.js?v=54ce034c02d7";
 
 const API = "https://api.tcgdex.net/v2/en/";
 export const ESTADOS = {
@@ -247,7 +247,7 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
     const bajada = fu === "no" ? `${l.length} cartas · ${hoy}` : `Precios de referencia: mercado de ${FUENTES[fu]}${fu === "tcgplayer" && v.dolar ? ` (dólar ${pesos(v.dolar.valor)})` : ""} · ${hoy}`;
     $("vtPOk").disabled = true;
     try {
-      const m = await import("./ventapdf.js?v=6e76b8d46191");
+      const m = await import("./ventapdf.js?v=54ce034c02d7");
       return await m.pdfVenta({ titulo: $("vtPTit").value.trim() || "Venta y trade", bajada, contacto: $("vtPCon").value.trim(), nota: $("vtPNota").value.trim(), cartas: l },
         (h, de) => $("vtPOk").textContent = de > 1 ? `Armando hoja ${h} de ${de}…` : "Armando el PDF…");
     } catch(err){ console.warn("PDF de venta", err); avisar("No se pudo armar el PDF", "Revisa la conexión (las fotos vienen de TCGdex)."); return null; }

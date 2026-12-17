@@ -2,11 +2,22 @@
    ventapdf.js — el PDF de la carpeta de venta y trade (venta.js), para publicar en los grupos de compra y venta.
    ------------------------------------------------------------
    Cada hoja se dibuja en un canvas (A4 a 150 ppp, 12 cartas por hoja) y se guarda como JPEG dentro de un PDF
-   armado acá mismo: no hace falta ninguna librería ni subir nada a otro servidor.
+   armado acá mismo, sin subir nada a otro servidor. El QR usa qrcode-generator (web/vendor/qrcode.js, MIT).
    pdfVenta(datos) → Blob. armarPdf(hojas) es puro y se prueba en node (scripts/precios.test.mjs).
    ============================================================ */
-const W = 1240, H = 1754, M = 70, COLS = 4, FILAS = 3, GAP = 24, CAB = 250, PIE = 60, TEXTO = 128;
+import qrcode from "./vendor/qrcode.js";
+const W = 1240, H = 1754, M = 70, COLS = 4, FILAS = 3, GAP = 24, CAB = 250, PIE = 90, TEXTO = 128;
 export const POR_HOJA = COLS * FILAS;
+/* A dónde lleva el QR de cada hoja. Cuando exista un perfil público, basta con cambiarlo aquí
+   (o pasar datos.qr al llamar a pdfVenta). */
+export const QR_DESTINO = "https://byepass.cl";
+const LOGO = "icono-512.png";
+/* módulos del QR (true = negro), con qrcode-generator (MIT, web/vendor/qrcode.js) */
+export function modulosQr(texto){
+  const q = qrcode(0, "M"); q.addData(texto); q.make();
+  const n = q.getModuleCount();
+  return Array.from({ length: n }, (_, f) => Array.from({ length: n }, (_, c) => q.isDark(f, c)));
+}
 const PT = [595.28, 841.89];   // A4 en puntos
 
 /* hojas: [{ jpeg: Uint8Array, w, h }] → los bytes de un PDF con una imagen a toda página por hoja. */
@@ -51,17 +62,24 @@ export async function pdfVenta(datos, alAvanzar = () => {}){
   /* cada celda: la foto (63×88) arriba y TEXTO pixeles de nombre, estado y precio abajo */
   const cw = (W - 2 * M - (COLS - 1) * GAP) / COLS, alto = (H - CAB - PIE - M - (FILAS - 1) * GAP) / FILAS;
   const ch = Math.min(cw * 88 / 63, alto - TEXTO), iw = ch * 63 / 88;
+  const destino = datos.qr || QR_DESTINO, qr = modulosQr(destino), logo = await traer(new URL(LOGO, document.baseURI).href);
   for (let h = 0; h < nHojas; h++){
     alAvanzar(h + 1, nHojas);
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const x = cv.getContext("2d");
     x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, W, H);
-    /* cabecera */
+    /* cabecera: logo, título y datos a la izquierda; QR a la derecha */
+    const QR = 120, qx = W - M - QR, qy = M - 8, TX = M + 124, ancho = qx - 40 - TX;
+    if (logo) { x.save(); redondo(x, M, M - 6, 100, 100, 22); x.clip(); x.drawImage(logo, M, M - 6, 100, 100); x.restore(); }
     x.fillStyle = "#192B49"; x.textBaseline = "alphabetic"; x.textAlign = "left";
-    x.font = "700 56px Inter"; x.fillText(corto(x, datos.titulo || "Venta y trade", W - 2 * M), M, M + 50);
+    x.font = "700 56px Inter"; x.fillText(corto(x, datos.titulo || "Venta y trade", ancho), TX, M + 50);
     x.font = "500 24px Inter"; x.fillStyle = "#4A5568";
-    if (datos.bajada) x.fillText(corto(x, datos.bajada, W - 2 * M), M, M + 92);
-    if (datos.contacto){ x.fillStyle = "#C2462F"; x.font = "600 24px Inter"; x.fillText(corto(x, datos.contacto, W - 2 * M), M, M + 128); }
+    if (datos.bajada) x.fillText(corto(x, datos.bajada, ancho), TX, M + 92);
+    if (datos.contacto){ x.fillStyle = "#C2462F"; x.font = "600 24px Inter"; x.fillText(corto(x, datos.contacto, W - 2 * M - QR - 40), M, M + 128); }
+    const paso = QR / (qr.length + 4);   // 2 módulos de margen blanco por lado
+    x.fillStyle = "#192B49";
+    qr.forEach((fila, f) => fila.forEach((on, c) => { if (on) x.fillRect(qx + (c + 2) * paso, qy + (f + 2) * paso, Math.ceil(paso), Math.ceil(paso)); }));
+    x.font = "600 16px Inter"; x.textAlign = "center"; x.fillText(destino.replace(/^https?:\/\//, "").replace(/\/$/, ""), qx + QR / 2, qy + QR + 20); x.textAlign = "left";
     x.fillStyle = "#E4E0D5"; x.fillRect(M, CAB - 30, W - 2 * M, 2);
     /* cartas */
     const lote = cartas.slice(h * POR_HOJA, (h + 1) * POR_HOJA), fotos = await Promise.all(lote.map(c => traer(c.foto)));
@@ -85,10 +103,12 @@ export async function pdfVenta(datos, alAvanzar = () => {}){
       const pr = typeof c.precio === "number" ? pesos(c.precio) + (c.c > 1 ? " c/u" : "") : c.precio || "";
       x.fillText(corto(x, pr, cw), X, y + 62);
     });
-    /* pie */
+    /* pie: nota del vendedor y la marca con el número de hoja */
     x.fillStyle = "#8A93A3"; x.font = "500 18px Inter"; x.textAlign = "left";
-    x.fillText(corto(x, datos.nota || "", W - 2 * M - 220), M, H - 40);
-    x.textAlign = "right"; x.fillText(`ByePass · hoja ${h + 1} de ${nHojas}`, W - M, H - 40);
+    if (datos.nota) x.fillText(corto(x, datos.nota, W - 2 * M), M, H - 66);
+    x.fillStyle = "#E4E0D5"; x.fillRect(M, H - 52, W - 2 * M, 1);
+    x.fillStyle = "#192B49"; x.font = "600 18px Inter"; x.fillText("Hecho con ByePass · byepass.cl", M, H - 24);
+    x.fillStyle = "#8A93A3"; x.font = "500 18px Inter"; x.textAlign = "right"; x.fillText(`Hoja ${h + 1} de ${nHojas}`, W - M, H - 24); x.textAlign = "left";
     const b = await new Promise(ok => cv.toBlob(ok, "image/jpeg", .88));
     hojas.push({ jpeg: new Uint8Array(await b.arrayBuffer()), w: W, h: H });
   }
