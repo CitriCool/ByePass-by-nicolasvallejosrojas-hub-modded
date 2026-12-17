@@ -197,6 +197,17 @@ En el celular, el muro (`web/muro.html`) tiene un botón **☰** arriba a la izq
   <img src="docs/capturas/menu-movil.png" alt="Menú del celular abierto" width="22%">
 </p>
 
+### 12. App Android (APK)
+
+La carpeta `android/` deja lista la app Android de **byepass.cl** como *Trusted Web Activity* (TWA) con [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap): la misma web a pantalla completa, sin barra de Chrome, que se puede subir a Google Play y se actualiza sola cuando cambia el sitio.
+
+- `android/twa-manifest.json`: paquete `cl.byepass.app`, dominio `byepass.cl`, colores e íconos de la web y avisos push delegados a Android.
+- `android/assetlinks.plantilla.json` y `npm run apk:assetlinks -- <huellas> --guardar` (`scripts/assetlinks.mjs`): arman `web/.well-known/assetlinks.json`, que prueba que la app y el sitio son del mismo dueño.
+- `web/manifest.webmanifest` suma `id` y `categories`.
+- [android/README.md](android/README.md) es la guía para quien publica: crear la llave propia, compilar el APK y el AAB, sacar las huellas (la propia y la de Google Play), publicar `assetlinks.json` y probar.
+
+La configuración se validó generando el proyecto Android con `@bubblewrap/core`. El APK no se compiló aquí: se arma y se firma con la llave de quien publica la app.
+
 ---
 
 ## Cómo ejecutarlo
@@ -250,6 +261,7 @@ Para detenerlo, presiona Ctrl+C y espera a que Firebase exporte los datos a `dat
 web/                 La aplicación modificada (lo que ve el usuario)
   paginas/           Una hoja CSS por pantalla
 scripts/             Servidor local, arranque, datos, APIs de juegos, noticias y pruebas
+android/             Configuración y guía de la app Android (TWA con Bubblewrap)
 .github/workflows/   Tarea automática que actualiza las noticias cada 3 horas
 functions/           Cloud Functions de reemplazo (solo emulador)
 rules/               Reglas candidatas de los laboratorios restrictivos

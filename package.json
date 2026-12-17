@@ -22,7 +22,8 @@
     "test:minas:api": "node scripts/test-minas-api.mjs",
     "verify:cartas": "node scripts/verificar-cartas.mjs",
     "noticias": "node scripts/noticias.mjs",
-    "test:precios": "node --test scripts/precios.test.mjs"
+    "test:precios": "node --test scripts/precios.test.mjs",
+    "apk:assetlinks": "node scripts/assetlinks.mjs"
   },
   "dependencies": {
     "firebase-tools": "15.35.0",

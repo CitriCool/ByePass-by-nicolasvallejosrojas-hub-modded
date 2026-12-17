@@ -1,0 +1,12 @@
+# Lo que genera Bubblewrap se rehace con `bubblewrap update`. En el repo solo va la configuración.
+*
+!.gitignore
+!twa-manifest.json
+!assetlinks.plantilla.json
+!README.md
+# Nunca subir la llave ni los paquetes firmados.
+*.keystore
+*.jks
+*.apk
+*.aab
+*.idsig
