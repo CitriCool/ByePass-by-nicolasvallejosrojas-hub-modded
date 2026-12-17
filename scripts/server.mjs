@@ -1,6 +1,7 @@
 import { memoriaApi } from './memoria-api.mjs';
 import { saltoApi } from './salto-api.mjs';
 import { minasApi } from './minas-api.mjs';
+import { preciosApi } from './precios-api.mjs';
 import { gzipSync, brotliCompressSync, constants } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import http from 'node:http';
@@ -13,7 +14,7 @@ export const root = fileURLToPath(new URL('../', import.meta.url));
 export const policy = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://www.gstatic.com http://127.0.0.1:9000",
-  "connect-src 'self' http://127.0.0.1:9000 ws://127.0.0.1:9000 http://127.0.0.1:9099",
+  "connect-src 'self' http://127.0.0.1:9000 ws://127.0.0.1:9000 http://127.0.0.1:9099 https://api.tcgdex.net",   // TCGdex: buscar cartas (Mi colección, Probar mazo)
   "img-src 'self' data: blob: https://assets.tcgdex.net",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
@@ -22,7 +23,7 @@ export const policy = [
 ].join('; ');
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.webmanifest': 'application/manifest+json' };
-export function startServer(port = 8001, { apiSalto = saltoApi, apiMinas = minasApi } = {}) {
+export function startServer(port = 8001, { apiSalto = saltoApi, apiMinas = minasApi, apiPrecios = preciosApi } = {}) {
   const web = path.join(root, 'web');
   const server = http.createServer(async (req, res) => {
     res.setHeader('Content-Security-Policy', policy);
@@ -34,6 +35,7 @@ export function startServer(port = 8001, { apiSalto = saltoApi, apiMinas = minas
     if (await memoriaApi(req,res)) return;
     if (await apiSalto(req,res)) return;
     if (await apiMinas(req,res)) return;
+    if (await apiPrecios(req,res)) return;
     if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405).end(); return; }
     try {
       const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);

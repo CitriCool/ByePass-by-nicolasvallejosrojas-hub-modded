@@ -8,10 +8,10 @@
    El texto sale de TCGdex (tcgdex.js) y se lee con efectos.js. Lo que el jugador corrige a mano queda por mazo en
    localStorage «probar-roles:<mazo>» y manda sobre la lectura. esc() es la global de config.js.
    ============================================================ */
-import { leerEfectos, rolesDe, etiquetas, manoDespues, ROLES } from "./efectos.js?v=20c36dab0fd7";
-import { alMenosUna, algunaEntre } from "./probabilidad.js?v=20c36dab0fd7";
-import { pct, num, leerLS, guardarLS, ayuda, chips, barras } from "./probar-ui.js?v=20c36dab0fd7";
-import { esEnergiaBasica } from "./listamazo.js?v=20c36dab0fd7";
+import { leerEfectos, rolesDe, etiquetas, manoDespues, ROLES } from "./efectos.js?v=6e76b8d46191";
+import { alMenosUna, algunaEntre } from "./probabilidad.js?v=6e76b8d46191";
+import { pct, num, leerLS, guardarLS, ayuda, chips, barras } from "./probar-ui.js?v=6e76b8d46191";
+import { esEnergiaBasica } from "./listamazo.js?v=6e76b8d46191";
 
 /* ▌BLOQUE 1 · Qué motores tiene la lista ════════════════════════════════════════ */
 export const GRUPOS = [

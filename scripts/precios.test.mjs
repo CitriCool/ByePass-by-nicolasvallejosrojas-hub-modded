@@ -1,0 +1,105 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { mkdtemp, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { idTcgmatch, leerTcgmatch, leerTcgplayer, impresion, precioFila } from '../web/precios.js';
+import { crearPreciosApi } from './precios-api.mjs';
+
+/* La forma de la página de una carta de TCGmatch (Umbreon ex 092/128, 17-dic-2026), recortada. */
+const catalogo = { _id: 232714, name: 'Umbreon ex', cardInfo: { code: '092/128' }, set: { name: 'ME: 30th Celebration' },
+  markets: { tcgplayer: { id: '696835', prices: { market: 0.56 } }, tcgmatch: { prices: { low: 850, mid: 2222, high: 4500, market: 2011 }, countSellers: 142, sales: { count: 149, median: 1800 },
+    byLanguage: { spanish: { prices: { low: 850, high: 5000, market: 1675 }, countSellers: 29, sales: { count: 20, median: 1100 } },
+      english: { prices: { low: 1000, high: 4500, market: 2105 }, countSellers: 113, sales: { count: 129, median: 1990 } } } } } };
+const html = `<!DOCTYPE html><html><body><div id="__next"></div><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { catalog: catalogo } } })}</script></body></html>`;
+const ficha = { pricing: { tcgplayer: { unit: 'USD', holofoil: { marketPrice: 6.51, productId: 610415 }, 'reverse-holofoil': { marketPrice: 2.1 }, normal: { midPrice: 0.5 } } } };
+
+test('reconoce el enlace o el número de una carta de TCGmatch', () => {
+  assert.equal(idTcgmatch('https://tcgmatch.cl/producto/catalogo/232714'), 232714);
+  assert.equal(idTcgmatch('tcgmatch.cl/producto/catalogo/232714?utm=x'), 232714);
+  assert.equal(idTcgmatch(' 232714 '), 232714);
+  assert.equal(idTcgmatch('https://otro.cl/producto/catalogo/232714'), null);
+  assert.equal(idTcgmatch('https://tcgmatch.cl/producto/64e17c14a12aae3276013582'), null);
+});
+
+test('lee de la página de TCGmatch el precio general, en español y en inglés', () => {
+  const p = leerTcgmatch(html);
+  assert.equal(p.id, 232714); assert.equal(p.codigo, '092/128');
+  assert.deepEqual(p.es, { mercado: 1675, min: 850, max: 5000, vendedores: 29, ventas: 20, mediana: 1100 });
+  assert.equal(p.en.mercado, 2105); assert.equal(p.general.mercado, 2011);
+  assert.throws(() => leerTcgmatch('<html></html>'), /no trae datos/);
+});
+
+test('lee de TCGdex el precio de TCGplayer por impresión y elige la del acabado', () => {
+  const tp = leerTcgplayer(ficha);
+  assert.deepEqual(tp, { holofoil: 6.51, 'reverse-holofoil': 2.1, normal: 0.5 });
+  assert.equal(impresion(tp, 'Holo').impresion, 'holofoil');
+  assert.equal(impresion(tp, 'Reverse Poké Ball').impresion, 'reverse-holofoil');
+  assert.equal(impresion(tp, 'Normal').impresion, 'normal');
+  assert.equal(impresion({}, 'Holo'), null);
+});
+
+test('el precio de la fila usa el idioma de la carta y redondea a $100', () => {
+  const tm = leerTcgmatch(html), tp = leerTcgplayer(ficha);
+  assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: tm, idioma: 'es' }).clp, 1700);
+  assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: tm, idioma: 'en' }).clp, 2100);
+  assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: tm }).detalle, 'todos los idiomas');
+  assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: tm, idioma: 'ja' }).detalle, 'inglés');
+  assert.equal(precioFila({ fuente: 'tcgplayer', tcgplayer: tp, dolar: 950, acabado: 'Holo' }).clp, 6200);   // 6,51 × 950
+  assert.equal(precioFila({ fuente: 'tcgplayer', tcgplayer: tp, acabado: 'Holo' }), null);   // sin dólar no hay precio
+  assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: null }), null);
+});
+
+test('la API consulta una vez, guarda 24 horas y respeta el origen', async () => {
+  const pedidos = [];
+  let t = 1_000_000;
+  const traer = async url => { pedidos.push(url);
+    const ok = body => ({ ok: true, status: 200, json: async () => body, text: async () => body });
+    if (url.includes('mindicador')) return ok({ serie: [{ fecha: '2026-12-17T03:00:00.000Z', valor: 950 }] });
+    if (url.includes('api.tcgdex.net')) return ok(ficha);
+    if (url.includes('tcgmatch.cl/producto/catalogo/232714')) return ok(html);
+    return { ok: false, status: 404 };
+  };
+  const dir = await mkdtemp(path.join(tmpdir(), 'precios-'));
+  const api = crearPreciosApi({ directorio: pathToFileURL(dir + path.sep), traer, pausa: 0, ahora: () => t });
+  const srv = http.createServer(async (req, res) => { if (!await api(req, res)) res.writeHead(404).end(); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const port = srv.address().port, origen = `http://127.0.0.1:${port}`;
+  const post = (body, origin = origen) => fetch(origen + '/api/precios', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin }, body: JSON.stringify(body) });
+  try {
+    assert.equal((await post({ cartas: [{ id: 'sv08.5-060' }] }, 'https://otro.cl')).status, 403);
+    let r = await (await post({ cartas: [{ id: 'sv08.5-060', tm: 'https://tcgmatch.cl/producto/catalogo/232714' }, { id: 'sv08-057' }] })).json();
+    assert.equal(r.dolar.valor, 950);
+    assert.equal(r.cartas['sv08.5-060'].tm.es.mercado, 1675);
+    assert.equal(r.cartas['sv08.5-060'].tp.holofoil, 6.51);
+    assert.equal(r.cartas['sv08-057'].tmId, null);
+    assert.equal(pedidos.filter(u => u.includes('tcgmatch')).length, 1);
+    /* el vínculo queda guardado: la próxima vez basta el id de TCGdex, y dentro de 24 h no se vuelve a pedir nada */
+    r = await (await post({ cartas: [{ id: 'sv08.5-060' }] })).json();
+    assert.equal(r.cartas['sv08.5-060'].tmId, 232714);
+    assert.equal(pedidos.length, 4);
+    t += 25 * 3600e3;
+    await post({ cartas: [{ id: 'sv08.5-060' }] });
+    assert.equal(pedidos.filter(u => u.includes('tcgmatch')).length, 2);
+    assert.ok(JSON.parse(await readFile(path.join(dir, 'cache.json'), 'utf8')).vinc['sv08.5-060']);
+    assert.equal((await post({ cartas: [{ id: 'sv08.5-060', tm: 'https://tcgplayer.com/x' }] })).status, 400);
+    assert.equal(pedidos.some(u => u.includes('api.tcgmatch.cl')), false);
+  } finally { srv.close(); }
+});
+
+test('el PDF de la carpeta tiene una hoja por imagen y su índice apunta bien', async () => {
+  const { armarPdf } = await import('../web/ventapdf.js');
+  const jpeg = new Uint8Array([0xFF, 0xD8, 0xFF, 0xD9]);
+  const pdf = armarPdf([{ jpeg, w: 10, h: 14 }, { jpeg, w: 10, h: 14 }], 'Venta de Ñuñoa');
+  const t = Buffer.from(pdf).toString('latin1');
+  assert.ok(t.startsWith('%PDF-1.4'));
+  assert.match(t, /\/Count 2 /);
+  const xref = +t.match(/startxref\n(\d+)/)[1];
+  assert.equal(t.slice(xref, xref + 4), 'xref');
+  /* cada entrada del índice apunta a su objeto */
+  const entradas = t.slice(xref).split('\n').slice(3, 3 + 9).map(l => +l.slice(0, 10));
+  entradas.forEach((o, i) => assert.equal(t.slice(o, o + String(i + 1).length + 6), `${i + 1} 0 obj`));
+  assert.ok(t.includes('/Title <FEFF00560065006E00740061')); assert.ok(t.includes('00D1007500F1006F0061>'));   // «Venta… Ñuñoa» en UTF-16
+});

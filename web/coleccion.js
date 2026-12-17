@@ -56,9 +56,9 @@ export function porSet(cartas){
    Un set se guarda 7 días en el teléfono: la lista de un set ya salido no cambia. */
 /* Los sets de TCG Pocket (la app): sus cartas no siempre traen foto, así que se reconocen por el set. */
 let POCKET = null;
-const pocket = () => POCKET ??= fetch(API + "series/tcgp").then(r => r.ok ? r.json() : {}).then(j => new Set((j.sets || []).map(x => x.id))).catch(() => (POCKET = null, new Set()));
+export const pocket = () => POCKET ??= fetch(API + "series/tcgp").then(r => r.ok ? r.json() : {}).then(j => new Set((j.sets || []).map(x => x.id))).catch(() => (POCKET = null, new Set()));
 let LISTA_SETS = null;
-const sets = () => LISTA_SETS ??= fetch(API + "sets").then(r => r.ok ? r.json() : []).then(l => new Map(l.map((s, i) => [s.id, { orden: i, nombre: s.name }]))).catch(() => (LISTA_SETS = null, new Map()));
+export const sets = () => LISTA_SETS ??= fetch(API + "sets").then(r => r.ok ? r.json() : []).then(l => new Map(l.map((s, i) => [s.id, { orden: i, nombre: s.name }]))).catch(() => (LISTA_SETS = null, new Map()));
 const SET_MEM = new Map();
 function setTcg(id){
   if (SET_MEM.has(id)) return SET_MEM.get(id);
@@ -93,18 +93,18 @@ export async function montar(db, uid, raiz){
   const base = ref(db, "colecciones/" + uid);
   const $ = id => raiz.querySelector("#" + id);
   const e = s => esc(String(s ?? ""));
-  let D = { cartas: {}, carpetas: {}, busco: {} }, listo = false;
+  let D = { cartas: {}, carpetas: {}, busco: {}, venta: {} }, listo = false;
   let vista = "carpetas", sel = null, hojaC = 0, ordenando = false, arr = null, moviendo = false, tomada = null, arrC = null;
   let setSel = null, sVista = "num", sFiltro = "todas", sHoja = 0, elegida = null, SET = null;
 
   raiz.innerHTML = `
   <div class="co-cab">
-    <div><h1>Mi <em>colección</em></h1><p class="co-baj">Tus carpetas, el avance de cada set, lo que buscas y lo que puedes cambiar. Solo tú la ves.</p></div>
+    <div><h1>Mi <em>colección</em></h1><p class="co-baj">Tus carpetas, el avance de cada set, lo que buscas, lo que puedes cambiar y lo que vendes. Solo tú la ves.</p></div>
     <div class="co-acc"><button class="btn" type="button" data-abrir="busco">Agregar a mi busco</button><button class="btn primario" type="button" data-abrir="coleccion">${ICO.mas}Agregar carta</button></div>
   </div>
   <div class="co-cifras" id="coCif"></div>
   <div class="seg co-sub" role="tablist" aria-label="Partes de la colección">
-    <button role="tab" type="button" data-v="carpetas">Carpetas</button><button role="tab" type="button" data-v="sets">Sets</button><button role="tab" type="button" data-v="busco">Busco y cambio</button></div>
+    <button role="tab" type="button" data-v="carpetas">Carpetas</button><button role="tab" type="button" data-v="sets">Sets</button><button role="tab" type="button" data-v="busco">Busco y cambio</button><button role="tab" type="button" data-v="venta">Venta y trade</button></div>
   <p class="co-cargando" id="coCarg">Cargando tu colección…</p>
 
   <section data-vista="carpetas" id="coCarp" hidden aria-label="Carpetas">
@@ -171,6 +171,8 @@ export async function montar(db, uid, raiz){
     <div class="card cambio-c"><div class="tit"><h2>Para cambio <span id="coCN"></span></h2></div><div id="coCambio"></div>
       <p class="nota">Toca una carta de tus carpetas y marca cuántas copias cambias.</p></div>
   </section>
+
+  <section data-vista="venta" id="coVenta" hidden aria-label="Venta y trade"></section>
 
   <dialog class="co-dlg" id="coAg" aria-labelledby="coAgTit">
     <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">${ICO.cerrar}</button>
@@ -272,6 +274,14 @@ export async function montar(db, uid, raiz){
     raiz.querySelectorAll(".co-sub [role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
     raiz.querySelectorAll("[data-vista]").forEach(s => s.hidden = !listo || s.dataset.vista !== v);
     if (v === "sets") pintarSets();
+    if (v === "venta" && listo) abrirVenta();
+  }
+  /* Venta y trade (venta.js): se carga la primera vez que se abre. */
+  let VENTA = null;
+  function abrirVenta(){
+    if (VENTA){ VENTA.then(m => m?.pintar()); return; }
+    VENTA = import("./venta.js?v=6e76b8d46191").then(m => m.montarVenta({ raiz: $("coVenta"), datos: () => D, guardar, nuevaClave, avisar, img, e, carpetas,
+      nombreCarpeta: f => (carpeta(f) || SIN).n, ICO })).catch(err => { VENTA = null; console.warn("Venta y trade: no se pudo cargar", err); avisar("No se pudo abrir Venta y trade", "Revisa la conexión."); return null; });
   }
   raiz.querySelector(".co-sub").onclick = ev => { const b = ev.target.closest("[data-v]"); if (b) ir(b.dataset.v); };
 
@@ -675,7 +685,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=20c36dab0fd7").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=6e76b8d46191").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -684,7 +694,7 @@ export async function montar(db, uid, raiz){
      arrastre (mov: clave → [x, y] en pixeles de la imagen). Se vuelve a dibujar al cambiar algo; mientras arrastra, a cada cuadro. */
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
   const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0 };
-  const BI = () => import("./buscoimg.js?v=20c36dab0fd7");
+  const BI = () => import("./buscoimg.js?v=6e76b8d46191");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }
@@ -897,7 +907,7 @@ export async function montar(db, uid, raiz){
     for (const c of Object.values(D.cartas)) if (c.m && !ya.has(c.id)){ ya.add(c.id); Object.assign(r, aBuscoDe(c)); }
     if (Object.keys(r).length) guardar(r, ["Lo que te falta está en tu busco", Object.keys(r).length + " de tus carpetas"]);
   }
-  onValue(base, s => { const v = s.val() || {}; D = { cartas: v.cartas || {}, carpetas: v.carpetas || {}, busco: v.busco || {} }; pintar(); traerFaltas(); },
+  onValue(base, s => { const v = s.val() || {}; D = { cartas: v.cartas || {}, carpetas: v.carpetas || {}, busco: v.busco || {}, venta: v.venta || {} }; pintar(); traerFaltas(); },
     err => { console.warn("Mi colección: no se pudo leer", err); $("coCarg").textContent = "No se pudo cargar tu colección. Revisa la conexión y vuelve a abrir la pestaña."; });
   ir("carpetas");
 }
