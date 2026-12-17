@@ -203,7 +203,8 @@ La carpeta `android/` deja lista la app Android de **byepass.cl** como *Trusted 
 
 - `android/twa-manifest.json`: paquete `cl.byepass.app`, dominio `byepass.cl`, colores e íconos de la web y avisos push delegados a Android.
 - `android/assetlinks.plantilla.json` y `npm run apk:assetlinks -- <huellas> --guardar` (`scripts/assetlinks.mjs`): arman `web/.well-known/assetlinks.json`, que prueba que la app y el sitio son del mismo dueño.
-- `web/manifest.webmanifest` suma `id` y `categories`.
+- `web/manifest.webmanifest` suma `id` y `categories`, y su color de fondo pasa al azul del logo (#192B49).
+- Pantalla de carga de la app: logo redondo con aro coral (`web/icono-redondo.png`) sobre el azul del logo, en vez del logo cuadrado sobre fondo crema. Hay que publicar ese archivo en byepass.cl antes de compilar el APK.
 - [android/README.md](android/README.md) es la guía para quien publica: crear la llave propia, compilar el APK y el AAB, sacar las huellas (la propia y la de Google Play), publicar `assetlinks.json` y probar.
 
 La configuración se validó generando el proyecto Android con `@bubblewrap/core`. El APK no se compiló aquí: se arma y se firma con la llave de quien publica la app.
