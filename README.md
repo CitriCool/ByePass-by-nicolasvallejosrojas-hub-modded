@@ -177,7 +177,7 @@ Una cuarta parte de **Mi colección** (`web/venta.js`) para las cartas que vende
 - Se llena **desde tus carpetas** (sin sacarlas de ellas, y nunca más copias de las que tienes) o con **cartas nuevas** buscadas en TCGdex.
 - Cada carta lleva su **estado** (NM, LP, MP, HP, DMG), cantidad, idioma, si es para venta, para trade o para las dos, y un **precio propio** opcional.
 - **Generar precios** consulta el servidor local (`scripts/precios-api.mjs`, ruta `POST /api/precios`) solo cuando lo pides:
-  - **TCGmatch:** el precio de mercado en pesos, en español o inglés según el idioma de la carta. Sale de la página pública de la carta (`tcgmatch.cl/producto/catalogo/<id>`). Cada carta se vincula una vez pegando su enlace de TCGmatch, y el vínculo queda guardado. No se usa la API interna `api.tcgmatch.cl`.
+  - **TCGmatch:** el precio de mercado en pesos, en español o inglés según el idioma de la carta. Sale de la página pública de la carta (`tcgmatch.cl/producto/catalogo/<id>`). Cada carta se busca sola en el buscador público de TCGmatch por nombre y número (con Edge o Chrome sin ventana, vía `playwright-core`), y la carta encontrada queda guardada. Si elige otra versión, se puede corregir a mano con «¿Otra versión?». No se usa la API interna `api.tcgmatch.cl`.
   - **TCGplayer:** el precio de mercado en dólares según el acabado (normal, holo, reverse), desde TCGdex, convertido con el dólar del día de [mindicador.cl](https://mindicador.cl).
   - Las consultas van de a una, con una pausa de 1,5 segundos entre cartas de TCGmatch, y quedan guardadas 24 horas en `data/precios/cache.json`.
   - El precio **no se ajusta por estado**: ninguna fuente pública lo separa así. El estado se muestra aparte y cada uno puede poner su precio.
@@ -218,7 +218,7 @@ Para detenerlo, presiona Ctrl+C y espera a que Firebase exporte los datos a `dat
 | `npm run test:registro` | 17 casos de registro y recuperación. |
 | `npm run test:sistema` | 6 casos de publicación, avisos y arreglos de Firebase. |
 | `npm run test:usabilidad` | 11 casos de identidad de tiendas y espera entre rondas. |
-| `npm run test:precios` | 6 casos de la carpeta de venta: lectura de TCGmatch y TCGplayer, caché de 24 horas, vínculos y PDF. |
+| `npm run test:precios` | 7 casos de la carpeta de venta: lectura de TCGmatch y TCGplayer, búsqueda automática, caché de 24 horas y PDF. |
 | `npm run test:memoria` / `test:salto` / `test:minas` | Motores de los tres juegos (9, 8 y 8 casos). |
 | `npm run test:memoria:api` / `test:salto:api` / `test:minas:api` | Juegos completos con cuentas reales del emulador: privacidad, reintentos, ranking y nueva ronda. |
 | `npm run test:registro:emuladores` / `test:sistema:emuladores` | Laboratorios con reglas restrictivas, cupos concurrentes y un torneo completo. |
