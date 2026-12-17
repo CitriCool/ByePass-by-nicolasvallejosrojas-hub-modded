@@ -6,18 +6,35 @@
 <meta name="theme-color" content="#F8F7F2">
 <meta name="description" content="Tu próxima partida empieza en ByePass. Encuentra tu tienda, sigue tus torneos y conecta con tu comunidad de juegos.">
 <title>ByePass — Tu próxima partida empieza aquí</title>
-<script src="tema.js?v=2efd744ba33e"></script>
-<link rel="stylesheet" href="estilo.css?v=2efd744ba33e">
-<link rel="stylesheet" href="portada.css?v=2efd744ba33e">
+<script>
+/* Con sesión abierta y llegando desde fuera del sitio (escribiste byepass.cl, Google, un enlace) la portada salta al
+   muro (portada-auth.js): se esconde mientras Firebase lo confirma. Desde el logo de ByePass se queda (ver DESDE_ADENTRO). */
+(function(){ try {
+  var adentro = !!document.referrer && new URL(document.referrer).origin === location.origin;
+  if (localStorage.getItem("bp-sesion") === "1" && !adentro){
+    document.documentElement.className += " saltando";
+    setTimeout(function(){ document.documentElement.classList.remove("saltando"); }, 4000);   // si Firebase no responde, se ve igual
+  }
+} catch(e){} })();
+</script>
+<style>html.saltando body{visibility:hidden}</style>
+<script src="tema.js?v=20c36dab0fd7"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
+<link rel="stylesheet" href="tokens.css?v=20c36dab0fd7">
+<link rel="stylesheet" href="estilo.css?v=20c36dab0fd7">
+<link rel="stylesheet" href="portada.css?v=20c36dab0fd7">
 </head>
 <body data-pagina="index">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="ByePass, inicio"><span class="brand-mark"><svg viewBox="-4 -1.5 44 44" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g transform="rotate(4 18 38)"><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span aria-hidden="true">ye<span>Pass</span></span></a>
+    <a class="brand" href="index.html" aria-label="ByePass, inicio"><span class="brand-mark"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span aria-hidden="true">ye<span>Pass</span></span></a>
     <nav class="header-nav" aria-label="Principal">
       <a href="#como-funciona">Cómo funciona</a>
-      <a href="tienda.html?emu=1" data-link="tiendas">Tiendas</a>
+      <a href="tienda.html" data-link="tiendas">Tiendas</a>
+      <a href="blog.html">Blog</a>
       <a href="#para-tiendas">Para organizadores</a>
     </nav>
     <div class="header-actions">
@@ -33,7 +50,7 @@
       <h1 id="heroTitle">Tu próxima partida <em>empieza aquí.</em></h1>
       <p class="hero-description">La emoción está en la mesa. Encuentra tu tienda, sigue cada ronda y comparte tu camino con la gente que juega contigo.</p>
       <div class="hero-actions">
-        <a class="btn primario" href="tienda.html?emu=1" data-link="tiendas">Encuentra tu tienda <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn primario" href="tienda.html" data-link="tiendas">Encuentra tu tienda <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn secundario" href="#como-funciona">Conoce ByePass</a>
       </div>
       <p class="hero-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Gratis para jugadores. Sin descargar nada.</p>
@@ -85,7 +102,7 @@
         <div class="feature-body"><span class="feature-num">04 / ENCUENTRA TU LUGAR</span><h3>Tu tienda. Tu gente.</h3><p>Sigue su clasificación y descubre la próxima fecha. Tú eliges qué compartir y cómo aparecer en las tablas públicas.</p></div>
       </article>
     </div>
-    <article class="rulings-feature oculto" id="pasoRulings"><div><h3>¿Una duda en plena partida?</h3><p>Consulta rulings de Pokémon TCG en español, con el original en inglés al lado.</p></div><a class="btn secundario" href="rulings.html?emu=1" data-link="rulings">Buscar un ruling <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+    <article class="rulings-feature oculto" id="pasoRulings"><div><h3>¿Una duda en plena partida?</h3><p>Consulta rulings de Pokémon TCG en español, con el original en inglés al lado.</p></div><a class="btn secundario" href="rulings.html" data-link="rulings">Buscar un ruling <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
   </section>
   <section class="wrap noticias oculto" id="noticias" aria-labelledby="noticiasTitulo">
     <div class="section-head"><div><p class="eyebrow">Pokémon TCG</p><h2 id="noticiasTitulo">Lo último del TCG.</h2></div>
@@ -96,16 +113,16 @@
   </section>
   <section class="organizer wrap" id="para-tiendas" aria-labelledby="organizerTitle">
     <div><p class="eyebrow">Para quienes hacen que todo pase</p><h2 id="organizerTitle">Tú reúne a la comunidad.<br>Nosotros te ayudamos con el torneo.</h2><p>Rondas, emparejamientos y clasificación en un solo lugar. Dale a tu tienda más tiempo para lo que importa: su gente.</p></div>
-    <div class="organizer-actions"><a class="btn" href="cuenta.html?emu=1#tienda" data-link="pedir">Quiero organizar <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="invitado.html?emu=1">Probar un timer sin cuenta</a></div>
+    <div class="organizer-actions"><a class="btn" href="cuenta.html#tienda" data-link="pedir">Quiero organizar <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="invitado.html">Probar un timer sin cuenta</a></div>
   </section>
 </main>
 <footer class="site-footer wrap">
-  <div class="footer-top"><div><a class="brand" href="index.html" aria-label="ByePass, inicio"><span class="brand-mark"><svg viewBox="-4 -1.5 44 44" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g transform="rotate(4 18 38)"><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span aria-hidden="true">ye<span>Pass</span></span></a><p class="footer-tagline">El juego nos reúne.</p></div><nav class="footer-nav" aria-label="Pie de página"><a href="tienda.html?emu=1" data-link="tiendas">Tiendas</a><a href="#para-tiendas">Organizadores</a><a class="oculto" id="pieRulings" href="rulings.html?emu=1" data-link="rulings">Rulings</a><a href="#registro" data-auth-open="registro" aria-haspopup="dialog" aria-controls="authDialog">Crear cuenta</a><a href="cuenta.html?emu=1#sugerencias">Hablemos</a></nav></div>
+  <div class="footer-top"><div><a class="brand" href="index.html" aria-label="ByePass, inicio"><span class="brand-mark"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span aria-hidden="true">ye<span>Pass</span></span></a><p class="footer-tagline">El juego nos reúne.</p></div><nav class="footer-nav" aria-label="Pie de página"><a href="tienda.html" data-link="tiendas">Tiendas</a><a href="blog.html">Blog</a><a href="#para-tiendas">Organizadores</a><a class="oculto" id="pieRulings" href="rulings.html" data-link="rulings">Rulings</a><a href="#registro" data-auth-open="registro" aria-haspopup="dialog" aria-controls="authDialog">Crear cuenta</a><a href="cuenta.html#sugerencias">Hablemos</a></nav></div>
   <div class="footer-bottom"><span>© 2026 ByePass · Hecho para la comunidad de juegos.</span><div class="footer-legal"><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a></div></div>
 </footer>
 <dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle" aria-describedby="authIntro">
   <div class="auth-shell">
-    <div class="auth-top"><span class="brand" aria-label="ByePass"><span class="brand-mark"><svg viewBox="-4 -1.5 44 44" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g transform="rotate(4 18 38)"><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span aria-hidden="true">ye<span>Pass</span></span></span><button class="close-dialog" id="closeAuth" type="button" aria-label="Cerrar acceso"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="auth-top"><span class="brand" aria-label="ByePass"><span class="brand-mark"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span aria-hidden="true">ye<span>Pass</span></span></span><button class="close-dialog" id="closeAuth" type="button" aria-label="Cerrar acceso"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <h2 class="auth-title" id="authTitle">Qué bueno verte de nuevo.</h2>
     <p class="auth-intro" id="authIntro">Entra para seguir tus torneos y conectar con tu tienda.</p>
     <div class="auth-tabs" role="tablist" aria-label="Acceso a tu cuenta">
@@ -116,11 +133,11 @@
       <form id="formEntrar" novalidate>
         <div class="fila"><label for="enCorreo">Correo electrónico</label><input id="enCorreo" type="email" autocomplete="username" inputmode="email" placeholder="tu@correo.cl"></div>
         <div class="fila"><label for="enClave">Contraseña</label><div class="password-wrap"><input id="enClave" type="password" autocomplete="current-password" placeholder="Tu contraseña"><button class="password-toggle" type="button" data-password="enClave" aria-controls="enClave" aria-label="Mostrar u ocultar la contraseña" aria-pressed="false">Mostrar</button></div></div>
-        <a class="forgot" href="cuenta.html?emu=1#olvide" data-link="olvide">¿Olvidaste tu contraseña?</a>
+        <a class="forgot" href="cuenta.html#olvide" data-link="olvide">¿Olvidaste tu contraseña?</a>
         <div class="aviso mal oculto" id="errEntrar" role="alert"></div>
         <button class="btn primario auth-submit" type="submit" id="btnEntrar" disabled>Iniciar sesión</button>
       </form>
-      <p class="auth-help">¿Vienes a jugar un torneo?<br>Puedes <a href="tienda.html?emu=1" data-link="tiendas">encontrar tu tienda</a> sin crear una cuenta.</p>
+      <p class="auth-help">¿Vienes a jugar un torneo?<br>Puedes <a href="tienda.html" data-link="tiendas">encontrar tu tienda</a> sin crear una cuenta.</p>
     </section>
     <section id="panelRegistro" role="tabpanel" aria-labelledby="tabRegistro" hidden>
       <p class="betaAviso oculto" id="betaAviso"><span class="med" aria-hidden="true">β</span><span>Los primeros 100 en registrarse se llevan la insignia <b>Beta tester</b>.</span></p>
@@ -162,9 +179,9 @@
   </div>
 </dialog>
 <noscript><p class="wrap">Activa JavaScript para iniciar sesión y consultar los datos de tu tienda.</p></noscript>
-<script src="config.js?v=2efd744ba33e"></script>
-<script src="portada.js?v=2efd744ba33e"></script>
-<script src="noticias.js?v=2efd744ba33e"></script>
-<script type="module" src="portada-auth.js?v=2efd744ba33e"></script>
+<script src="config.js?v=20c36dab0fd7"></script>
+<script src="portada.js?v=20c36dab0fd7"></script>
+<script src="noticias.js?v=20c36dab0fd7"></script>
+<script type="module" src="portada-auth.js?v=20c36dab0fd7"></script>
 </body>
 </html>

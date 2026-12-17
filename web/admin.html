@@ -50,18 +50,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel del organizador</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=2efd744ba33e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&family=Barlow+Condensed:ital,wght@0,700;1,800&display=swap">
+<link rel="stylesheet" href="tokens.css?v=20c36dab0fd7">
+<link rel="stylesheet" href="estilo.css?v=20c36dab0fd7">
 <!-- ▌BLOQUE 1 · Estilos del panel — Acomodo propio del panel: lienzo del timer, rail de apariencia,
      emparejamientos (desde archivo y torneo de la página), ruleta, calendario y QR. Colores, tipografía y
      componentes comunes vienen de estilo.css. -->
 
-<link rel="stylesheet" href="/paginas/admin.css?v=2efd744ba33e">
-<link rel="stylesheet" href="/sistema.css?v=2efd744ba33e">
-<script src="/tema.js?v=2efd744ba33e"></script>
-<script src="/sistema.js?v=2efd744ba33e" defer></script>
+<link rel="stylesheet" href="/paginas/admin.css?v=20c36dab0fd7">
+<link rel="stylesheet" href="/sistema.css?v=20c36dab0fd7">
+<script src="/tema.js?v=20c36dab0fd7"></script>
+<script src="/sistema.js?v=20c36dab0fd7" defer></script>
 </head>
 <body data-pagina="admin">
-<header class="bp-app-header"><a class="bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-4 -1.5 44 44" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g transform="rotate(4 18 38)"><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><p>Tu comunidad. Tu torneo.</p></header>
+<header class="bp-app-header"><a class="bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><p>Tu comunidad. Tu torneo.</p></header>
 <h1>Panel del organizador</h1>
 
 <!-- ▌BLOQUE 2 · Pantallas de entrada — Lo que se ve antes de organizar: iniciar sesión, elegir tienda (o
@@ -521,6 +524,15 @@
     &Uacute;salo al terminar un torneo o para limpiar una prueba. No afecta a los torneos ya archivados.</div>
 </div>
 
+<div class="card" id="bzCard" hidden>
+  <div class="row" style="align-items:baseline"><div style="font-size:var(--t3);flex:1">Barajas de los jugadores</div><span class="muted" id="bzCuenta"></span></div>
+  <div class="muted" style="margin:4px 0 8px">Anota con qué baraja juega cada uno, sobre todo quien no inscribió lista: se guarda con el torneo
+    al archivarlo y sirve para el registro de barajas y para «Mis partidas» de cada jugador. Si alguien inscribió lista, su baraja ya
+    sale de ahí; si la anotas igual, vale la tuya. Se guarda al elegirla.</div>
+  <ul class="bzLista" id="bzLista"></ul>
+  <div id="bzMsg" class="muted" style="margin-top:6px"></div>
+</div>
+
 <div class="card">
   <div style="font-size:var(--t3);margin-bottom:6px">Cierre del torneo</div>
   <div class="muted" style="margin-bottom:8px" id="archTxt">Cuando el torneo termin&oacute; de verdad, arch&iacute;valo aqu&iacute;.
@@ -529,8 +541,9 @@
     <label style="white-space:nowrap" id="archFechaLbl">Fecha del torneo <input type="date" id="archDate" style="width:auto"></label>
     <label style="white-space:nowrap" id="archJuegoLbl">Juego <input id="archJuego" list="archJuegos" maxlength="40" placeholder="Opcional" style="width:12em"></label>
     <datalist id="archJuegos"></datalist>
+    <label style="white-space:nowrap" id="archFmLbl">Formato <select id="archFm" style="width:auto"><option value="estandar">Estándar</option><option value="expandido">Expandido</option><option value="glc">GLC</option></select></label>
     <button id="archiveBtn" disabled>Archivar torneo</button>
-    <button class="sec" id="tablaBtn" disabled>Descargar la tabla (imagen)</button>
+    <button class="sec" id="tablaBtn" disabled>Imagen de la tabla final</button>
     <select id="tablaFmt" hidden aria-label="Formato de la tabla" style="font-size:var(--t3);padding:8px 10px">
       <option value="general">Tabla general</option><option value="cats">Por categoría</option></select>
   </div>
@@ -553,7 +566,7 @@
 </div>
 
 <div class="card" id="bjCard">
-  <div class="row"><h2 class="h2p" style="margin:0;flex:1">Jugadores de la tienda</h2>
+  <div class="row"><h2 class="h2p" style="margin:0;flex:1" id="bjTit">Jugadores de la tienda</h2>
     <span class="muted" id="bjCuenta"></span></div>
   <div class="muted" style="margin-top:4px">Se inscriben por nombre. Búscalo y toca Inscribir; si no está, escríbelo y agrégalo.
     Con Enter: inscribe al único que coincida, o agrega el nombre nuevo.</div>
@@ -575,19 +588,14 @@
   <div id="prTabla" class="muted" style="margin-top:10px"></div>
 </div>
 
-<div class="card">
+<div class="card" id="ptsCard">
   <div style="font-size:var(--t3);margin-bottom:6px">Puntos por puesto</div>
-  <div class="muted" style="margin-bottom:8px">Puntos que gana cada puesto en la clasificaci&oacute;n mensual.
-    Separa con comas: el primer n&uacute;mero es el 1&ordm; lugar, el segundo el 2&ordm;, y as&iacute;.</div>
-  <div class="row">
-    <input id="ptsList" style="flex:1" placeholder="12, 10, 8, 7, 6, 5, 4, 3">
-    <label style="white-space:nowrap">Resto <input id="ptsRest" type="number" min="0" style="width:64px"></label>
-    <button id="ptsSave" class="small sec">Guardar</button>
-  </div>
-  <div id="ptsMsg" class="muted" style="margin-top:6px"></div>
+  <div class="muted">Desde diciembre de 2026 las tablas de todas las tiendas usan la escala de la
+    <a href="temporada.html#tComo" target="_blank" rel="noopener">Temporada 2027</a>: 1 punto por jugar m&aacute;s el puesto seg&uacute;n cu&aacute;ntos jugaron
+    (torneos de 4 o m&aacute;s). Es la misma para todos, as&iacute; que no se cambia aqu&iacute;. Los meses anteriores siguen con los puntos que ten&iacute;an.</div>
 </div>
 
-<div class="card">
+<div class="card" id="archCard">
   <div style="font-size:var(--t3);margin-bottom:6px">Torneos archivados</div>
   <div id="histList" class="muted">Cargando&hellip;</div>
   <div id="recBox">
@@ -677,6 +685,8 @@
   <div id="calNav">
     <div id="calMes">&nbsp;</div>
     <button id="calImg" class="small sec" title="Una imagen del mes para compartir (WhatsApp, Instagram…)">Imagen del mes</button>
+    <button id="calFechas" class="small sec" title="Las fechas del mes una bajo otra, con la descripción de cada una">Fechas del mes</button>
+    <button id="calOficiales" class="small sec" title="Regionales, Especiales, Internacionales y Mundial de Play! Pokémon, para agregarlos a tu calendario" aria-expanded="false" aria-controls="ofCard">Eventos oficiales</button>
     <button id="calHoy" class="small sec">Hoy</button>
     <button id="calAnt" class="small sec" title="Mes anterior">&lsaquo;</button>
     <button id="calSig" class="small sec" title="Mes siguiente">&rsaquo;</button>
@@ -684,6 +694,21 @@
   <div class="calGrid" id="calDows"></div>
   <div class="calGrid" id="calGrid"></div>
   <div class="calHint">Haz clic en un d&iacute;a para agendar algo ah&iacute;, o en un evento para editarlo.</div>
+</div>
+
+<!-- Eventos oficiales de Play! Pokémon (eventos-pokemon.json, de championships.pokemon.com): se marcan y se agregan a la agenda. -->
+<div class="card" id="ofCard" hidden>
+  <div class="row" style="align-items:center;gap:10px;margin-bottom:6px">
+    <h2 class="h2p" style="flex:1;margin:0">Eventos oficiales de Play! Pokémon</h2>
+    <label style="margin:0">Mostrar <select id="ofRegion">
+      <option value="latinamerica">Latinoamérica</option><option value="grandes">Internacionales y Mundial</option><option value="">Todas las regiones</option></select></label>
+  </div>
+  <div class="muted" id="ofInfo" style="margin-bottom:10px"></div>
+  <div id="ofLista"></div>
+  <div class="row" style="margin-top:12px;align-items:center;gap:10px">
+    <button id="ofAgregar" class="small" disabled>Agregar al calendario</button>
+    <span id="ofMsg" class="muted"></span>
+  </div>
 </div>
 
 <div class="card">
@@ -737,6 +762,7 @@
       <select id="evModo" style="display:block;margin-top:4px">
         <option value="lista">Lista de mazo (con sus datos)</option>
         <option value="id">Solo ID de jugador, nombre completo y correo</option>
+        <option value="nick">Nick, nombre y correo (cualquier evento: sin ID de jugador ni lista de mazo)</option>
       </select>
     </label>
     <label id="evFmtWrap" style="display:none">Formato
@@ -746,8 +772,9 @@
       </select>
     </label>
     <fieldset id="evCuposWrap" style="display:none;border:0;padding:0;margin:0">
-      <legend class="muted" style="padding:0">Cupos por categor&iacute;a <span>(vac&iacute;o = sin l&iacute;mite)</span></legend>
+      <legend class="muted" style="padding:0">Cupos <span>(vac&iacute;o = sin l&iacute;mite): un total para todos, o por categor&iacute;a</span></legend>
       <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap">
+        <label>General <input id="evCupo-general" type="number" min="1" max="200" inputmode="numeric" style="display:block;width:96px;margin-top:4px"></label>
         <label>Junior <input id="evCupo-junior" type="number" min="1" max="200" inputmode="numeric" style="display:block;width:96px;margin-top:4px"></label>
         <label>Senior <input id="evCupo-senior" type="number" min="1" max="200" inputmode="numeric" style="display:block;width:96px;margin-top:4px"></label>
         <label>Masters <input id="evCupo-masters" type="number" min="1" max="200" inputmode="numeric" style="display:block;width:96px;margin-top:4px"></label>
@@ -897,9 +924,13 @@
   </div>
 
   <div class="card" id="fiCard">
-    <h2 class="h2p">Fondo de las imágenes para compartir</h2>
-    <div class="muted" style="margin-bottom:10px">Cambia el fondo de la tabla final y del calendario del mes: un color, un degradado o una imagen tuya.
-      Con un fondo claro, las letras pasan a oscuras solas. El QR va siempre con fondo blanco para que lo lea el celular.</div>
+    <h2 class="h2p">Imágenes para compartir</h2>
+    <div class="muted" style="margin-bottom:10px">La plantilla y el fondo del calendario del mes (y de la tabla final): un color, un degradado o una imagen tuya,
+      y si quieres, una imagen distinta para cada mes. Arrastra la vista previa para encuadrar la imagen. El QR va siempre con fondo blanco.</div>
+    <div class="fiPlantillas" role="group" aria-label="Plantilla del calendario">
+      <button type="button" class="fiPlant" data-plantilla="byepass" aria-pressed="true"><span class="fiMuestra fiByepass"></span><b>ByePass</b><small>Sobre el fondo que elijas</small></button>
+      <button type="button" class="fiPlant" data-plantilla="play" aria-pressed="false"><span class="fiMuestra fiPlay"></span><b>Rojo y negro</b><small>Estilo Play!: negro, o tu imagen</small></button>
+    </div>
     <div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap">
       <div style="flex:1;min-width:240px">
         <label>Tipo de fondo <select id="fiTipo"><option value="color">Color</option><option value="degradado">Degradado</option><option value="imagen">Imagen</option></select></label>
@@ -918,10 +949,24 @@
           <div class="row" style="align-items:center;margin-top:6px"><span id="fiImgEst" class="muted" style="flex:1"></span><button id="fiQuitar" class="small sec">Quitar imagen</button></div>
           <label style="margin-top:8px">Oscurecer la imagen para que se lea el texto <input type="range" id="fiOscuro" min="0" max="80" step="5" style="width:100%"></label>
         </div>
+        <div class="fiMes">
+          <b>Imagen solo para <span id="fiMesNom">este mes</span></b>
+          <div class="muted">Si la subes, el calendario de ese mes la usa en vez del fondo de arriba. Cambia de mes en el Calendario.</div>
+          <input type="file" accept="image/*" id="fiMesFile" style="display:block;font-size:var(--t2);margin-top:6px">
+          <div class="row" style="align-items:center;margin-top:6px"><span id="fiMesEst" class="muted" style="flex:1"></span><button id="fiMesQuitar" class="small sec">Quitar la del mes</button></div>
+        </div>
+        <div id="fiEncuadre" class="fiEncuadre">
+          <b>Encuadre de la imagen</b>
+          <label>Acercar <input type="range" id="fiZoom" min="1" max="3" step="0.01" style="width:100%"></label>
+          <div class="row" style="align-items:center"><span class="muted" style="flex:1">Arrastra la vista previa para mover la imagen.</span><button id="fiCentrar" class="small sec">Centrar</button></div>
+        </div>
         <div class="row" style="margin-top:12px;align-items:center"><button id="fiGuardar" class="small">Guardar fondo</button>
           <button id="fiReset" class="small sec">Volver al original</button><span id="fiMsg" class="muted"></span></div>
       </div>
-      <div style="flex:0 0 230px;max-width:100%"><div class="muted" style="margin-bottom:4px">Vista previa (el calendario de este mes)</div><div id="fiPrev"></div></div>
+      <div class="fiVista">
+        <div class="row" style="align-items:center;margin-bottom:6px"><span class="muted" style="flex:1">Vista previa</span>
+          <select id="fiVer" aria-label="Qué imagen ver"><option value="cal">Calendario del mes</option><option value="fechas">Fechas del mes</option></select></div>
+        <div id="fiPrev"></div></div>
     </div>
   </div>
 </div>
@@ -1015,6 +1060,9 @@
            aria-label="Direccion publica de esta sala">
     <button id="copyBtn" class="small sec">Copiar</button>
   </div>
+  <p id="teleCod" hidden style="margin:12px 0 0;font-size:var(--t3)">En la tele: entra a <b>byepass.cl/tv</b> y escribe
+    <b id="teleCodNum" style="font-size:1.4em;letter-spacing:.08em"></b>
+    <button id="teleCodOtro" class="small sec" type="button">Cambiar código</button></p>
 </div>
 </div>
 
@@ -1023,30 +1071,46 @@
 <div id="menu"></div>
 <input type="file" accept="image/*" id="fBox" style="display:none">
 
-<script src="config.js?v=2efd744ba33e"></script>
+<!-- La tabla final como imagen: se elige el diseño, con vista previa, antes de descargarla (admin-panel.js abrirTabla). -->
+<dialog id="tfDlg" aria-labelledby="tfTit">
+  <div class="row" style="align-items:center;margin-bottom:10px"><h2 id="tfTit" class="h2p" style="margin:0;flex:1">Imagen de la tabla final</h2>
+    <form method="dialog" style="margin:0"><button class="small sec" aria-label="Cerrar">Cerrar</button></form></div>
+  <div class="fiPlantillas" role="group" aria-label="Diseño de la imagen">
+    <button type="button" class="fiPlant" data-tf="tienda" aria-pressed="false"><span class="fiMuestra" id="tfMuestra"></span><b>Fondo de la tienda</b><small>El de la pestaña Tienda</small></button>
+    <button type="button" class="fiPlant" data-tf="play" aria-pressed="false"><span class="fiMuestra fiPlay"></span><b>Rojo y negro</b><small>Estilo Play!</small></button>
+    <button type="button" class="fiPlant" data-tf="clara" aria-pressed="false"><span class="fiMuestra fiClara"></span><b>Clara</b><small>Fondo crema</small></button>
+    <button type="button" class="fiPlant" data-tf="foto" aria-pressed="false"><span class="fiMuestra fiFoto" id="tfMuestraFoto" aria-hidden="true">+</span><b>Con una foto</b><small id="tfFotoTxt">Elige una del aparato</small></button>
+  </div>
+  <input type="file" accept="image/*" id="tfFoto" hidden>
+  <p id="tfNota" class="muted" style="margin:0 0 8px"></p>
+  <div id="tfPrev" class="tfPrev"></div>
+  <div class="row" style="margin-top:12px;align-items:center"><button id="tfBajar" disabled>Descargar la imagen</button><span id="tfMsg" class="muted"></span></div>
+</dialog>
+
+<script src="config.js?v=20c36dab0fd7"></script>
 <!-- Todo lo que el panel carga al arrancar se pide a la vez (si no, cada módulo descubre los suyos recién al llegar). Mismas direcciones y versiones que los import. -->
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
-<link rel="modulepreload" href="./agenda.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./push.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./qr.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./sala.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./mantenimiento.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./presencia.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./graficos.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./insignias.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./clasificacion.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./jugadores.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./importar.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./torneo.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./paleta.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./csv.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./vistapub.js?v=2efd744ba33e">
-<link rel="modulepreload" href="./listamazo.js?v=2efd744ba33e">
+<link rel="modulepreload" href="./agenda.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./push.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./qr.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./sala.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./mantenimiento.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./presencia.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./graficos.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./insignias.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./clasificacion.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./jugadores.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./importar.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./torneo.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./paleta.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./csv.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./vistapub.js?v=20c36dab0fd7">
+<link rel="modulepreload" href="./listamazo.js?v=20c36dab0fd7">
 <!-- ▌BLOQUE 10 · Módulos que usa el panel — Imports de Firebase y de los módulos compartidos (sala, agenda,
      insignias, torneo, paleta, listamazo, etc.). Cada uno lleva su ?v= para que el navegador no mezcle
      versiones. -->
-<script type="module" src="./admin-panel.js?v=2efd744ba33e"></script>
+<script type="module" src="./admin-panel.js?v=20c36dab0fd7"></script>
 </body>
 </html>

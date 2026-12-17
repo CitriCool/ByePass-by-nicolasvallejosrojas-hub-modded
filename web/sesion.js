@@ -20,19 +20,22 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, get, update, increment }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getAuth, connectAuthEmulator, createUserWithEmailAndPassword, updateProfile, sendEmailVerification, deleteUser }
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, createUserWithEmailAndPassword, updateProfile, sendEmailVerification, deleteUser, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { crearRegistro, perfilCompleto } from "./registro.js?v=2efd744ba33e";
+import { crearRegistro, perfilCompleto } from "./registro.js?v=20c36dab0fd7";
 export { perfilCompleto };
-import { SALA } from "./sala.js?v=2efd744ba33e";
-import { vigilar } from "./mantenimiento.js?v=2efd744ba33e";
+import { SALA } from "./sala.js?v=20c36dab0fd7";
+import { vigilar } from "./mantenimiento.js?v=20c36dab0fd7";
 
 /* ▌BLOQUE 1 · Firebase y enlaces ════════════════════════════════════════════════
    app, db, auth compartidos; params() conserva ?emu y ?sala en los enlaces. */
 export const app  = initializeApp(FIREBASE_CONFIG);
 export const db   = getDatabase(app);
-export const auth = getAuth(app);
+export const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence] });
 auth.languageCode = "es";   // los correos de Firebase (recuperar, confirmar) y su página, en español
+/* Pista para la portada, que la lee antes de que Firebase sepa si hay sesión (eso tarda): con ella esconde la portada
+   mientras salta al muro, en vez de mostrarla un instante. Solo una pista: quien decide sigue siendo onAuthStateChanged. */
+onAuthStateChanged(auth, u => { try { if (u && !u.isAnonymous) localStorage.setItem("bp-sesion", "1"); else localStorage.removeItem("bp-sesion"); } catch(e){} });
 
 export const enEmulador = () => typeof EMULADOR !== "undefined" && !!EMULADOR;
 

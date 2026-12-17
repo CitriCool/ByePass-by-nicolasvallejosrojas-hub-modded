@@ -44,18 +44,15 @@ function esc(t){
 // encender en producción: primero se exige que la página venga de localhost o
 // de una IP de red privada. En github.io el parámetro ?emu=1 no hace nada.
 //
-// Se enciende con ?emu=1 y queda recordado en la pestaña; ?emu=0 lo apaga.
-// Es explícito a propósito: adivinar por el nombre del host llevaría a creer
-// que estás probando contra datos falsos cuando en realidad tocas producción.
+// Copia local del mod: el emulador va SIEMPRE encendido y ?emu=0 NO puede apagarlo.
+// Fuera de localhost la página no corre, para que nunca toque la base real.
 //
-// EMULADOR es null (apagado) o { host, auth, db }.
-// Entorno de pruebas obligatorio: ?emu=0 NO puede desactivarlo.
+// EMULADOR es { host, auth, db, storage }.
 if (!["localhost", "127.0.0.1"].includes(location.hostname)) {
   throw new Error("Esta copia solo puede ejecutarse en localhost.");
 }
-const EMULADOR = Object.freeze({ host: "127.0.0.1", auth: 9099, db: 9000 });
+const EMULADOR = Object.freeze({ host: "127.0.0.1", auth: 9099, db: 9000, storage: 9199 });
 document.documentElement.classList.add("entorno-local");
-
 
 // ====== POLÍTICA DE SEGURIDAD (CSP) ======
 // Dice de dónde pueden salir los scripts y con qué servidores puede hablar la
@@ -74,8 +71,12 @@ if (!EMULADOR){
     "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.firebaseio.com",
     "connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com"
       + " https://identitytoolkit.googleapis.com https://securetoken.googleapis.com"
-      + " https://fcmregistrations.googleapis.com https://fcm.googleapis.com https://firebaseinstallations.googleapis.com",   // avisos push
-    "img-src 'self' data: blob: https://assets.tcgdex.net",   // las fotos de las cartas en el armador de mazos (no se guardan aquí)
+      + " https://fcmregistrations.googleapis.com https://fcm.googleapis.com https://firebaseinstallations.googleapis.com"   // avisos push
+      + " https://us-central1-demo-byepass.cloudfunctions.net"   // los minijuegos de la espera (functions/juegos.js)
+      + " https://firebasestorage.googleapis.com"   // subir las fotos del blog (blog-editor.js)
+      + " https://api.tcgdex.net"   // buscar cartas para el blog (blog-editor.js)
+      + " https://cdn.jsdelivr.net",   // la tabla de Pokémon de PokeAPI para los sprites de respaldo (meta.html)
+    "img-src 'self' data: blob: https://assets.tcgdex.net https://firebasestorage.googleapis.com https://cdn.jsdelivr.net",   // + sprites de respaldo (meta.html)   // fotos de cartas (TCGdex) y del blog (Storage)
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "media-src 'self' data: blob:",
@@ -104,7 +105,7 @@ if (window.top !== window.self && /\/(admin|cuenta|muro|herramientas|estadistica
   document.head.appendChild(l);
 });
 if ("serviceWorker" in navigator) addEventListener("load", function(){
-  navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+  navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));   // copia local: sin caché offline
 });
 
 // Barra fija, para que nunca se confunda una sesión de prueba con la real.
@@ -130,7 +131,7 @@ if (EMULADOR) addEventListener("DOMContentLoaded", function(){
   // escuchando. Solo el fallo de red -- el catch -- quiere decir que no esta.
   fetch("http://" + EMULADOR.host + ":" + EMULADOR.auth + "/", { cache: "no-store" })
     .catch(function(){
-      b.textContent = "El entorno local no responde — ejecuta tests/iniciar.cmd";
+      b.textContent = "El entorno local no responde — ejecuta iniciar.cmd";
       b.style.background = "#FF9F0A";
       b.style.color = "#0C0A22";
     });
