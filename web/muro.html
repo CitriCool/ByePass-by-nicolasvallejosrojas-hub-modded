@@ -23,24 +23,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="tema.js?v=54ce034c02d7"></script>
+<script src="tema.js?v=cc43896d6eb0"></script>
 <title>ByePass — Inicio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=54ce034c02d7">
-<link rel="stylesheet" href="estilo.css?v=54ce034c02d7">
+<link rel="stylesheet" href="tokens.css?v=cc43896d6eb0">
+<link rel="stylesheet" href="estilo.css?v=cc43896d6eb0">
 <!-- ▌BLOQUE 1 · Estilos del muro — Rejilla de tres columnas, perfil, publicaciones, en vivo e insignias. -->
 
-<link rel="stylesheet" href="/paginas/muro.css?v=54ce034c02d7">
-<link rel="stylesheet" href="/paginas/coleccion.css?v=54ce034c02d7">
-<link rel="stylesheet" href="/sistema.css?v=54ce034c02d7">
-<script src="/sistema.js?v=54ce034c02d7" defer></script>
+<link rel="stylesheet" href="/paginas/muro.css?v=cc43896d6eb0">
+<link rel="stylesheet" href="/paginas/coleccion.css?v=cc43896d6eb0">
+<link rel="stylesheet" href="/sistema.css?v=cc43896d6eb0">
+<script src="/sistema.js?v=cc43896d6eb0" defer></script>
 </head>
 <body data-pagina="muro">
 
 <header class="barra vidrio">
   <div class="dentro">
+    <button type="button" class="botonMenu" id="bMenu" aria-label="Abrir el menú" aria-haspopup="dialog" aria-controls="cajon" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <a class="logo bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a>
     <input id="buscar" type="search" placeholder="Buscar un jugador en el historial" aria-label="Buscar un jugador en el historial">
     <div class="yo">
@@ -73,7 +74,7 @@
       </div>
     </div>
 
-    <div class="bloque">
+    <div class="bloque" id="bMenuLista">
       <ul class="menu">
         <li><a href="tienda.html" id="aTiendas">Tiendas</a></li>
         <li class="oculto" id="liPanel"><a href="admin.html" id="aPanel">Panel del organizador</a></li>
@@ -234,27 +235,35 @@
 <!-- ▌BLOQUE 2 · Diálogos de insignias — Detalle de una insignia y celebración al ganar una. -->
 <!-- El detalle de una insignia y la celebración cuando se gana una. -->
 <dialog class="hojaIns" id="dlgIns" aria-labelledby="dlgTitulo"><div id="dlgCuerpo"></div></dialog>
+<!-- Menú del celular: el botón ☰ de la barra lo abre. En pantallas angostas la
+     ficha y la lista de la columna izquierda se mudan aquí (no se copian), así
+     no quedan repetidas al final de la página. En el computador se devuelven. -->
+<dialog class="cajon" id="cajon" aria-labelledby="cajonTit" autofocus>
+  <div class="cajonCab"><h2 id="cajonTit">Menú</h2>
+    <button type="button" class="cajonCerrar" id="cajonCerrar" aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div id="cajonCuerpo"></div>
+</dialog>
 <dialog class="celebra" id="dlgNueva" aria-labelledby="celTitulo"><div class="rayos"></div><div id="celCuerpo"></div></dialog>
 
-<script src="config.js?v=54ce034c02d7"></script>
-<script src="noticias.js?v=54ce034c02d7"></script>
+<script src="config.js?v=cc43896d6eb0"></script>
+<script src="noticias.js?v=cc43896d6eb0"></script>
 <!-- ▌BLOQUE 3 · Módulos que usa el muro — Imports de Firebase y módulos compartidos. -->
 <script type="module">
-import { avisarError } from "./errores.js?v=54ce034c02d7";
+import { avisarError } from "./errores.js?v=cc43896d6eb0";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, onValue, get, set, update, serverTimestamp, query, limitToLast }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, signOut, onAuthStateChanged, sendEmailVerification }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { estaVigente, urlGoogle, fechaLegible, cuantoFalta, ordenar } from "./agenda.js?v=54ce034c02d7";
-import { TIENDA, nombreTienda, iniciales, COLOR_TIENDA } from "./sala.js?v=54ce034c02d7";
-import { nombreMes, claveJugador, porCategoria, CATEGORIAS } from "./clasificacion.js?v=54ce034c02d7";
-import { estoyEnLinea } from "./presencia.js?v=54ce034c02d7";
-import { perfilCompleto } from "./registro.js?v=54ce034c02d7";
-import { parecido } from "./jugadores.js?v=54ce034c02d7";
-import { leerHistorial } from "./historial.js?v=54ce034c02d7";
-import { vigilar } from "./mantenimiento.js?v=54ce034c02d7";
-import { permanentes, deTienda, medalla, parche, colorTienda, fechaLarga, norm } from "./insignias.js?v=54ce034c02d7";
+import { estaVigente, urlGoogle, fechaLegible, cuantoFalta, ordenar } from "./agenda.js?v=cc43896d6eb0";
+import { TIENDA, nombreTienda, iniciales, COLOR_TIENDA } from "./sala.js?v=cc43896d6eb0";
+import { nombreMes, claveJugador, porCategoria, CATEGORIAS } from "./clasificacion.js?v=cc43896d6eb0";
+import { estoyEnLinea } from "./presencia.js?v=cc43896d6eb0";
+import { perfilCompleto } from "./registro.js?v=cc43896d6eb0";
+import { parecido } from "./jugadores.js?v=cc43896d6eb0";
+import { leerHistorial } from "./historial.js?v=cc43896d6eb0";
+import { vigilar } from "./mantenimiento.js?v=cc43896d6eb0";
+import { permanentes, deTienda, medalla, parche, colorTienda, fechaLarga, norm } from "./insignias.js?v=cc43896d6eb0";
 
 const $ = id => document.getElementById(id);
 /* El muro es el inicio de cada persona y no depende de una tienda. El ?sala= solo cuenta con #jugador=
@@ -296,6 +305,32 @@ $("aMazos").href = "mazos.html" + qs; $("aPartidas").href = "partidas.html" + qs
 const pintarTema = () => { const n = temaNoche(); $("bTema").innerHTML = (n ? ICONO_SOL : ICONO_LUNA) + (n ? "Modo día" : "Modo noche"); $("bTema").setAttribute("aria-pressed", n); };
 $("bTema").onclick = () => cambiarTema(); addEventListener("tema", pintarTema); pintarTema();
 
+/* Menú del celular (☰). Mueve los nodos de verdad, así los ids, los avisos que
+   se prenden según el rol (Panel, Rulings…) y el botón de tema siguen siendo
+   uno solo. */
+const ANGOSTA = matchMedia("(max-width:900px)");
+const cajon = $("cajon");
+function ubicarMenu(){
+  const aside = document.querySelector(".hoja > aside");
+  if (ANGOSTA.matches) $("cajonCuerpo").append($("bFicha"), $("bMenuLista"));
+  else { if (cajon.open) cajon.close(); aside.prepend($("bFicha"), $("bMenuLista")); }
+}
+ANGOSTA.addEventListener("change", ubicarMenu); ubicarMenu();
+$("bMenu").onclick = () => { cajon.showModal(); $("bMenu").setAttribute("aria-expanded", "true"); };
+$("cajonCerrar").onclick = () => cajon.close();
+cajon.addEventListener("close", () => $("bMenu").setAttribute("aria-expanded", "false"));
+/* Tocar fuera del panel (el fondo oscuro es el propio <dialog>) o un enlace lo cierra. */
+cajon.addEventListener("click", e => { if (e.target === cajon || e.target.closest("a")) cajon.close(); });
+/* Marca dónde estás: la pestaña abierta del muro (Mi colección) o la página. */
+function marcarMenu(){
+  const tab = location.hash.slice(1);
+  document.querySelectorAll("#bMenuLista a").forEach(a => {
+    const h = a.getAttribute("href") || "";
+    const aqui = h.startsWith("#") ? h === "#" + tab : false;
+    if (aqui) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
+
 let usuario = null, perfil = null, HIST = null, filtro = "";
 let TIENDAS = null, errTienda = "";
 
@@ -308,7 +343,7 @@ const TABS = { inicio:"tabInicio", perfil:"tabPerfil", coleccion:"tabColeccion",
 /* Mi colección se carga solo si se abre (coleccion.js), y necesita la sesión: si la pestaña se pide antes, espera a onAuthStateChanged. */
 let COLECCION = false;
 const abrirColeccion = () => { if (COLECCION || !usuario || $("tabColeccion").classList.contains("oculto")) return; COLECCION = true;
-  import("./coleccion.js?v=54ce034c02d7").then(m => m.montar(db, usuario.uid, $("tabColeccion"))).catch(e => { COLECCION = false; avisarError(e); }); };
+  import("./coleccion.js?v=cc43896d6eb0").then(m => m.montar(db, usuario.uid, $("tabColeccion"))).catch(e => { COLECCION = false; avisarError(e); }); };
 let JUGADOR = null;   // el nombre (normalizado) del jugador cuyo perfil se mira
 function verTab(t){
   if (!TABS[t] || (t === "jugador" && !JUGADOR)) t = "inicio";
@@ -326,6 +361,7 @@ function verTab(t){
   /* La colección necesita el ancho entero (carpetas abiertas, sets): sin columnas a los lados. */
   document.querySelector(".hoja").classList.toggle("ancha", t === "coleccion");
   if (location.hash.slice(1) !== t) history.replaceState(null, "", "#" + t);
+  marcarMenu();
   abrirColeccion();
 }
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => verTab(b.dataset.tab));
