@@ -3,12 +3,26 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-18T00:30:11.571Z",
+ "actualizado": "2026-12-18T09:29:04.421Z",
  "noticias": [
+  {
+   "id": "157210",
+   "url": "https://www.pokebeach.com/forums/threads/mega-evolution-tcg-stacking-tins-revealed-for-march.157210/",
+   "fecha": "2026-12-18T09:21:32.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "Mega Evolution TCG Stacking Tins Revealed for March!",
+    "resumen": "The next set of \"Stacking Tins\" will release on March 6th for $14.99 each! The tin's artwork will feature: Mega Gengar alongside Mega Charizard X, Mega Darkrai, and Mega Chandelure."
+   },
+   "es": {
+    "titulo": "¡Ya se han desvelado las latas apilables de Mega Evolution del Juego de Cartas!",
+    "resumen": "¡La próxima serie de «latas apilables» saldrá a la venta el 6 de marzo a un precio de 14,99 $ cada una! El diseño de las latas incluirá a Mega Gengar junto a Mega Charizard X, Mega Darkrai y Mega Chandelure."
+   }
+  },
   {
    "id": "157209",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cprize-pack-series-ten%E2%80%9D-to-release-in-january-full-set-list-revealed.157209/",
-   "fecha": "2026-12-18T00:28:33.000Z",
+   "fecha": "2026-12-18T07:10:08.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "“Prize Pack Series Ten” to Release in January, Full Set List Revealed!",
@@ -22,7 +36,7 @@
   {
    "id": "157208",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cmega-lucario-z-ex-premium-collection%E2%80%9D-revealed-for-march.157208/",
-   "fecha": "2026-12-18T00:25:24.000Z",
+   "fecha": "2026-12-18T02:34:52.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "“Mega Lucario Z ex Premium Collection” Revealed for March!",
@@ -31,20 +45,6 @@
    "es": {
     "titulo": "¡Se ha desvelado la «Mega Lucario Z ex Premium Collection» para marzo!",
     "resumen": "¡El 6 de marzo saldrá a la venta una nueva «Mega Lucario Z ex Premium Collection» por 39,99 dólares! Incluirá una nueva carta promocional de Mega Lucario Z ex con un diseño alternativo, en formato lenticular gigante. Es de suponer que procederá de la próxima expansión japonesa «MEGA x MEGA Parade»."
-   }
-  },
-  {
-   "id": "157210",
-   "url": "https://www.pokebeach.com/forums/threads/mega-evolution-tcg-stacking-tins-revealed-for-march.157210/",
-   "fecha": "2026-12-17T23:30:32.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "Mega Evolution TCG Stacking Tins Revealed for March!",
-    "resumen": "The next set of \"Stacking Tins\" will release on March 6th for $14.99 each! The tin's artwork will feature: Mega Gengar alongside Mega Charizard X, Mega Darkrai, and Mega Chandelure."
-   },
-   "es": {
-    "titulo": "¡Ya se han desvelado las latas apilables de Mega Evolution del Juego de Cartas!",
-    "resumen": "¡La próxima serie de «latas apilables» saldrá a la venta el 6 de marzo a un precio de 14,99 $ cada una! El diseño de las latas incluirá a Mega Gengar junto a Mega Charizard X, Mega Darkrai y Mega Chandelure."
    }
   },
   {
