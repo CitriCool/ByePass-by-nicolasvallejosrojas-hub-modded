@@ -12,8 +12,11 @@ const API = "https://api.tcgdex.net/v2/en/", FOTO = "https://assets.tcgdex.net/e
 export const TAPAS = { "#1D1F24":"Negro", "#1B2C49":"Navy", "#B4503B":"Coral", "#B88A27":"Mostaza", "#2F6F5F":"Menta", "#54498F":"Lila" };
 export const TIRADORES = { "#7BD389":"Verde", "#F58D76":"Coral", "#F3CF64":"Mostaza", "#8EC9F0":"Celeste", "#E9ECF2":"Blanco" };
 /* El idioma de la carta impresa (las fotos de TCGdex son siempre en inglés). Sin «l» = sin indicar / cualquier idioma. */
-export const IDIOMAS = { es: "Español", en: "Inglés", ja: "Japonés", otro: "Otro idioma" };
-const SIGLA = { es: "ES", en: "EN", ja: "JP", otro: "Otro idioma" };
+/* Los idiomas en que se imprimen cartas (más «otro»). Para agregar uno basta con sumarlo aquí y en SIGLA; si TCGmatch
+   separa su precio, también en LENGUAS_TCGMATCH de precios.js. */
+export const IDIOMAS = { es: "Español", en: "Inglés", pt: "Portugués", ja: "Japonés", de: "Alemán", fr: "Francés", it: "Italiano",
+  ko: "Coreano", zhs: "Chino simplificado", zht: "Chino tradicional", id: "Indonesio", th: "Tailandés", otro: "Otro idioma" };
+export const SIGLA = { es: "ES", en: "EN", pt: "PT", ja: "JP", de: "DE", fr: "FR", it: "IT", ko: "KR", zhs: "ZH-S", zht: "ZH-T", id: "ID", th: "TH", otro: "Otro idioma" };
 const conIdioma = (t, l) => l ? (t ? t + " · " : "") + SIGLA[l] : t;
 export const QUIERO = { exacta:"Solo esta (exacta)", acabado:"Cualquier acabado", impresion:"Cualquier impresión" };
 const POR_HOJA = 18;
@@ -280,7 +283,7 @@ export async function montar(db, uid, raiz){
   let VENTA = null;
   function abrirVenta(){
     if (VENTA){ VENTA.then(m => m?.pintar()); return; }
-    VENTA = import("./venta.js?v=cc43896d6eb0").then(m => m.montarVenta({ raiz: $("coVenta"), datos: () => D, guardar, nuevaClave, avisar, img, e, carpetas,
+    VENTA = import("./venta.js?v=807d3c4bf89e").then(m => m.montarVenta({ raiz: $("coVenta"), datos: () => D, guardar, nuevaClave, avisar, img, e, carpetas,
       nombreCarpeta: f => (carpeta(f) || SIN).n, ICO })).catch(err => { VENTA = null; console.warn("Venta y trade: no se pudo cargar", err); avisar("No se pudo abrir Venta y trade", "Revisa la conexión."); return null; });
   }
   raiz.querySelector(".co-sub").onclick = ev => { const b = ev.target.closest("[data-v]"); if (b) ir(b.dataset.v); };
@@ -685,7 +688,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=cc43896d6eb0").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=807d3c4bf89e").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -694,7 +697,7 @@ export async function montar(db, uid, raiz){
      arrastre (mov: clave → [x, y] en pixeles de la imagen). Se vuelve a dibujar al cambiar algo; mientras arrastra, a cada cuadro. */
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
   const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0 };
-  const BI = () => import("./buscoimg.js?v=cc43896d6eb0");
+  const BI = () => import("./buscoimg.js?v=807d3c4bf89e");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }

@@ -1,4 +1,4 @@
-import { contraste } from './paleta.js?v=cc43896d6eb0';
+import { contraste } from './paleta.js?v=807d3c4bf89e';
 export const colorValido = c => /^#[0-9a-f]{6}$/i.test(c || '');
 export function colorLogo(pixels){
  const bins=new Map();

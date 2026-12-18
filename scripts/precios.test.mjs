@@ -44,9 +44,19 @@ test('lee de TCGdex el precio de TCGplayer por impresión y elige la del acabado
 test('el precio de la fila usa el idioma de la carta y redondea a $100', () => {
   const tm = leerTcgmatch(html), tp = leerTcgplayer(ficha);
   assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: tm, idioma: 'es' }).clp, 1700);
+  assert.equal(leerTcgmatch(html).pt, null);   // la carta de ejemplo no trae portugués
   assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: tm, idioma: 'en' }).clp, 2100);
   assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: tm }).detalle, 'todos los idiomas');
-  assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: tm, idioma: 'ja' }).detalle, 'inglés');
+  /* japonés y chino tienen su mercado; un idioma que TCGmatch no separa (alemán…) no tiene precio de referencia,
+     y en TCGplayer sigue el de la impresión */
+  assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: { ...tm, ja: { mercado: 1100 } }, idioma: 'ja' }).detalle, 'japonés');
+  assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: tm, idioma: 'ja' }).detalle, 'todos los idiomas');
+  assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: tm, idioma: 'de' }), null);
+  assert.equal(precioFila({ fuente: 'tcgplayer', tcgplayer: tp, dolar: 950, acabado: 'Holo', idioma: 'de' }).clp, 6200);
+  /* portugués: su propio mercado si TCGmatch lo trae; si no, el general (no el inglés) */
+  assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: { ...tm, pt: { mercado: 1290 } }, idioma: 'pt' }).clp, 1300);
+  assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: { ...tm, pt: { mercado: 1290 } }, idioma: 'pt' }).detalle, 'portugués');
+  assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: { ...tm, pt: null }, idioma: 'pt' }).detalle, 'todos los idiomas');
   assert.equal(precioFila({ fuente: 'tcgplayer', tcgplayer: tp, dolar: 950, acabado: 'Holo' }).clp, 6200);   // 6,51 × 950
   assert.equal(precioFila({ fuente: 'tcgplayer', tcgplayer: tp, acabado: 'Holo' }), null);   // sin dólar no hay precio
   assert.equal(precioFila({ fuente: 'tcgmatch', tcgmatch: null }), null);

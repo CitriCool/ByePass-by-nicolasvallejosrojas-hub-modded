@@ -94,7 +94,7 @@ export function crearPreciosApi({ directorio = new URL('../data/precios/', impor
   const B = buscador || crearBuscador({ pausar: turnoTm });
   async function tcgmatch(cat){
     const c = await cache();
-    if (fresco(c.tm[cat])) return c.tm[cat];
+    if (fresco(c.tm[cat]) && 'pt' in (c.tm[cat].d || {})) return c.tm[cat];   // lo guardado antes de leer más idiomas se vuelve a pedir
     await turnoTm();
     try { return c.tm[cat] = { t: ahora(), d: leerTcgmatch(await pedir('https://tcgmatch.cl/producto/catalogo/' + cat, 'text/html')) }; }
     finally { ultimaTm = Date.now(); }
