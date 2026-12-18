@@ -54,7 +54,9 @@ const redondo = (x, X, Y, w, h, r) => { x.beginPath(); x.roundRect ? x.roundRect
 const pesos = n => "$" + Math.round(n).toLocaleString("es-CL");
 const COLOR_ESTADO = { NM: "#267260", LP: "#4F7A2A", MP: "#B88A27", HP: "#B4503B", DMG: "#7A2E2E" };
 
-/* datos: { titulo, bajada, contacto, nota, cartas: [{ n, linea, e, para, c, precio, foto }] } → Blob (application/pdf).
+/* datos: { titulo, bajada, contacto, nota, cartas: [{ n, linea, e, idioma, para, c, precio, foto }] } → Blob (application/pdf).
+   foto: una dirección o una lista que se prueba en orden (la imagen del idioma de la carta y, si no está, la inglesa).
+   idioma: la sigla que va en una etiqueta junto al estado («JP», «ES»…).
    precio: número (pesos por unidad) o texto («Trade», «Consultar»). alAvanzar(hoja, de) para mostrar el avance. */
 export async function pdfVenta(datos, alAvanzar = () => {}){
   await Promise.all(["700 56px Inter", "600 24px Inter", "500 20px Inter", "800 30px Inter"].map(f => document.fonts?.load(f).catch(() => {})));
@@ -82,7 +84,7 @@ export async function pdfVenta(datos, alAvanzar = () => {}){
     x.font = "600 16px Inter"; x.textAlign = "center"; x.fillText(destino.replace(/^https?:\/\//, "").replace(/\/$/, ""), qx + QR / 2, qy + QR + 20); x.textAlign = "left";
     x.fillStyle = "#E4E0D5"; x.fillRect(M, CAB - 30, W - 2 * M, 2);
     /* cartas */
-    const lote = cartas.slice(h * POR_HOJA, (h + 1) * POR_HOJA), fotos = await Promise.all(lote.map(c => traer(c.foto)));
+    const lote = cartas.slice(h * POR_HOJA, (h + 1) * POR_HOJA), fotos = await Promise.all(lote.map(async c => { for (const u of [].concat(c.foto || [])) { const i = await traer(u); if (i) return i; } return null; }));
     lote.forEach((c, i) => {
       const X = M + (i % COLS) * (cw + GAP), Y = CAB + Math.floor(i / COLS) * (alto + GAP), f = fotos[i];
       x.save(); redondo(x, X, Y, iw, ch, 10); x.clip();
@@ -97,6 +99,7 @@ export async function pdfVenta(datos, alAvanzar = () => {}){
       y += 14; let px = X;
       const pill = (t, fondo, tinta) => { x.font = "700 16px Inter"; const w = x.measureText(t).width + 20; x.fillStyle = fondo; redondo(x, px, y, w, 28, 14); x.fill(); x.fillStyle = tinta; x.fillText(t, px + 10, y + 20); px += w + 8; };
       pill(c.e || "NM", COLOR_ESTADO[c.e] || "#267260", "#FFFFFF");
+      if (c.idioma) pill(c.idioma, "#192B49", "#FFFFFF");
       if (c.para) pill(c.para, "#EEF1F5", "#192B49");
       /* precio */
       x.fillStyle = typeof c.precio === "number" ? "#192B49" : "#657084"; x.font = typeof c.precio === "number" ? "800 30px Inter" : "700 24px Inter";

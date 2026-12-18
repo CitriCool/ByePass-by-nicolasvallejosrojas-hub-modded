@@ -26,6 +26,8 @@ export const ESTADOS = {
   HP: "Heavily Played: muy jugada",
   DMG: "Damaged: dañada"
 };
+/* idiomas con la misma numeración que la edición en inglés: TCGdex guarda su imagen en assets.tcgdex.net/<carpeta>/… */
+const FOTO_IDIOMA = { es: "es", fr: "fr", de: "de", it: "it", pt: "pt" };
 export const PARA = { vt: "Venta o trade", v: "Solo venta", t: "Solo trade" };
 const MAX = 999;
 
@@ -232,8 +234,11 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
   const filasPdf = () => { const v = V(), q = $("vtPQue").value, fu = $("vtPFue").value, vv = v;
     return ordenadas(v.cartas).filter(([, c]) => !q || (c.p || "vt") === q || (c.p || "vt") === "vt").map(([, c]) => {
       const pr = (c.p || "vt") === "t" ? "Solo trade" : fu === "no" ? "" : precioDe(vv, c)?.clp || "Consultar";
-      return { n: c.n, linea: [c.s || setDe(c.id), c.num || c.id.slice(c.id.lastIndexOf("-") + 1), c.a, c.l ? SIGLA[c.l] : ""].filter(Boolean).join(" · "),
-        e: c.e || "NM", para: { v: "Venta", t: "Trade", vt: "Venta o trade" }[c.p || "vt"], c: c.c, precio: pr, foto: c.img ? `https://assets.tcgdex.net/en/${c.img}/high.webp` : "" };
+      /* la imagen en el idioma de la carta cuando TCGdex la tiene con el mismo número (idiomas de la edición internacional);
+         japonés, chino, coreano… son otras ediciones, así que va la inglesa y la etiqueta del idioma lo deja claro */
+      const foto = c.img ? [FOTO_IDIOMA[c.l], "en"].filter(Boolean).map(l => `https://assets.tcgdex.net/${l}/${c.img}/high.webp`) : "";
+      return { n: c.n, linea: [c.s || setDe(c.id), c.num || c.id.slice(c.id.lastIndexOf("-") + 1), c.a].filter(Boolean).join(" · "), idioma: c.l && c.l !== "otro" ? SIGLA[c.l] : "",
+        e: c.e || "NM", para: { v: "Venta", t: "Trade", vt: "Venta o trade" }[c.p || "vt"], c: c.c, precio: pr, foto };
     }); };
   const infoPdf = () => { const l = filasPdf(), sin = l.filter(x => x.precio === "Consultar").length;
     $("vtPInfo").textContent = `${l.length} ${l.length === 1 ? "carta" : "cartas"}, ${Math.max(1, Math.ceil(l.length / 12))} ${l.length > 12 ? "hojas" : "hoja"}.`
