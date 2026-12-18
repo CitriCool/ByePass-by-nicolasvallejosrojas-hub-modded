@@ -17,7 +17,11 @@ const precio = p => p && typeof p === "object" ? {
   mercado: num(p.market), min: num(p.low), max: num(p.high) } : null;
 const num = v => Number.isFinite(+v) && v !== null && v !== "" ? Math.round(+v * 100) / 100 : null;
 
-/* El HTML de la página de una carta de TCGmatch → { id, nombre, codigo, set, general, es, en } con precios en CLP. */
+/* Cómo llama TCGmatch (markets.tcgmatch.byLanguage) a cada idioma de IDIOMAS (coleccion.js). Los que no están acá no
+   tienen precio de referencia por idioma. */
+export const LENGUAS_TCGMATCH = { es: "spanish", en: "english", pt: "portuguese" };
+export const sinPrecioPorIdioma = (fuente, idioma) => fuente === "tcgmatch" && !!idioma && !LENGUAS_TCGMATCH[idioma];
+/* El HTML de la página de una carta de TCGmatch → { id, nombre, codigo, set, general, es, en, pt } con precios en CLP. */
 export function leerTcgmatch(html){
   const m = String(html).match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
   if (!m) throw Error("La página de TCGmatch no trae datos de la carta.");
@@ -26,7 +30,7 @@ export function leerTcgmatch(html){
   const t = c.markets?.tcgmatch || {}, idioma = x => x ? { ...precio(x.prices), vendedores: x.countSellers ?? 0, ventas: x.sales?.count ?? 0, mediana: num(x.sales?.median) } : null;
   return {
     id: Number(c._id), nombre: String(c.name || ""), codigo: String(c.cardInfo?.code || ""), set: String(c.set?.name || ""),
-    general: idioma(t), es: idioma(t.byLanguage?.spanish), en: idioma(t.byLanguage?.english)
+    general: idioma(t), ...Object.fromEntries(Object.entries(LENGUAS_TCGMATCH).map(([k, n]) => [k, idioma(t.byLanguage?.[n])]))
   };
 }
 
@@ -48,16 +52,18 @@ export function impresion(precios, acabadoTexto){
 
 /* El precio de mercado de una fila según la fuente y el idioma, redondeado a $100. No se descuenta nada por el estado
    (Vicente no lo quiso): el estado se muestra aparte y la persona puede poner su propio precio.
-   fuente "tcgmatch": usa el mercado del idioma de la carta (sin idioma: el general); "tcgplayer": dólares × dólar del día. */
+   fuente "tcgmatch": usa el mercado del idioma de la carta (sin idioma, o si ese idioma no tiene ventas: el general). Un
+   idioma que TCGmatch no separa (alemán, japonés…) no tiene precio de referencia (null; ver sinPrecioPorIdioma).
+   "tcgplayer": dólares × dólar del día. */
 export function precioFila({ fuente, tcgmatch, tcgplayer, dolar, idioma, acabado }){
   let base = null, detalle = "";
   if (fuente === "tcgplayer"){
     const i = impresion(tcgplayer, acabado);
     if (i && dolar) { base = i.usd * dolar; detalle = `US$${i.usd} (${i.impresion})`; }
   } else if (tcgmatch){
-    const l = idioma === "es" ? "es" : idioma ? "en" : null;
-    const p = (l && tcgmatch[l]?.mercado ? tcgmatch[l] : null) || tcgmatch.general;
-    if (p?.mercado) { base = p.mercado; detalle = p === tcgmatch.es ? "español" : p === tcgmatch.en ? "inglés" : "todos los idiomas"; }
+    if (sinPrecioPorIdioma(fuente, idioma)) return null;
+    const p = (idioma && tcgmatch[idioma]?.mercado ? tcgmatch[idioma] : null) || tcgmatch.general;
+    if (p?.mercado) { base = p.mercado; detalle = p === tcgmatch.general ? "todos los idiomas" : { es: "español", en: "inglés", pt: "portugués" }[idioma] || idioma; }
   }
   if (base === null) return null;
   return { clp: Math.max(100, Math.round(base / 100) * 100), detalle };

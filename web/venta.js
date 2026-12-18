@@ -15,8 +15,8 @@
    Las cartas se sacan de la colección (sin quitarlas de ella) o se agregan nuevas buscándolas en TCGdex.
    La monta coleccion.js la primera vez que se abre la pestaña: montarVenta(opciones) → { pintar() }.
    ============================================================ */
-import { acabado, setDe, rutaFoto, esPocket, IDIOMAS, sets, pocket } from "./coleccion.js?v=cc43896d6eb0";
-import { idTcgmatch, precioFila } from "./precios.js?v=cc43896d6eb0";
+import { acabado, setDe, rutaFoto, esPocket, IDIOMAS, SIGLA, sets, pocket } from "./coleccion.js?v=cc43896d6eb0";
+import { idTcgmatch, precioFila, sinPrecioPorIdioma } from "./precios.js?v=cc43896d6eb0";
 
 const API = "https://api.tcgdex.net/v2/en/";
 export const ESTADOS = {
@@ -27,7 +27,6 @@ export const ESTADOS = {
   DMG: "Damaged: dañada"
 };
 export const PARA = { vt: "Venta o trade", v: "Solo venta", t: "Solo trade" };
-const SIGLA = { es: "ES", en: "EN", ja: "JP", otro: "Otro idioma" };
 const MAX = 999;
 
 /* La fila de la carpeta de venta que ya tiene esta carta igual (mismo id, acabado, idioma y estado): se suman copias. */
@@ -63,6 +62,7 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
       <div class="seg" id="vtF" role="group" aria-label="Precio de">${Object.entries(FUENTES).map(([k, t]) => `<button type="button" data-f="${k}">${t}</button>`).join("")}</div>
       <button class="btn primario chico" type="button" id="vtGen">Generar precios</button>
       <span class="vt-est" id="vtEst" aria-live="polite"></span>
+      <p class="vt-aviso" id="vtAviso" hidden><b>Precios de referencia para cartas NM.</b> TCGmatch y TCGplayer dan un solo valor de mercado por carta, sin separar por estado. Para LP, MP, HP o DMG no hay precio propio: escribe el tuyo en «Tu precio».</p>
     </div>
     <div class="vt-filtro chips" id="vtFil"><button type="button" data-f="" aria-pressed="true">Todas</button>${Object.entries(PARA).map(([k, t]) => `<button type="button" data-f="${k}" aria-pressed="false">${t}</button>`).join("")}</div>
     <div class="vt-lista" id="vtLista"></div>
@@ -120,8 +120,8 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
         <input type="url" data-tm="${k}" placeholder="Pega el enlace de la carta" aria-label="Enlace de ${e(c.n)} en TCGmatch" value="${c.tm ? "https://tcgmatch.cl/producto/catalogo/" + (+c.tm) : ""}">
         <button class="btn primario chico" type="button" data-tmok="${k}">Guardar</button><button class="btn chico" type="button" data-tmno>Cancelar</button>
         <small>Solo si la búsqueda automática no la encontró o eligió otra versión: abre la carta correcta en TCGmatch y copia la dirección de la página.</small></div>` : "";
-    const txt = x ? `<b>${pesos(x.clp * c.c)}</b>${c.c > 1 ? ` <span>${pesos(x.clp)} c/u</span>` : ""} <span>${x.propio ? "tu precio" : `mercado ${FUENTES[x.fuente]} ${e(x.detalle)}`}</span>`
-      : `<span>${!pr ? "Sin precio todavía: aprieta «Generar precios»" : f === "tcgmatch" && !tmId ? "No se encontró en TCGmatch" : `Sin precio en ${FUENTES[f]}`}</span>`;
+    const txt = x ? `<b>${pesos(x.clp * c.c)}</b>${c.c > 1 ? ` <span>${pesos(x.clp)} c/u</span>` : ""} <span>${x.propio ? "tu precio" : `mercado ${FUENTES[x.fuente]} ${e(x.detalle)}${(c.e || "NM") !== "NM" ? ` · es el precio NM, no hay precio para ${e(c.e)}` : ""}`}</span>`
+      : `<span>${!pr ? "Sin precio todavía: aprieta «Generar precios»" : sinPrecioPorIdioma(f, c.l) ? `TCGmatch no tiene precio de referencia para cartas en ${e(IDIOMAS[c.l] || "ese idioma").toLowerCase()}: escribe el tuyo en «Tu precio»` : f === "tcgmatch" && !tmId ? "No se encontró en TCGmatch" : `Sin precio en ${FUENTES[f]}`}</span>`;
     return `<div class="vt-precio">${txt}</div><div class="vt-tm">${f === "tcgmatch" || c.tm ? vinc : ""}</div>${abierto}`;
   }
   let vinculando = null;
@@ -138,6 +138,7 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
       $("vtEst").innerHTML = (ts.length ? `Precios del ${new Date(Math.min(...ts)).toLocaleDateString("es-CL")}` : "Aún sin precios")
         + (total ? ` · <b>venta total ${pesos(total)}</b>` : "")
         + (sinV ? ` · ${sinV} no ${sinV === 1 ? "se encontró" : "se encontraron"} en TCGmatch` : "");
+      $("vtAviso").hidden = !ts.length;
     }
     if (document.activeElement !== $("vtNom")) $("vtNom").value = v.n || "";
     $("vtN").textContent = n ? `${n} ${n === 1 ? "carta" : "cartas"}` : "";
@@ -244,7 +245,7 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
     const l = filasPdf(); if (!l.length){ avisar("No hay cartas para el PDF", "Revisa el filtro de cartas."); return null; }
     const fu = $("vtPFue").value, v = V(), hoy = new Date().toLocaleDateString("es-CL");
     guardar({ "venta/cfg/pt": $("vtPTit").value.trim() || null, "venta/cfg/pc": $("vtPCon").value.trim() || null, "venta/cfg/pn": $("vtPNota").value.trim() || null });
-    const bajada = fu === "no" ? `${l.length} cartas · ${hoy}` : `Precios de referencia: mercado de ${FUENTES[fu]} · ${hoy}`;
+    const bajada = fu === "no" ? `${l.length} cartas · ${hoy}` : `Precios de referencia para cartas NM: mercado de ${FUENTES[fu]} · ${hoy}`;
     $("vtPOk").disabled = true;
     try {
       const m = await import("./ventapdf.js?v=cc43896d6eb0");

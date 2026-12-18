@@ -12,8 +12,11 @@ const API = "https://api.tcgdex.net/v2/en/", FOTO = "https://assets.tcgdex.net/e
 export const TAPAS = { "#1D1F24":"Negro", "#1B2C49":"Navy", "#B4503B":"Coral", "#B88A27":"Mostaza", "#2F6F5F":"Menta", "#54498F":"Lila" };
 export const TIRADORES = { "#7BD389":"Verde", "#F58D76":"Coral", "#F3CF64":"Mostaza", "#8EC9F0":"Celeste", "#E9ECF2":"Blanco" };
 /* El idioma de la carta impresa (las fotos de TCGdex son siempre en inglés). Sin «l» = sin indicar / cualquier idioma. */
-export const IDIOMAS = { es: "Español", en: "Inglés", ja: "Japonés", otro: "Otro idioma" };
-const SIGLA = { es: "ES", en: "EN", ja: "JP", otro: "Otro idioma" };
+/* Los idiomas en que se imprimen cartas (más «otro»). Para agregar uno basta con sumarlo aquí y en SIGLA; si TCGmatch
+   separa su precio, también en LENGUAS_TCGMATCH de precios.js. */
+export const IDIOMAS = { es: "Español", en: "Inglés", pt: "Portugués", ja: "Japonés", de: "Alemán", fr: "Francés", it: "Italiano",
+  ko: "Coreano", zhs: "Chino simplificado", zht: "Chino tradicional", id: "Indonesio", th: "Tailandés", otro: "Otro idioma" };
+export const SIGLA = { es: "ES", en: "EN", pt: "PT", ja: "JP", de: "DE", fr: "FR", it: "IT", ko: "KR", zhs: "ZH-S", zht: "ZH-T", id: "ID", th: "TH", otro: "Otro idioma" };
 const conIdioma = (t, l) => l ? (t ? t + " · " : "") + SIGLA[l] : t;
 export const QUIERO = { exacta:"Solo esta (exacta)", acabado:"Cualquier acabado", impresion:"Cualquier impresión" };
 const POR_HOJA = 18;
