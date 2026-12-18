@@ -86,7 +86,7 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
       <label>Contacto<input id="vtPCon" maxlength="80" autocomplete="off" placeholder="Ej: WhatsApp +56 9 1234 5678 · Santiago"></label>
       <label>Nota al pie<input id="vtPNota" maxlength="120" autocomplete="off" placeholder="Ej: Precios conversables. Entregas en metro."></label>
       <label>Cartas<select id="vtPQue"><option value="">Todas</option><option value="v">Las que vendo</option><option value="t">Las que cambio</option></select></label>
-      <label>Precio<select id="vtPFue">${Object.entries(FUENTES).map(([k, t]) => `<option value="${k}">Mercado de ${t}</option>`).join("")}<option value="no">Sin precios</option></select></label>
+      <label>Precios<select id="vtPFue"><option value="si">Mostrar precios</option><option value="no">Sin precios</option></select></label>
       <p class="nota" id="vtPInfo"></p>
       <button class="btn primario" type="button" id="vtPOk">Descargar PDF</button>
       <button class="btn" type="button" id="vtPComp" hidden>Compartir</button>
@@ -228,24 +228,26 @@ export function montarVenta({ raiz, datos, guardar, nuevaClave, avisar, img, e, 
   };
 
   /* ── PDF (ventapdf.js) ── */
-  const filasPdf = () => { const v = V(), q = $("vtPQue").value, fu = $("vtPFue").value, vv = { ...v, cfg: { ...v.cfg, f: fu === "no" ? v.cfg?.f : fu } };
+  /* el PDF usa el mercado elegido arriba, junto a «Generar precios» (venta/cfg/f), o el precio propio de cada carta */
+  const filasPdf = () => { const v = V(), q = $("vtPQue").value, fu = $("vtPFue").value, vv = v;
     return ordenadas(v.cartas).filter(([, c]) => !q || (c.p || "vt") === q || (c.p || "vt") === "vt").map(([, c]) => {
       const pr = (c.p || "vt") === "t" ? "Solo trade" : fu === "no" ? "" : precioDe(vv, c)?.clp || "Consultar";
       return { n: c.n, linea: [c.s || setDe(c.id), c.num || c.id.slice(c.id.lastIndexOf("-") + 1), c.a, c.l ? SIGLA[c.l] : ""].filter(Boolean).join(" · "),
         e: c.e || "NM", para: { v: "Venta", t: "Trade", vt: "Venta o trade" }[c.p || "vt"], c: c.c, precio: pr, foto: c.img ? `https://assets.tcgdex.net/en/${c.img}/high.webp` : "" };
     }); };
   const infoPdf = () => { const l = filasPdf(), sin = l.filter(x => x.precio === "Consultar").length;
-    $("vtPInfo").textContent = `${l.length} ${l.length === 1 ? "carta" : "cartas"}, ${Math.max(1, Math.ceil(l.length / 12))} ${l.length > 12 ? "hojas" : "hoja"}.` + (sin ? ` ${sin} sin precio dirán «Consultar» (genera los precios o pon el tuyo).` : ""); };
+    $("vtPInfo").textContent = `${l.length} ${l.length === 1 ? "carta" : "cartas"}, ${Math.max(1, Math.ceil(l.length / 12))} ${l.length > 12 ? "hojas" : "hoja"}.`
+      + ($("vtPFue").value === "no" ? "" : ` Precios del mercado de ${FUENTES[V().cfg?.f || "tcgmatch"]}, el que elegiste en la carpeta, o el tuyo.`) + (sin ? ` ${sin} sin precio dirán «Consultar» (genera los precios o pon el tuyo).` : ""); };
   $("vtPdfB").onclick = () => { const v = V(), cf = v.cfg || {};
     $("vtPTit").value = cf.pt || v.n || "Venta y trade"; $("vtPCon").value = cf.pc || ""; $("vtPNota").value = cf.pn || "";
-    $("vtPFue").value = cf.f || "tcgmatch"; infoPdf(); $("vtPdf").showModal(); };
+    $("vtPFue").value = "si"; infoPdf(); $("vtPdf").showModal(); };
   ["vtPQue", "vtPFue"].forEach(id => $(id).onchange = infoPdf);
   let pdf = null;
   async function hacerPdf(){
     const l = filasPdf(); if (!l.length){ avisar("No hay cartas para el PDF", "Revisa el filtro de cartas."); return null; }
-    const fu = $("vtPFue").value, v = V(), hoy = new Date().toLocaleDateString("es-CL");
+    const fu = $("vtPFue").value === "no" ? "no" : V().cfg?.f || "tcgmatch", v = V(), hoy = new Date().toLocaleDateString("es-CL");
     guardar({ "venta/cfg/pt": $("vtPTit").value.trim() || null, "venta/cfg/pc": $("vtPCon").value.trim() || null, "venta/cfg/pn": $("vtPNota").value.trim() || null });
-    const bajada = fu === "no" ? `${l.length} cartas · ${hoy}` : `Precios de referencia para cartas NM: mercado de ${FUENTES[fu]} · ${hoy}`;
+    const bajada = fu === "no" ? `${l.length} cartas · ${hoy}` : `Precios de referencia: mercado de ${FUENTES[fu]} · ${hoy}`;
     $("vtPOk").disabled = true;
     try {
       const m = await import("./ventapdf.js?v=cc43896d6eb0");
