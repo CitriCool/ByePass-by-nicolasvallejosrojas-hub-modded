@@ -3,8 +3,36 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-19T16:58:32.798Z",
+ "actualizado": "2026-12-19T21:13:25.183Z",
  "noticias": [
+  {
+   "id": "157213",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cgem-pack-vol-8%E2%80%9D-to-release-in-china-featuring-exclusive-flaaffy.157213/",
+   "fecha": "2026-12-19T19:41:31.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“Gem Pack Vol 8” to Release in China Featuring Exclusive Flaaffy!",
+    "resumen": "To celebrate the Year of the Sheep, China will be releasing their 8th \" Gem Pack \" series booster pack on January 15th featuring Flaaffy! A new Illustration Rare of Flaaffy from Chaos Rising will debut, which should remain exclusive to China. ..."
+   },
+   "es": {
+    "titulo": "¡El «Gem Pack Vol. 8» saldrá a la venta en China con un Flaaffy exclusivo!",
+    "resumen": "Para celebrar el Año de la Oveja, China lanzará el 15 de enero su octava serie de sobres «Gem Pack», ¡con Flaaffy como protagonista! Se estrenará una nueva carta rara ilustrada de Flaaffy de «Chaos Rising», que debería seguir siendo exclusiva de China. ..."
+   }
+  },
+  {
+   "id": "156490",
+   "url": "https://www.pokebeach.com/forums/threads/all-%E2%80%9Cmega-rising%E2%80%9D-cards-revealed-for-%E2%80%9Cpocket-%E2%80%9D-features-mega-evolutions.156490/",
+   "fecha": "2026-12-19T17:50:32.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "All “Mega Rising” Cards Revealed for “Pocket,” Features Mega Evolutions!",
+    "resumen": "Mega Rising just launched in Pokemon TCG Pocket -- featuring Mega Evolutions! It's the first set of the new B block. Mega Evolutions give up three points when Knocked Out. Just like the first Mega Evolution set of the TCG, Mega Rising only features previous Mega Evolutions, not the new ones from Legends: Z-A. ..."
+   },
+   "es": {
+    "titulo": "¡Se han revelado todas las cartas de «Mega Rising» para «Pocket», que incluye megaevoluciones!",
+    "resumen": "¡Acaba de lanzarse «Mega Rising» en Pokémon TCG Pocket, con megaevoluciones! Es la primera expansión del nuevo bloque B. Las megaevoluciones pierden tres puntos cuando quedan fuera de combate. Al igual que la primera expansión de megaevoluciones del juego de cartas, «Mega Rising» solo incluye megaevoluciones anteriores, no las nuevas de «Legends: Z-A». ..."
+   }
+  },
   {
    "id": "157208",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cmega-lucario-z-ex-premium-collection%E2%80%9D-revealed-for-march.157208/",
@@ -31,20 +59,6 @@
    "es": {
     "titulo": "¡Ya se han desvelado las latas apilables de Mega Evolution del Juego de Cartas!",
     "resumen": "¡La próxima serie de «latas apilables» saldrá a la venta el 6 de marzo a un precio de 14,99 $ cada una! El diseño de las latas incluirá a Mega Gengar junto a Mega Charizard X, Mega Darkrai y Mega Chandelure."
-   }
-  },
-  {
-   "id": "157213",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cgem-pack-vol-8%E2%80%9D-to-release-in-china-featuring-exclusive-flaaffy.157213/",
-   "fecha": "2026-12-19T10:15:48.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Gem Pack Vol 8” to Release in China Featuring Exclusive Flaaffy!",
-    "resumen": "To celebrate the Year of the Sheep, China will be releasing their 8th \" Gem Pack \" series booster pack on January 15th featuring Flaaffy! A new Illustration Rare of Flaaffy from Chaos Rising will debut, which should remain exclusive to China. ..."
-   },
-   "es": {
-    "titulo": "¡El «Gem Pack Vol. 8» saldrá a la venta en China con un Flaaffy exclusivo!",
-    "resumen": "Para celebrar el Año de la Oveja, China lanzará el 15 de enero su octava serie de sobres «Gem Pack», ¡con Flaaffy como protagonista! Se estrenará una nueva carta rara ilustrada de Flaaffy de «Chaos Rising», que debería seguir siendo exclusiva de China. ..."
    }
   },
   {
@@ -157,20 +171,6 @@
    "es": {
     "titulo": "Se desvela la «Colección de Torneos Premium Mega Rayquaza ex», ¡que incluye productos Dragon Shield en lugar de Ultra PRO!",
     "resumen": "¡El 12 de febrero saldrá a la venta una nueva «Colección Premium para Torneos de Mega Rayquaza ex»! Incluirá la versión con ilustración completa de Mega Rayquaza ex que se descartó para «Delta Reign». Aún no hay información disponible sobre el precio. ..."
-   }
-  },
-  {
-   "id": "157177",
-   "url": "https://www.pokebeach.com/forums/threads/bounce-on-it-%E2%80%93-precious-trolley-is-so-back.157177/",
-   "fecha": "2026-12-10T02:46:49.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "Bounce on It! – Precious Trolley is So Back!",
-    "resumen": "Lately I have had a surprising amount of success in my attempts to bring back some old favorites. Today I have two decks to share with you that get a breath of new life with Delta Reign. I was originally just trying these decks out for fun, not expecting them to actually be good."
-   },
-   "es": {
-    "titulo": "¡A por ello! – ¡El carrito Precious vuelve con fuerza!",
-    "resumen": "Últimamente he tenido un éxito sorprendente en mis intentos por recuperar algunos de mis mazos favoritos de antaño. Hoy quiero compartir con vosotros dos mazos que han cobrado nueva vida gracias a Delta Reign. Al principio solo los probaba por diversión, sin esperar que realmente fueran buenos."
    }
   }
  ]
