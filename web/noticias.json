@@ -3,12 +3,12 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-19T23:51:47.147Z",
+ "actualizado": "2026-12-20T04:53:28.117Z",
  "noticias": [
   {
    "id": "157213",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cgem-pack-vol-8%E2%80%9D-to-release-in-china-featuring-exclusive-flaaffy.157213/",
-   "fecha": "2026-12-19T22:56:22.000Z",
+   "fecha": "2026-12-20T01:55:10.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "“Gem Pack Vol 8” to Release in China Featuring Exclusive Flaaffy!",
@@ -17,6 +17,20 @@
    "es": {
     "titulo": "¡El «Gem Pack Vol. 8» saldrá a la venta en China con un Flaaffy exclusivo!",
     "resumen": "Para celebrar el Año de la Oveja, China lanzará el 15 de enero su octava serie de sobres «Gem Pack», ¡con Flaaffy como protagonista! Se estrenará una nueva carta rara ilustrada de Flaaffy de «Chaos Rising», que debería seguir siendo exclusiva de China. ..."
+   }
+  },
+  {
+   "id": "157208",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cmega-lucario-z-ex-premium-collection%E2%80%9D-revealed-for-march.157208/",
+   "fecha": "2026-12-20T00:31:26.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“Mega Lucario Z ex Premium Collection” Revealed for March!",
+    "resumen": "A new \"Mega Lucario Z ex Premium Collection\" will release on March 6th for $39.99! It will come with a new alternate artwork promo of Mega Lucario Z ex, including as a jumbo lenticular card. It will presumably come from Japan's upcoming MEGA x MEGA Parade set."
+   },
+   "es": {
+    "titulo": "¡Se ha desvelado la «Mega Lucario Z ex Premium Collection» para marzo!",
+    "resumen": "¡El 6 de marzo saldrá a la venta una nueva «Mega Lucario Z ex Premium Collection» por 39,99 dólares! Incluirá una nueva carta promocional de Mega Lucario Z ex con un diseño alternativo, en formato lenticular gigante. Es de suponer que procederá de la próxima expansión japonesa «MEGA x MEGA Parade»."
    }
   },
   {
@@ -31,20 +45,6 @@
    "es": {
     "titulo": "¡Se han revelado todas las cartas de «Mega Rising» para «Pocket», que incluye megaevoluciones!",
     "resumen": "¡Acaba de lanzarse «Mega Rising» en Pokémon TCG Pocket, con megaevoluciones! Es la primera expansión del nuevo bloque B. Las megaevoluciones pierden tres puntos cuando quedan fuera de combate. Al igual que la primera expansión de megaevoluciones del juego de cartas, «Mega Rising» solo incluye megaevoluciones anteriores, no las nuevas de «Legends: Z-A». ..."
-   }
-  },
-  {
-   "id": "157208",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cmega-lucario-z-ex-premium-collection%E2%80%9D-revealed-for-march.157208/",
-   "fecha": "2026-12-19T15:23:56.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Mega Lucario Z ex Premium Collection” Revealed for March!",
-    "resumen": "A new \"Mega Lucario Z ex Premium Collection\" will release on March 6th for $39.99! It will come with a new alternate artwork promo of Mega Lucario Z ex, including as a jumbo lenticular card. It will presumably come from Japan's upcoming MEGA x MEGA Parade set."
-   },
-   "es": {
-    "titulo": "¡Se ha desvelado la «Mega Lucario Z ex Premium Collection» para marzo!",
-    "resumen": "¡El 6 de marzo saldrá a la venta una nueva «Mega Lucario Z ex Premium Collection» por 39,99 dólares! Incluirá una nueva carta promocional de Mega Lucario Z ex con un diseño alternativo, en formato lenticular gigante. Es de suponer que procederá de la próxima expansión japonesa «MEGA x MEGA Parade»."
    }
   },
   {
