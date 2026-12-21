@@ -3,8 +3,22 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-21T05:29:51.328Z",
+ "actualizado": "2026-12-21T15:03:20.474Z",
  "noticias": [
+  {
+   "id": "157209",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cprize-pack-series-ten%E2%80%9D-to-release-in-january-full-set-list-revealed.157209/",
+   "fecha": "2026-12-21T14:44:24.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“Prize Pack Series Ten” to Release in January, Full Set List Revealed!",
+    "resumen": "\"Prize Pack Series Ten\" will release at participating Pokemon Leagues starting January 1st! Its booster packs will introduce cards from Chaos Rising and Pitch Black. New Prize Pack sets release every six months. Each promo pack comes with six reprinted cards, one of which is holo."
+   },
+   "es": {
+    "titulo": "«Prize Pack Series Ten» saldrá a la venta en enero. ¡Ya se ha revelado la lista completa de canciones!",
+    "resumen": "¡La «Serie 10 de Paquetes de Premio» saldrá a la venta en las Ligas Pokémon participantes a partir del 1 de enero! Sus sobres de expansión incluirán cartas de «Chaos Rising» y «Pitch Black». Cada seis meses se lanzan nuevas series de Paquetes de Premio. Cada paquete promocional contiene seis cartas reimpresas, una de las cuales es holográfica."
+   }
+  },
   {
    "id": "157213",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cgem-pack-vol-8%E2%80%9D-to-release-in-china-featuring-exclusive-flaaffy.157213/",
@@ -59,20 +73,6 @@
    "es": {
     "titulo": "¡Se han revelado todas las cartas de «Mega Rising» para «Pocket», que incluye megaevoluciones!",
     "resumen": "¡Acaba de lanzarse «Mega Rising» en Pokémon TCG Pocket, con megaevoluciones! Es la primera expansión del nuevo bloque B. Las megaevoluciones pierden tres puntos cuando quedan fuera de combate. Al igual que la primera expansión de megaevoluciones del juego de cartas, «Mega Rising» solo incluye megaevoluciones anteriores, no las nuevas de «Legends: Z-A». ..."
-   }
-  },
-  {
-   "id": "157209",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cprize-pack-series-ten%E2%80%9D-to-release-in-january-full-set-list-revealed.157209/",
-   "fecha": "2026-12-18T22:48:48.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Prize Pack Series Ten” to Release in January, Full Set List Revealed!",
-    "resumen": "\"Prize Pack Series Ten\" will release at participating Pokemon Leagues starting January 1st! Its booster packs will introduce cards from Chaos Rising and Pitch Black. New Prize Pack sets release every six months. Each promo pack comes with six reprinted cards, one of which is holo."
-   },
-   "es": {
-    "titulo": "«Prize Pack Series Ten» saldrá a la venta en enero. ¡Ya se ha revelado la lista completa de canciones!",
-    "resumen": "¡La «Serie 10 de Paquetes de Premio» saldrá a la venta en las Ligas Pokémon participantes a partir del 1 de enero! Sus sobres de expansión incluirán cartas de «Chaos Rising» y «Pitch Black». Cada seis meses se lanzan nuevas series de Paquetes de Premio. Cada paquete promocional contiene seis cartas reimpresas, una de las cuales es holográfica."
    }
   },
   {
