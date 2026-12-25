@@ -3,8 +3,22 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-24T18:41:52.809Z",
+ "actualizado": "2026-12-25T01:17:16.202Z",
  "noticias": [
+  {
+   "id": "157213",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cgem-pack-vol-8%E2%80%9D-to-release-in-china-featuring-exclusive-flaaffy.157213/",
+   "fecha": "2026-12-24T21:11:27.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“Gem Pack Vol 8” to Release in China Featuring Exclusive Flaaffy!",
+    "resumen": "To celebrate the Year of the Sheep, China will be releasing their 8th \" Gem Pack \" series booster pack on January 15th featuring Flaaffy! A new Illustration Rare of Flaaffy from Chaos Rising will debut, which should remain exclusive to China. ..."
+   },
+   "es": {
+    "titulo": "¡El «Gem Pack Vol. 8» saldrá a la venta en China con un Flaaffy exclusivo!",
+    "resumen": "Para celebrar el Año de la Oveja, China lanzará el 15 de enero su octava serie de sobres «Gem Pack», ¡con Flaaffy como protagonista! Se estrenará una nueva carta rara ilustrada de Flaaffy de «Chaos Rising», que debería seguir siendo exclusiva de China. ..."
+   }
+  },
   {
    "id": "157217",
    "url": "https://www.pokebeach.com/forums/threads/this-crazy-deck-only-plays-one-basic-pokemon.157217/",
@@ -31,20 +45,6 @@
    "es": {
     "titulo": "El tiempo es dinero: cómo el ritmo puede mejorar los resultados",
     "resumen": "¡Hola, lectores de PokeBeach! Espero que estéis todos bien; estoy encantado de traeros otro artículo. Últimamente he visto mucho debate sobre la «urgencia del jugador» y el impacto del ritmo de juego en el rendimiento de los jugadores en los torneos."
-   }
-  },
-  {
-   "id": "157213",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cgem-pack-vol-8%E2%80%9D-to-release-in-china-featuring-exclusive-flaaffy.157213/",
-   "fecha": "2026-12-22T17:26:21.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Gem Pack Vol 8” to Release in China Featuring Exclusive Flaaffy!",
-    "resumen": "To celebrate the Year of the Sheep, China will be releasing their 8th \" Gem Pack \" series booster pack on January 15th featuring Flaaffy! A new Illustration Rare of Flaaffy from Chaos Rising will debut, which should remain exclusive to China. ..."
-   },
-   "es": {
-    "titulo": "¡El «Gem Pack Vol. 8» saldrá a la venta en China con un Flaaffy exclusivo!",
-    "resumen": "Para celebrar el Año de la Oveja, China lanzará el 15 de enero su octava serie de sobres «Gem Pack», ¡con Flaaffy como protagonista! Se estrenará una nueva carta rara ilustrada de Flaaffy de «Chaos Rising», que debería seguir siendo exclusiva de China. ..."
    }
   },
   {
