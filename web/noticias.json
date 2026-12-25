@@ -3,8 +3,22 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-25T01:17:16.202Z",
+ "actualizado": "2026-12-25T18:41:09.369Z",
  "noticias": [
+  {
+   "id": "157217",
+   "url": "https://www.pokebeach.com/forums/threads/this-crazy-deck-only-plays-one-basic-pokemon.157217/",
+   "fecha": "2026-12-25T11:17:20.000Z",
+   "autor": "PMJ",
+   "en": {
+    "titulo": "This Crazy Deck Only Plays One Basic Pokemon!",
+    "resumen": "Acerola&#39;s Mischief 's effect is theoretically broken: total invincibility. And yet, Acerola's Mischief has seen hardly any competitive play since its release."
+   },
+   "es": {
+    "titulo": "¡Este mazo tan loco solo lleva un Pokémon básico!",
+    "resumen": "El efecto de «Acerola's Mischief» es, en teoría, desequilibrado: invencibilidad total. Y, sin embargo, «Acerola's Mischief» apenas se ha utilizado en competiciones desde su lanzamiento."
+   }
+  },
   {
    "id": "157213",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cgem-pack-vol-8%E2%80%9D-to-release-in-china-featuring-exclusive-flaaffy.157213/",
@@ -17,20 +31,6 @@
    "es": {
     "titulo": "¡El «Gem Pack Vol. 8» saldrá a la venta en China con un Flaaffy exclusivo!",
     "resumen": "Para celebrar el Año de la Oveja, China lanzará el 15 de enero su octava serie de sobres «Gem Pack», ¡con Flaaffy como protagonista! Se estrenará una nueva carta rara ilustrada de Flaaffy de «Chaos Rising», que debería seguir siendo exclusiva de China. ..."
-   }
-  },
-  {
-   "id": "157217",
-   "url": "https://www.pokebeach.com/forums/threads/this-crazy-deck-only-plays-one-basic-pokemon.157217/",
-   "fecha": "2026-12-23T21:50:18.000Z",
-   "autor": "PMJ",
-   "en": {
-    "titulo": "This Crazy Deck Only Plays One Basic Pokemon!",
-    "resumen": "Acerola&#39;s Mischief 's effect is theoretically broken: total invincibility. And yet, Acerola's Mischief has seen hardly any competitive play since its release."
-   },
-   "es": {
-    "titulo": "¡Este mazo tan loco solo lleva un Pokémon básico!",
-    "resumen": "El efecto de «Acerola's Mischief» es, en teoría, desequilibrado: invencibilidad total. Y, sin embargo, «Acerola's Mischief» apenas se ha utilizado en competiciones desde su lanzamiento."
    }
   },
   {
