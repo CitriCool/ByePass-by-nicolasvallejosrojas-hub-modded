@@ -3,12 +3,40 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-29T17:12:18.389Z",
+ "actualizado": "2026-12-29T23:31:25.923Z",
  "noticias": [
+  {
+   "id": "157227",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cpokemon-tcg-valentine%E2%80%99s-box%E2%80%9D-cards-to-feature-new-heart-holofoils-full-product-details.157227/",
+   "fecha": "2026-12-29T23:20:24.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“Pokemon TCG Valentine’s Box” Cards to Feature New Heart Holofoils, Full Product Details!",
+    "resumen": "The foil cards in the upcoming \"Pokemon TCG Valentine's Box\" will feature a brand new holofoil pattern made up of heart outlines! As expected, all the cards will also sport a stamp of Pikachu with heart-eyes. ..."
+   },
+   "es": {
+    "titulo": "Las cartas de la «Caja de San Valentín del Juego de Cartas de Pokémon» incluirán nuevas cartas holográficas con corazones. ¡Todos los detalles del producto!",
+    "resumen": "¡Las cartas metalizadas de la próxima «Caja de San Valentín del Juego de Cartas de Pokémon» presentarán un nuevo diseño holográfico formado por contornos de corazones! Como era de esperar, todas las cartas también llevarán un sello de Pikachu con ojos en forma de corazón. ..."
+   }
+  },
+  {
+   "id": "157226",
+   "url": "https://www.pokebeach.com/forums/threads/special-english-tcg-set-to-release-in-april-ending-the-mega-evolution-series.157226/",
+   "fecha": "2026-12-29T23:09:35.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "Special English TCG Set to Release in April, Ending the Mega Evolution Series!",
+    "resumen": "We can exclusively reveal a special English TCG set will release on Saturday, April 3rd! We don't know its name yet. Its first wave or products will include an Elite Trainer Box, Tech Sticker Collections, and a 2-Pack Blister Pack."
+   },
+   "es": {
+    "titulo": "¡La colección especial de TCG de English saldrá a la venta en abril, poniendo fin a la serie «Megaevolución»!",
+    "resumen": "¡Podemos revelar en exclusiva que el sábado 3 de abril saldrá a la venta una colección especial en inglés del juego de cartas coleccionables! Aún no sabemos cómo se llamará. Su primera tanda de productos incluirá una caja «Elite Trainer Box», colecciones de cromos «Tech Sticker Collections» y un blíster de dos unidades."
+   }
+  },
   {
    "id": "157225",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cflowing-fists%E2%80%9D-prerelease-promos-revealed.157225/",
-   "fecha": "2026-12-29T16:57:38.000Z",
+   "fecha": "2026-12-29T20:49:31.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "“Flowing Fists” Prerelease Promos Revealed!",
@@ -143,34 +171,6 @@
    "es": {
     "titulo": "¡Ya están disponibles las reservas de «Flowing Fists» en el Pokémon Center!",
     "resumen": "Ya están disponibles en el Pokémon Center las reservas de determinados productos de «Flowing Fists». No hagas clic en estos enlaces hasta que hayas pasado la cola: Caja de Entrenador Élite del Pokémon Center (límite de 2), Paquete de sobres (límite de 3) y Caja de sobres (límite de 1). La colección sale oficialmente a la venta el 6 de febrero. Por lo tanto, las reservas se han abierto con 54 días de antelación."
-   }
-  },
-  {
-   "id": "157186",
-   "url": "https://www.pokebeach.com/forums/threads/china-enters-the-mega-era-with-%E2%80%9Csoaring-above-the-rest%E2%80%9D-set-featuring-exclusive-mega-mawile-ex.157186/",
-   "fecha": "2026-12-15T17:58:09.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "China Enters the MEGA Era with “Soaring Above the Rest” Set Featuring Exclusive Mega Mawile ex!",
-    "resumen": "Soaring Above the Rest (超群划空) starring Mega Dragonite ex will kick off the MEGA era in mainland China on January 15th! The set will combine a selection of cards from Japan’s Mega Brave & Mega Symphonia, Inferno X, and MEGA Dream ex. Booster packs will be available in the usual 5-card and 20-card configurations. ..."
-   },
-   "es": {
-    "titulo": "¡China entra en la era MEGA con el set «Soaring Above the Rest», que incluye una Mega Mawile ex exclusiva!",
-    "resumen": "¡«Soaring Above the Rest» (超群划空), protagonizada por Mega Dragonite ex, dará inicio a la era MEGA en China continental el 15 de enero! La colección combinará una selección de cartas de las series japonesas «Mega Brave & Mega Symphonia», «Inferno X» y «MEGA Dream ex». Los sobres estarán disponibles en los formatos habituales de 5 y 20 cartas. ..."
-   }
-  },
-  {
-   "id": "157192",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cpokemon-wild-card%E2%80%9D-tcg-movie-to-release-in-summer-2027-new-trailer-released.157192/",
-   "fecha": "2026-12-14T15:41:51.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Pokemon: Wild Card” TCG Movie to Release in Summer 2027, New Trailer Released!",
-    "resumen": "A new trailer for the Pokemon TCG movie Pokemon: Wild Card has just released! It will hit theaters in Japan in summer 2027. The human protagonist is named Mikiya, who travels across real-world Japan competing in Pokemon TCG battles."
-   },
-   "es": {
-    "titulo": "La película del juego de cartas «Pokémon: Wild Card» se estrenará en verano de 2027. ¡Ya se ha publicado un nuevo tráiler!",
-    "resumen": "¡Acaba de salir un nuevo tráiler de la película del Juego de Cartas de Pokémon, «Pokémon: Wild Card»! Llegará a los cines de Japón en el verano de 2027. El protagonista humano se llama Mikiya, que recorre el Japón real participando en combates del Juego de Cartas de Pokémon."
    }
   }
  ]
