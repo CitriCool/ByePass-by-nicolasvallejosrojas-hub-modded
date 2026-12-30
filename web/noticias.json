@@ -3,12 +3,26 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-30T14:13:30.789Z",
+ "actualizado": "2026-12-30T23:23:00.766Z",
  "noticias": [
+  {
+   "id": "157228",
+   "url": "https://www.pokebeach.com/forums/threads/play-like-a-pro-%E2%80%94-mastering-dragapult-ex-beyond-the-basics.157228/",
+   "fecha": "2026-12-30T22:43:07.000Z",
+   "autor": "PMJ",
+   "en": {
+    "titulo": "Play Like a Pro — Mastering Dragapult ex Beyond the Basics",
+    "resumen": "After some articles about a bunch of unique decks, it's time for a palate cleanser about Dragapult ex! Any serious competitor should at least have this deck as an option when it comes tournament time, and for good reason. I've already glazed Dragapult enough and explained why it's so good."
+   },
+   "es": {
+    "titulo": "Juega como un profesional: domina a Dragapult ex más allá de lo básico",
+    "resumen": "Después de varios artículos sobre un montón de mazos únicos, ¡es hora de dar un respiro con Dragapult ex! Cualquier competidor que se precie debería tener al menos este mazo como opción a la hora de los torneos, y con razón. Ya he hablado lo suficiente de Dragapult y he explicado por qué es tan bueno."
+   }
+  },
   {
    "id": "157227",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cpokemon-tcg-valentine%E2%80%99s-box%E2%80%9D-cards-to-feature-new-heart-holofoils-full-product-details.157227/",
-   "fecha": "2026-12-30T09:57:26.000Z",
+   "fecha": "2026-12-30T22:25:29.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "“Pokemon TCG Valentine’s Box” Cards to Feature New Heart Holofoils, Full Product Details!",
@@ -22,7 +36,7 @@
   {
    "id": "157226",
    "url": "https://www.pokebeach.com/forums/threads/special-english-tcg-set-to-release-in-april-ending-the-mega-evolution-series.157226/",
-   "fecha": "2026-12-30T09:53:41.000Z",
+   "fecha": "2026-12-30T17:22:53.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "Special English TCG Set to Release in April, Ending the Mega Evolution Series!",
@@ -157,20 +171,6 @@
    "es": {
     "titulo": "«La leyenda del océano plateado»: ¡«Pocket!» desvela las 132 cartas!",
     "resumen": "¡Ya está disponible en Pokémon TCG Pocket la expansión «La leyenda del océano plateado» con Lugia ex! Se trata de la segunda expansión del nuevo bloque C. La expansión contiene un total de 132 cartas, entre las que se incluyen 88 cartas de la expansión principal y 44 cartas raras secretas..."
-   }
-  },
-  {
-   "id": "157198",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cflowing-fists%E2%80%9D-preorders-now-live-on-pokemon-center.157198/",
-   "fecha": "2026-12-16T13:11:19.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Flowing Fists” Preorders Now Live on Pokemon Center!",
-    "resumen": "Preorders for select Flowing Fists products are now available on the Pokemon Center. Do not click these links until you've passed the queue: Pokemon Center Elite Trainer Box (limit 2) Booster Bundle (limit 3) Booster Box (limit 1) The set officially releases on February 6th. Thus, preorders opened 54 days early."
-   },
-   "es": {
-    "titulo": "¡Ya están disponibles las reservas de «Flowing Fists» en el Pokémon Center!",
-    "resumen": "Ya están disponibles en el Pokémon Center las reservas de determinados productos de «Flowing Fists». No hagas clic en estos enlaces hasta que hayas pasado la cola: Caja de Entrenador Élite del Pokémon Center (límite de 2), Paquete de sobres (límite de 3) y Caja de sobres (límite de 1). La colección sale oficialmente a la venta el 6 de febrero. Por lo tanto, las reservas se han abierto con 54 días de antelación."
    }
   }
  ]
