@@ -3,26 +3,12 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-29T23:31:25.923Z",
+ "actualizado": "2026-12-30T06:11:38.058Z",
  "noticias": [
-  {
-   "id": "157227",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cpokemon-tcg-valentine%E2%80%99s-box%E2%80%9D-cards-to-feature-new-heart-holofoils-full-product-details.157227/",
-   "fecha": "2026-12-29T23:20:24.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Pokemon TCG Valentine’s Box” Cards to Feature New Heart Holofoils, Full Product Details!",
-    "resumen": "The foil cards in the upcoming \"Pokemon TCG Valentine's Box\" will feature a brand new holofoil pattern made up of heart outlines! As expected, all the cards will also sport a stamp of Pikachu with heart-eyes. ..."
-   },
-   "es": {
-    "titulo": "Las cartas de la «Caja de San Valentín del Juego de Cartas de Pokémon» incluirán nuevas cartas holográficas con corazones. ¡Todos los detalles del producto!",
-    "resumen": "¡Las cartas metalizadas de la próxima «Caja de San Valentín del Juego de Cartas de Pokémon» presentarán un nuevo diseño holográfico formado por contornos de corazones! Como era de esperar, todas las cartas también llevarán un sello de Pikachu con ojos en forma de corazón. ..."
-   }
-  },
   {
    "id": "157226",
    "url": "https://www.pokebeach.com/forums/threads/special-english-tcg-set-to-release-in-april-ending-the-mega-evolution-series.157226/",
-   "fecha": "2026-12-29T23:09:35.000Z",
+   "fecha": "2026-12-30T04:57:26.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "Special English TCG Set to Release in April, Ending the Mega Evolution Series!",
@@ -36,7 +22,7 @@
   {
    "id": "157225",
    "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cflowing-fists%E2%80%9D-prerelease-promos-revealed.157225/",
-   "fecha": "2026-12-29T20:49:31.000Z",
+   "fecha": "2026-12-30T01:29:35.000Z",
    "autor": "Water Pokémon Master",
    "en": {
     "titulo": "“Flowing Fists” Prerelease Promos Revealed!",
@@ -45,6 +31,20 @@
    "es": {
     "titulo": "¡Se han desvelado las promociones de prelanzamiento de «Flowing Fists»!",
     "resumen": "Ya se han desvelado las cartas promocionales de prelanzamiento de «Flowing Fists»: ¡Blastoise, Machamp, Falinks y Persian! ..."
+   }
+  },
+  {
+   "id": "157227",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cpokemon-tcg-valentine%E2%80%99s-box%E2%80%9D-cards-to-feature-new-heart-holofoils-full-product-details.157227/",
+   "fecha": "2026-12-29T23:20:24.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“Pokemon TCG Valentine’s Box” Cards to Feature New Heart Holofoils, Full Product Details!",
+    "resumen": "The foil cards in the upcoming \"Pokemon TCG Valentine's Box\" will feature a brand new holofoil pattern made up of heart outlines! As expected, all the cards will also sport a stamp of Pikachu with heart-eyes. ..."
+   },
+   "es": {
+    "titulo": "Las cartas de la «Caja de San Valentín del Juego de Cartas de Pokémon» incluirán nuevas cartas holográficas con corazones. ¡Todos los detalles del producto!",
+    "resumen": "¡Las cartas metalizadas de la próxima «Caja de San Valentín del Juego de Cartas de Pokémon» presentarán un nuevo diseño holográfico formado por contornos de corazones! Como era de esperar, todas las cartas también llevarán un sello de Pikachu con ojos en forma de corazón. ..."
    }
   },
   {
