@@ -3,8 +3,50 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-31T06:11:08.194Z",
+ "actualizado": "2026-12-31T14:25:47.322Z",
  "noticias": [
+  {
+   "id": "157228",
+   "url": "https://www.pokebeach.com/forums/threads/play-like-a-pro-%E2%80%94-mastering-dragapult-ex-beyond-the-basics.157228/",
+   "fecha": "2026-12-31T12:38:17.000Z",
+   "autor": "PMJ",
+   "en": {
+    "titulo": "Play Like a Pro — Mastering Dragapult ex Beyond the Basics",
+    "resumen": "After some articles about a bunch of unique decks, it's time for a palate cleanser about Dragapult ex! Any serious competitor should at least have this deck as an option when it comes tournament time, and for good reason. I've already glazed Dragapult enough and explained why it's so good."
+   },
+   "es": {
+    "titulo": "Juega como un profesional: domina a Dragapult ex más allá de lo básico",
+    "resumen": "Después de varios artículos sobre un montón de mazos únicos, ¡es hora de dar un respiro con Dragapult ex! Cualquier competidor que se precie debería tener al menos este mazo como opción a la hora de los torneos, y con razón. Ya he hablado lo suficiente de Dragapult y he explicado por qué es tan bueno."
+   }
+  },
+  {
+   "id": "157209",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cprize-pack-series-ten%E2%80%9D-to-release-in-january-full-set-list-revealed.157209/",
+   "fecha": "2026-12-31T10:57:16.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“Prize Pack Series Ten” to Release in January, Full Set List Revealed!",
+    "resumen": "\"Prize Pack Series Ten\" will release at participating Pokemon Leagues starting January 1st! Its booster packs will introduce cards from Chaos Rising and Pitch Black. New Prize Pack sets release every six months. Each promo pack comes with six reprinted cards, one of which is holo."
+   },
+   "es": {
+    "titulo": "«Prize Pack Series Ten» saldrá a la venta en enero. ¡Ya se ha revelado la lista completa de canciones!",
+    "resumen": "¡La «Serie 10 de Paquetes de Premio» saldrá a la venta en las Ligas Pokémon participantes a partir del 1 de enero! Sus sobres de expansión incluirán cartas de «Chaos Rising» y «Pitch Black». Cada seis meses se lanzan nuevas series de Paquetes de Premio. Cada paquete promocional contiene seis cartas reimpresas, una de las cuales es holográfica."
+   }
+  },
+  {
+   "id": "157227",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cpokemon-tcg-valentine%E2%80%99s-box%E2%80%9D-cards-to-feature-new-heart-holofoils-full-product-details.157227/",
+   "fecha": "2026-12-31T10:54:09.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“Pokemon TCG Valentine’s Box” Cards to Feature New Heart Holofoils, Full Product Details!",
+    "resumen": "The foil cards in the upcoming \"Pokemon TCG Valentine's Box\" will feature a brand new holofoil pattern made up of heart outlines! As expected, all the cards will also sport a stamp of Pikachu with heart-eyes. ..."
+   },
+   "es": {
+    "titulo": "Las cartas de la «Caja de San Valentín del Juego de Cartas de Pokémon» incluirán nuevas cartas holográficas con corazones. ¡Todos los detalles del producto!",
+    "resumen": "¡Las cartas metalizadas de la próxima «Caja de San Valentín del Juego de Cartas de Pokémon» presentarán un nuevo diseño holográfico formado por contornos de corazones! Como era de esperar, todas las cartas también llevarán un sello de Pikachu con ojos en forma de corazón. ..."
+   }
+  },
   {
    "id": "157226",
    "url": "https://www.pokebeach.com/forums/threads/special-english-tcg-set-to-release-in-april-ending-the-mega-evolution-series.157226/",
@@ -17,34 +59,6 @@
    "es": {
     "titulo": "¡La colección especial de TCG de English saldrá a la venta en abril, poniendo fin a la serie «Megaevolución»!",
     "resumen": "¡Podemos revelar en exclusiva que el sábado 3 de abril saldrá a la venta una colección especial en inglés del juego de cartas coleccionables! Aún no sabemos cómo se llamará. Su primera tanda de productos incluirá una caja «Elite Trainer Box», colecciones de cromos «Tech Sticker Collections» y un blíster de dos unidades."
-   }
-  },
-  {
-   "id": "157227",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cpokemon-tcg-valentine%E2%80%99s-box%E2%80%9D-cards-to-feature-new-heart-holofoils-full-product-details.157227/",
-   "fecha": "2026-12-30T23:58:14.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Pokemon TCG Valentine’s Box” Cards to Feature New Heart Holofoils, Full Product Details!",
-    "resumen": "The foil cards in the upcoming \"Pokemon TCG Valentine's Box\" will feature a brand new holofoil pattern made up of heart outlines! As expected, all the cards will also sport a stamp of Pikachu with heart-eyes. ..."
-   },
-   "es": {
-    "titulo": "Las cartas de la «Caja de San Valentín del Juego de Cartas de Pokémon» incluirán nuevas cartas holográficas con corazones. ¡Todos los detalles del producto!",
-    "resumen": "¡Las cartas metalizadas de la próxima «Caja de San Valentín del Juego de Cartas de Pokémon» presentarán un nuevo diseño holográfico formado por contornos de corazones! Como era de esperar, todas las cartas también llevarán un sello de Pikachu con ojos en forma de corazón. ..."
-   }
-  },
-  {
-   "id": "157228",
-   "url": "https://www.pokebeach.com/forums/threads/play-like-a-pro-%E2%80%94-mastering-dragapult-ex-beyond-the-basics.157228/",
-   "fecha": "2026-12-30T22:43:07.000Z",
-   "autor": "PMJ",
-   "en": {
-    "titulo": "Play Like a Pro — Mastering Dragapult ex Beyond the Basics",
-    "resumen": "After some articles about a bunch of unique decks, it's time for a palate cleanser about Dragapult ex! Any serious competitor should at least have this deck as an option when it comes tournament time, and for good reason. I've already glazed Dragapult enough and explained why it's so good."
-   },
-   "es": {
-    "titulo": "Juega como un profesional: domina a Dragapult ex más allá de lo básico",
-    "resumen": "Después de varios artículos sobre un montón de mazos únicos, ¡es hora de dar un respiro con Dragapult ex! Cualquier competidor que se precie debería tener al menos este mazo como opción a la hora de los torneos, y con razón. Ya he hablado lo suficiente de Dragapult y he explicado por qué es tan bueno."
    }
   },
   {
@@ -115,20 +129,6 @@
    "es": {
     "titulo": "¡Se ha desvelado la «Mega Lucario Z ex Premium Collection» para marzo!",
     "resumen": "¡El 6 de marzo saldrá a la venta una nueva «Mega Lucario Z ex Premium Collection» por 39,99 dólares! Incluirá una nueva carta promocional de Mega Lucario Z ex con un diseño alternativo, en formato lenticular gigante. Es de suponer que procederá de la próxima expansión japonesa «MEGA x MEGA Parade»."
-   }
-  },
-  {
-   "id": "157209",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Cprize-pack-series-ten%E2%80%9D-to-release-in-january-full-set-list-revealed.157209/",
-   "fecha": "2026-12-21T14:44:24.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Prize Pack Series Ten” to Release in January, Full Set List Revealed!",
-    "resumen": "\"Prize Pack Series Ten\" will release at participating Pokemon Leagues starting January 1st! Its booster packs will introduce cards from Chaos Rising and Pitch Black. New Prize Pack sets release every six months. Each promo pack comes with six reprinted cards, one of which is holo."
-   },
-   "es": {
-    "titulo": "«Prize Pack Series Ten» saldrá a la venta en enero. ¡Ya se ha revelado la lista completa de canciones!",
-    "resumen": "¡La «Serie 10 de Paquetes de Premio» saldrá a la venta en las Ligas Pokémon participantes a partir del 1 de enero! Sus sobres de expansión incluirán cartas de «Chaos Rising» y «Pitch Black». Cada seis meses se lanzan nuevas series de Paquetes de Premio. Cada paquete promocional contiene seis cartas reimpresas, una de las cuales es holográfica."
    }
   },
   {
