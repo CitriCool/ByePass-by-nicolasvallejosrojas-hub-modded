@@ -3,8 +3,36 @@
   "nombre": "PokéBeach",
   "url": "https://www.pokebeach.com/"
  },
- "actualizado": "2026-12-31T14:25:47.322Z",
+ "actualizado": "2026-12-31T21:22:21.751Z",
  "noticias": [
+  {
+   "id": "157229",
+   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Ccorocoro-ichiban-%E2%80%9D-magazine-to-end-publication-after-22-years.157229/",
+   "fecha": "2026-12-31T21:14:45.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "“CoroCoro Ichiban!” Magazine to End Publication After 22 Years",
+    "resumen": "After 22 years, CoroCoro Ichiban! magazine has announced its last publication will release on February 19th, 2027. The magazine launched in March 2005 as a spinoff of CoroCoro magazine, which will still continue. Over the years, it distributed about 50 Pokemon promo cards."
+   },
+   "es": {
+    "titulo": "La revista «CoroCoro Ichiban!» dejará de publicarse tras 22 años",
+    "resumen": "Tras 22 años, la revista «CoroCoro Ichiban!» ha anunciado que su último número saldrá a la venta el 19 de febrero de 2027. La revista se lanzó en marzo de 2005 como una publicación derivada de la revista «CoroCoro», que seguirá publicándose. A lo largo de los años, ha distribuido unas 50 cartas promocionales de Pokémon."
+   }
+  },
+  {
+   "id": "157226",
+   "url": "https://www.pokebeach.com/forums/threads/special-english-tcg-set-to-release-in-april-ending-the-mega-evolution-series.157226/",
+   "fecha": "2026-12-31T16:36:10.000Z",
+   "autor": "Water Pokémon Master",
+   "en": {
+    "titulo": "Special English TCG Set to Release in April, Ending the Mega Evolution Series!",
+    "resumen": "We can exclusively reveal a special English TCG set will release on Saturday, April 3rd! We don't know its name yet. Its first wave or products will include an Elite Trainer Box, Tech Sticker Collections, and a 2-Pack Blister Pack."
+   },
+   "es": {
+    "titulo": "¡La colección especial de TCG de English saldrá a la venta en abril, poniendo fin a la serie «Megaevolución»!",
+    "resumen": "¡Podemos revelar en exclusiva que el sábado 3 de abril saldrá a la venta una colección especial en inglés del juego de cartas coleccionables! Aún no sabemos cómo se llamará. Su primera tanda de productos incluirá una caja «Elite Trainer Box», colecciones de cromos «Tech Sticker Collections» y un blíster de dos unidades."
+   }
+  },
   {
    "id": "157228",
    "url": "https://www.pokebeach.com/forums/threads/play-like-a-pro-%E2%80%94-mastering-dragapult-ex-beyond-the-basics.157228/",
@@ -45,20 +73,6 @@
    "es": {
     "titulo": "Las cartas de la «Caja de San Valentín del Juego de Cartas de Pokémon» incluirán nuevas cartas holográficas con corazones. ¡Todos los detalles del producto!",
     "resumen": "¡Las cartas metalizadas de la próxima «Caja de San Valentín del Juego de Cartas de Pokémon» presentarán un nuevo diseño holográfico formado por contornos de corazones! Como era de esperar, todas las cartas también llevarán un sello de Pikachu con ojos en forma de corazón. ..."
-   }
-  },
-  {
-   "id": "157226",
-   "url": "https://www.pokebeach.com/forums/threads/special-english-tcg-set-to-release-in-april-ending-the-mega-evolution-series.157226/",
-   "fecha": "2026-12-31T02:27:52.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "Special English TCG Set to Release in April, Ending the Mega Evolution Series!",
-    "resumen": "We can exclusively reveal a special English TCG set will release on Saturday, April 3rd! We don't know its name yet. Its first wave or products will include an Elite Trainer Box, Tech Sticker Collections, and a 2-Pack Blister Pack."
-   },
-   "es": {
-    "titulo": "¡La colección especial de TCG de English saldrá a la venta en abril, poniendo fin a la serie «Megaevolución»!",
-    "resumen": "¡Podemos revelar en exclusiva que el sábado 3 de abril saldrá a la venta una colección especial en inglés del juego de cartas coleccionables! Aún no sabemos cómo se llamará. Su primera tanda de productos incluirá una caja «Elite Trainer Box», colecciones de cromos «Tech Sticker Collections» y un blíster de dos unidades."
    }
   },
   {
@@ -157,20 +171,6 @@
    "es": {
     "titulo": "¡Se han revelado todas las cartas de «Mega Rising» para «Pocket», que incluye megaevoluciones!",
     "resumen": "¡Acaba de lanzarse «Mega Rising» en Pokémon TCG Pocket, con megaevoluciones! Es la primera expansión del nuevo bloque B. Las megaevoluciones pierden tres puntos cuando quedan fuera de combate. Al igual que la primera expansión de megaevoluciones del juego de cartas, «Mega Rising» solo incluye megaevoluciones anteriores, no las nuevas de «Legends: Z-A». ..."
-   }
-  },
-  {
-   "id": "157206",
-   "url": "https://www.pokebeach.com/forums/threads/%E2%80%9Clegend-of-the-silver-ocean%E2%80%9D-all-132-cards-revealed-from-%E2%80%9Cpocket-%E2%80%9D.157206/",
-   "fecha": "2026-12-17T15:29:27.000Z",
-   "autor": "Water Pokémon Master",
-   "en": {
-    "titulo": "“Legend of the Silver Ocean” All 132 Cards Revealed from “Pocket!”",
-    "resumen": "Legend of the Silver Ocean featuring Lugia ex has just launched into Pokemon TCG Pocket! It is the second set of the new C block. The set contains 132 cards in total, which includes 88 main set cards and 44 secret rares..."
-   },
-   "es": {
-    "titulo": "«La leyenda del océano plateado»: ¡«Pocket!» desvela las 132 cartas!",
-    "resumen": "¡Ya está disponible en Pokémon TCG Pocket la expansión «La leyenda del océano plateado» con Lugia ex! Se trata de la segunda expansión del nuevo bloque C. La expansión contiene un total de 132 cartas, entre las que se incluyen 88 cartas de la expansión principal y 44 cartas raras secretas..."
    }
   }
  ]
